@@ -489,9 +489,9 @@ static int LUACALL wxLua_wxPoint2DInt_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxInt32 y = 0
-    wxInt32 y = (argCount >= 2 ? (wxInt32)wxlua_getnumbertype(L, 2) : 0);
+    wxInt32 y = (argCount >= 2 ? (wxInt32)wxlua_getnumbertype(L, 2) : (wxInt32)0);
     // wxInt32 x = 0
-    wxInt32 x = (argCount >= 1 ? (wxInt32)wxlua_getnumbertype(L, 1) : 0);
+    wxInt32 x = (argCount >= 1 ? (wxInt32)wxlua_getnumbertype(L, 1) : (wxInt32)0);
     // call constructor
     wxPoint2DInt* returns = new wxPoint2DInt(x, y);
     // add to tracked memory list
@@ -971,9 +971,9 @@ static int LUACALL wxLua_wxPoint2DDouble_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble y = 0
-    wxDouble y = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 0);
+    wxDouble y = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)0);
     // wxDouble x = 0
-    wxDouble x = (argCount >= 1 ? (wxDouble)wxlua_getnumbertype(L, 1) : 0);
+    wxDouble x = (argCount >= 1 ? (wxDouble)wxlua_getnumbertype(L, 1) : (wxDouble)0);
     // call constructor
     wxPoint2DDouble* returns = new wxPoint2DDouble(x, y);
     // add to tracked memory list
@@ -2006,13 +2006,13 @@ static int LUACALL wxLua_wxRect2DDouble_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble h = 0
-    wxDouble h = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : 0);
+    wxDouble h = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : (wxDouble)0);
     // wxDouble w = 0
-    wxDouble w = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : 0);
+    wxDouble w = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : (wxDouble)0);
     // wxDouble y = 0
-    wxDouble y = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 0);
+    wxDouble y = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)0);
     // wxDouble x = 0
-    wxDouble x = (argCount >= 1 ? (wxDouble)wxlua_getnumbertype(L, 1) : 0);
+    wxDouble x = (argCount >= 1 ? (wxDouble)wxlua_getnumbertype(L, 1) : (wxDouble)0);
     // call constructor
     wxRect2DDouble* returns = new wxRect2DDouble(x, y, w, h);
     // add to tracked memory list
@@ -3235,13 +3235,13 @@ static int LUACALL wxLua_wxRect2DInt_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxInt32 h = 0
-    wxInt32 h = (argCount >= 4 ? (wxInt32)wxlua_getnumbertype(L, 4) : 0);
+    wxInt32 h = (argCount >= 4 ? (wxInt32)wxlua_getnumbertype(L, 4) : (wxInt32)0);
     // wxInt32 w = 0
-    wxInt32 w = (argCount >= 3 ? (wxInt32)wxlua_getnumbertype(L, 3) : 0);
+    wxInt32 w = (argCount >= 3 ? (wxInt32)wxlua_getnumbertype(L, 3) : (wxInt32)0);
     // wxInt32 y = 0
-    wxInt32 y = (argCount >= 2 ? (wxInt32)wxlua_getnumbertype(L, 2) : 0);
+    wxInt32 y = (argCount >= 2 ? (wxInt32)wxlua_getnumbertype(L, 2) : (wxInt32)0);
     // wxInt32 x = 0
-    wxInt32 x = (argCount >= 1 ? (wxInt32)wxlua_getnumbertype(L, 1) : 0);
+    wxInt32 x = (argCount >= 1 ? (wxInt32)wxlua_getnumbertype(L, 1) : (wxInt32)0);
     // call constructor
     wxRect2DInt* returns = new wxRect2DInt(x, y, w, h);
     // add to tracked memory list

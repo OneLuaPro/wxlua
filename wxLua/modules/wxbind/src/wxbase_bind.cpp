@@ -1032,7 +1032,7 @@ static int LUACALL wxLua_function_wxCopyFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool overwrite = true
-    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString file2
     const wxString file2 = wxlua_getwxStringtype(L, 2);
     // const wxString file1
@@ -1183,7 +1183,7 @@ static int LUACALL wxLua_function_wxFindFirstFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString spec
     const wxString spec = wxlua_getwxStringtype(L, 1);
     // call wxFindFirstFile
@@ -1228,7 +1228,7 @@ static int LUACALL wxLua_function_wxGetElapsedTime(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool resetTimer = true
-    bool resetTimer = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool resetTimer = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call wxGetElapsedTime
     long returns = (wxGetElapsedTime(resetTimer));
     // push the result number
@@ -1458,7 +1458,7 @@ static int LUACALL wxLua_function_wxGetTranslation1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxChar domain = NULL
-    wxString  domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    wxString  domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (wxString )wxString(wxEmptyString));
     // const wxString sz
     const wxString sz = wxlua_getwxStringtype(L, 1);
     // call wxGetTranslation
@@ -1480,7 +1480,7 @@ static int LUACALL wxLua_function_wxGetTranslation(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = ""
-    const wxString domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString sz
     const wxString sz = wxlua_getwxStringtype(L, 1);
     // call wxGetTranslation
@@ -1524,7 +1524,7 @@ static int LUACALL wxLua_function_wxGetTranslationPlural1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxChar domain = NULL
-    wxString  domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    wxString  domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (wxString )wxString(wxEmptyString));
     // size_t n
     size_t n = (size_t)wxlua_getuintegertype(L, 3);
     // const wxString sz2
@@ -1550,7 +1550,7 @@ static int LUACALL wxLua_function_wxGetTranslationPlural(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = ""
-    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // size_t n
     size_t n = (size_t)wxlua_getuintegertype(L, 3);
     // const wxString sz2
@@ -1595,7 +1595,7 @@ static int LUACALL wxLua_function_wxGetUserHome(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString user = ""
-    const wxString user = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString user = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call wxGetUserHome
     wxString returns = (wxGetUserHome(user));
     // push the result string
@@ -1638,7 +1638,7 @@ static int LUACALL wxLua_function_wxHandleFatalExceptions(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool doIt = true
-    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call wxHandleFatalExceptions
     bool returns = (wxHandleFatalExceptions(doIt));
     // push the result flag
@@ -1898,7 +1898,7 @@ static int LUACALL wxLua_function_wxMkdir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int perm = 0777
-    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0777);
+    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0777);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call wxMkdir
@@ -1980,7 +1980,7 @@ static int LUACALL wxLua_function_wxRenameFile1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool overwrite = true
-    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString file2
     const wxString file2 = wxlua_getwxStringtype(L, 2);
     // const wxString file1
@@ -2023,7 +2023,7 @@ static int LUACALL wxLua_function_wxRmdir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call wxRmdir
@@ -2141,7 +2141,7 @@ static int LUACALL wxLua_function_wxSysErrorMsg(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned long nErrCode = 0
-    unsigned long nErrCode = (argCount >= 1 ? (unsigned long)wxlua_getuintegertype(L, 1) : 0);
+    unsigned long nErrCode = (argCount >= 1 ? (unsigned long)wxlua_getuintegertype(L, 1) : (unsigned long)0);
     // call wxSysErrorMsg
     wxString returns = (wxSysErrorMsg(nErrCode));
     // push the result string

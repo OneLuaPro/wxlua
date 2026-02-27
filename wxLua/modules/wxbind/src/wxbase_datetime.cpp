@@ -212,9 +212,9 @@ static int LUACALL wxLua_wxDateTime_Format(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::TZ tz = wxDateTime::Local
-    wxDateTime::TZ tz = (argCount >= 3 ? (wxDateTime::TZ)wxlua_getenumtype(L, 3) : wxDateTime::Local);
+    wxDateTime::TZ tz = (argCount >= 3 ? (wxDateTime::TZ)wxlua_getenumtype(L, 3) : (wxDateTime::TZ)wxDateTime::Local);
     // wxString format = "%c"
-    wxString format = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("%c")));
+    wxString format = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (wxString)wxString(wxT("%c")));
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call Format
@@ -298,7 +298,7 @@ static int LUACALL wxLua_wxDateTime_FromTimezone(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxDateTime::TimeZone tz
     const wxDateTime::TimeZone * tz = (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone);
     // get this
@@ -323,7 +323,7 @@ static int LUACALL wxLua_wxDateTime_FromUTC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call FromUTC
@@ -370,9 +370,9 @@ static int LUACALL wxLua_wxDateTime_GetBeginDST(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxDateTime::Inv_Year);
+    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxDateTime::Inv_Year);
     // call GetBeginDST
     // allocate a new object using the copy constructor
     wxDateTime* returns = new wxDateTime(wxDateTime::GetBeginDST(year, country));
@@ -393,7 +393,7 @@ static int LUACALL wxLua_wxDateTime_GetCentury1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetCentury
@@ -466,7 +466,7 @@ static int LUACALL wxLua_wxDateTime_GetCurrentMonth(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Calendar cal = wxDateTime::Gregorian
-    wxDateTime::Calendar cal = (argCount >= 1 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 1) : wxDateTime::Gregorian);
+    wxDateTime::Calendar cal = (argCount >= 1 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 1) : (wxDateTime::Calendar)wxDateTime::Gregorian);
     // call GetCurrentMonth
     wxDateTime::Month returns = (wxDateTime::GetCurrentMonth(cal));
     // push the result number
@@ -492,7 +492,7 @@ static int LUACALL wxLua_wxDateTime_GetCurrentYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Calendar cal = wxDateTime::Gregorian
-    wxDateTime::Calendar cal = (argCount >= 1 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 1) : wxDateTime::Gregorian);
+    wxDateTime::Calendar cal = (argCount >= 1 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 1) : (wxDateTime::Calendar)wxDateTime::Gregorian);
     // call GetCurrentYear
     int returns = (wxDateTime::GetCurrentYear(cal));
     // push the result number
@@ -537,7 +537,7 @@ static int LUACALL wxLua_wxDateTime_GetDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetDay
@@ -565,7 +565,7 @@ static int LUACALL wxLua_wxDateTime_GetDayOfYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetDayOfYear
@@ -593,9 +593,9 @@ static int LUACALL wxLua_wxDateTime_GetEndDST(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxDateTime::Inv_Year);
+    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxDateTime::Inv_Year);
     // call GetEndDST
     // allocate a new object using the copy constructor
     wxDateTime* returns = new wxDateTime(wxDateTime::GetEndDST(year, country));
@@ -616,7 +616,7 @@ static int LUACALL wxLua_wxDateTime_GetHour(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetHour
@@ -676,9 +676,9 @@ static int LUACALL wxLua_wxDateTime_GetLastMonthDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDateTime::Inv_Year);
+    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetLastMonthDay
@@ -701,9 +701,9 @@ static int LUACALL wxLua_wxDateTime_GetLastWeekDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDateTime::Inv_Year);
+    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // wxDateTime::WeekDay weekday
     wxDateTime::WeekDay weekday = (wxDateTime::WeekDay)wxlua_getenumtype(L, 2);
     // get this
@@ -744,7 +744,7 @@ static int LUACALL wxLua_wxDateTime_GetMillisecond(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetMillisecond
@@ -772,7 +772,7 @@ static int LUACALL wxLua_wxDateTime_GetMinute(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetMinute
@@ -816,7 +816,7 @@ static int LUACALL wxLua_wxDateTime_GetMonth(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetMonth
@@ -844,7 +844,7 @@ static int LUACALL wxLua_wxDateTime_GetMonthName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::NameFlags flags = wxDateTime::Name_Full
-    wxDateTime::NameFlags flags = (argCount >= 2 ? (wxDateTime::NameFlags)wxlua_getenumtype(L, 2) : wxDateTime::Name_Full);
+    wxDateTime::NameFlags flags = (argCount >= 2 ? (wxDateTime::NameFlags)wxlua_getenumtype(L, 2) : (wxDateTime::NameFlags)wxDateTime::Name_Full);
     // wxDateTime::Month month
     wxDateTime::Month month = (wxDateTime::Month)wxlua_getenumtype(L, 1);
     // call GetMonthName
@@ -885,9 +885,9 @@ static int LUACALL wxLua_wxDateTime_GetNumberOfDays1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Calendar cal = wxDateTime::Gregorian
-    wxDateTime::Calendar cal = (argCount >= 3 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 3) : wxDateTime::Gregorian);
+    wxDateTime::Calendar cal = (argCount >= 3 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 3) : (wxDateTime::Calendar)wxDateTime::Gregorian);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxDateTime::Inv_Year);
+    int year = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month
     wxDateTime::Month month = (wxDateTime::Month)wxlua_getenumtype(L, 1);
     // call GetNumberOfDays
@@ -915,7 +915,7 @@ static int LUACALL wxLua_wxDateTime_GetNumberOfDays(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Calendar cal = wxDateTime::Gregorian
-    wxDateTime::Calendar cal = (argCount >= 2 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 2) : wxDateTime::Gregorian);
+    wxDateTime::Calendar cal = (argCount >= 2 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 2) : (wxDateTime::Calendar)wxDateTime::Gregorian);
     // int year
     int year = (int)wxlua_getnumbertype(L, 1);
     // call GetNumberOfDays
@@ -980,7 +980,7 @@ static int LUACALL wxLua_wxDateTime_GetSecond(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetSecond
@@ -1058,7 +1058,7 @@ static int LUACALL wxLua_wxDateTime_GetWeek(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::WeekDay weekday = wxDateTime::Mon
-    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : wxDateTime::Mon);
+    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : (wxDateTime::WeekDay)wxDateTime::Mon);
     // wxDateTime::wxDateTime_t numWeek
     wxDateTime::wxDateTime_t numWeek = (wxDateTime::wxDateTime_t)wxlua_getnumbertype(L, 2);
     // get this
@@ -1085,7 +1085,7 @@ static int LUACALL wxLua_wxDateTime_GetWeekDay1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetWeekDay
@@ -1113,11 +1113,11 @@ static int LUACALL wxLua_wxDateTime_GetWeekDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDateTime::Inv_Year);
+    int year = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 4 ? (wxDateTime::Month)wxlua_getenumtype(L, 4) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 4 ? (wxDateTime::Month)wxlua_getenumtype(L, 4) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // int n = 1
-    int n = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int n = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // wxDateTime::WeekDay weekday
     wxDateTime::WeekDay weekday = (wxDateTime::WeekDay)wxlua_getenumtype(L, 2);
     // get this
@@ -1163,7 +1163,7 @@ static int LUACALL wxLua_wxDateTime_GetWeekDayName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::NameFlags flags = wxDateTime::Name_Full
-    wxDateTime::NameFlags flags = (argCount >= 2 ? (wxDateTime::NameFlags)wxlua_getenumtype(L, 2) : wxDateTime::Name_Full);
+    wxDateTime::NameFlags flags = (argCount >= 2 ? (wxDateTime::NameFlags)wxlua_getenumtype(L, 2) : (wxDateTime::NameFlags)wxDateTime::Name_Full);
     // wxDateTime::WeekDay weekday
     wxDateTime::WeekDay weekday = (wxDateTime::WeekDay)wxlua_getenumtype(L, 1);
     // call GetWeekDayName
@@ -1183,9 +1183,9 @@ static int LUACALL wxLua_wxDateTime_GetWeekOfMonth(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 3 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 3 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // wxDateTime::WeekFlags flags = wxDateTime::Monday_First
-    wxDateTime::WeekFlags flags = (argCount >= 2 ? (wxDateTime::WeekFlags)wxlua_getenumtype(L, 2) : wxDateTime::Monday_First);
+    wxDateTime::WeekFlags flags = (argCount >= 2 ? (wxDateTime::WeekFlags)wxlua_getenumtype(L, 2) : (wxDateTime::WeekFlags)wxDateTime::Monday_First);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetWeekOfMonth
@@ -1213,9 +1213,9 @@ static int LUACALL wxLua_wxDateTime_GetWeekOfYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 3 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 3 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // wxDateTime::WeekFlags flags = wxDateTime::Monday_First
-    wxDateTime::WeekFlags flags = (argCount >= 2 ? (wxDateTime::WeekFlags)wxlua_getenumtype(L, 2) : wxDateTime::Monday_First);
+    wxDateTime::WeekFlags flags = (argCount >= 2 ? (wxDateTime::WeekFlags)wxlua_getenumtype(L, 2) : (wxDateTime::WeekFlags)wxDateTime::Monday_First);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetWeekOfYear
@@ -1243,7 +1243,7 @@ static int LUACALL wxLua_wxDateTime_GetYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime::TimeZone tz = wxLua_wxDateTime_TimeZone_Local
-    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : &wxLua_wxDateTime_TimeZone_Local);
+    const wxDateTime::TimeZone * tz = (argCount >= 2 ? (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone) : (const wxDateTime::TimeZone *)&wxLua_wxDateTime_TimeZone_Local);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call GetYear
@@ -1332,7 +1332,7 @@ static int LUACALL wxLua_wxDateTime_IsDST(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call IsDST
@@ -1360,9 +1360,9 @@ static int LUACALL wxLua_wxDateTime_IsDSTApplicable(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxDateTime::Inv_Year);
+    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxDateTime::Inv_Year);
     // call IsDSTApplicable
     bool returns = (wxDateTime::IsDSTApplicable(year, country));
     // push the result flag
@@ -1532,9 +1532,9 @@ static int LUACALL wxLua_wxDateTime_IsLeapYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Calendar cal = wxDateTime::Gregorian
-    wxDateTime::Calendar cal = (argCount >= 2 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 2) : wxDateTime::Gregorian);
+    wxDateTime::Calendar cal = (argCount >= 2 ? (wxDateTime::Calendar)wxlua_getenumtype(L, 2) : (wxDateTime::Calendar)wxDateTime::Gregorian);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxDateTime::Inv_Year);
+    int year = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxDateTime::Inv_Year);
     // call IsLeapYear
     bool returns = (wxDateTime::IsLeapYear(year, cal));
     // push the result flag
@@ -1696,7 +1696,7 @@ static int LUACALL wxLua_wxDateTime_IsWestEuropeanCountry(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 1 ? (wxDateTime::Country)wxlua_getenumtype(L, 1) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 1 ? (wxDateTime::Country)wxlua_getenumtype(L, 1) : (wxDateTime::Country)wxDateTime::Country_Default);
     // call IsWestEuropeanCountry
     bool returns = (wxDateTime::IsWestEuropeanCountry(country));
     // push the result flag
@@ -1714,7 +1714,7 @@ static int LUACALL wxLua_wxDateTime_IsWorkDay1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call IsWorkDay
@@ -1734,7 +1734,7 @@ static int LUACALL wxLua_wxDateTime_IsWorkDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::Country country = wxDateTime::Country_Default
-    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : wxDateTime::Country_Default);
+    wxDateTime::Country country = (argCount >= 2 ? (wxDateTime::Country)wxlua_getenumtype(L, 2) : (wxDateTime::Country)wxDateTime::Country_Default);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call IsWorkDay
@@ -1754,7 +1754,7 @@ static int LUACALL wxLua_wxDateTime_MakeFromTimezone(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxDateTime::TimeZone tz
     const wxDateTime::TimeZone * tz = (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone);
     // get this
@@ -1776,7 +1776,7 @@ static int LUACALL wxLua_wxDateTime_MakeFromUTC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call MakeFromUTC
@@ -1796,7 +1796,7 @@ static int LUACALL wxLua_wxDateTime_MakeGMT(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call MakeGMT
@@ -1816,7 +1816,7 @@ static int LUACALL wxLua_wxDateTime_MakeTimezone(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxDateTime::TimeZone tz
     const wxDateTime::TimeZone * tz = (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone);
     // get this
@@ -1838,7 +1838,7 @@ static int LUACALL wxLua_wxDateTime_MakeUTC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call MakeUTC
@@ -1978,9 +1978,9 @@ static int LUACALL wxLua_wxDateTime_ParseFormat3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDateTime dateDef = wxDefaultDateTime
-    const wxDateTime * dateDef = (argCount >= 4 ? (const wxDateTime *)wxluaT_getuserdatatype(L, 4, wxluatype_wxDateTime) : &wxDefaultDateTime);
+    const wxDateTime * dateDef = (argCount >= 4 ? (const wxDateTime *)wxluaT_getuserdatatype(L, 4, wxluatype_wxDateTime) : (const wxDateTime *)&wxDefaultDateTime);
     // wxString format = "%c"
-    wxString format = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("%c")));
+    wxString format = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString)wxString(wxT("%c")));
     // wxString date
     wxString date = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2391,17 +2391,17 @@ static int LUACALL wxLua_wxDateTime_SetToDMY(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int millisec = 0
-    int millisec = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int millisec = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // int second = 0
-    int second = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int second = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // int minute = 0
-    int minute = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int minute = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int hour = 0
-    int hour = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int hour = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDateTime::Inv_Year);
+    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // int day
     int day = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -2465,9 +2465,9 @@ static int LUACALL wxLua_wxDateTime_SetToLastMonthDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDateTime::Inv_Year);
+    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call SetToLastMonthDay
@@ -2487,9 +2487,9 @@ static int LUACALL wxLua_wxDateTime_SetToLastWeekDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDateTime::Inv_Year);
+    int year = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 3 ? (wxDateTime::Month)wxlua_getenumtype(L, 3) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // wxDateTime::WeekDay weekday
     wxDateTime::WeekDay weekday = (wxDateTime::WeekDay)wxlua_getenumtype(L, 2);
     // get this
@@ -2549,7 +2549,7 @@ static int LUACALL wxLua_wxDateTime_SetToTheWeek(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::WeekDay weekday = wxDateTime::Mon
-    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : wxDateTime::Mon);
+    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : (wxDateTime::WeekDay)wxDateTime::Mon);
     // wxDateTime::wxDateTime_t numWeek
     wxDateTime::wxDateTime_t numWeek = (wxDateTime::wxDateTime_t)wxlua_getnumbertype(L, 2);
     // get this
@@ -2573,11 +2573,11 @@ static int LUACALL wxLua_wxDateTime_SetToWeekDay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDateTime::Inv_Year);
+    int year = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 4 ? (wxDateTime::Month)wxlua_getenumtype(L, 4) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 4 ? (wxDateTime::Month)wxlua_getenumtype(L, 4) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // int n = 1
-    int n = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int n = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // wxDateTime::WeekDay weekday
     wxDateTime::WeekDay weekday = (wxDateTime::WeekDay)wxlua_getenumtype(L, 2);
     // get this
@@ -2619,7 +2619,7 @@ static int LUACALL wxLua_wxDateTime_SetToWeekOfYear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDateTime::WeekDay weekday = wxDateTime::Mon
-    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : wxDateTime::Mon);
+    wxDateTime::WeekDay weekday = (argCount >= 3 ? (wxDateTime::WeekDay)wxlua_getenumtype(L, 3) : (wxDateTime::WeekDay)wxDateTime::Mon);
     // wxDateTime::wxDateTime_t numWeek
     wxDateTime::wxDateTime_t numWeek = (wxDateTime::wxDateTime_t)wxlua_getnumbertype(L, 2);
     // int year
@@ -2725,7 +2725,7 @@ static int LUACALL wxLua_wxDateTime_ToGMT(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call ToGMT
@@ -2748,7 +2748,7 @@ static int LUACALL wxLua_wxDateTime_ToTimezone(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool noDST = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxDateTime::TimeZone tz
     const wxDateTime::TimeZone * tz = (const wxDateTime::TimeZone *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime_TimeZone);
     // get this
@@ -2773,7 +2773,7 @@ static int LUACALL wxLua_wxDateTime_ToUTC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool noDST = false
-    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool noDST = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxDateTime * self = (wxDateTime *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDateTime);
     // call ToUTC
@@ -2990,17 +2990,17 @@ static int LUACALL wxLua_wxDateTimeFromDMY_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int millisec = 0
-    int millisec = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int millisec = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // int second = 0
-    int second = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int second = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int minute = 0
-    int minute = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int minute = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int hour = 0
-    int hour = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int hour = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int year = wxDateTime::Inv_Year
-    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDateTime::Inv_Year);
+    int year = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDateTime::Inv_Year);
     // wxDateTime::Month month = wxDateTime::Inv_Month
-    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : wxDateTime::Inv_Month);
+    wxDateTime::Month month = (argCount >= 2 ? (wxDateTime::Month)wxlua_getenumtype(L, 2) : (wxDateTime::Month)wxDateTime::Inv_Month);
     // int day
     int day = (int)wxlua_getnumbertype(L, 1);
     // call constructor
@@ -3644,7 +3644,7 @@ static int LUACALL wxLua_wxDateTimeArray_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t copies = 1
-    size_t copies = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t copies = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // const wxDateTime dateTime
     const wxDateTime * dateTime = (const wxDateTime *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDateTime);
     // get this
@@ -3732,7 +3732,7 @@ static int LUACALL wxLua_wxDateTimeArray_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t copies = 1
-    size_t copies = (argCount >= 4 ? (size_t)wxlua_getuintegertype(L, 4) : 1);
+    size_t copies = (argCount >= 4 ? (size_t)wxlua_getuintegertype(L, 4) : (size_t)1);
     // int nIndex
     int nIndex = (int)wxlua_getnumbertype(L, 3);
     // const wxDateTime dt
@@ -3810,7 +3810,7 @@ static int LUACALL wxLua_wxDateTimeArray_RemoveAt(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t count = 1
-    size_t count = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t count = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t nIndex
     size_t nIndex = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -4010,7 +4010,7 @@ static int LUACALL wxLua_wxTimeSpan_Format(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString format = "%H:%M:%S"
-    wxString format = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("%H:%M:%S")));
+    wxString format = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (wxString)wxString(wxT("%H:%M:%S")));
     // get this
     wxTimeSpan * self = (wxTimeSpan *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTimeSpan);
     // call Format
@@ -4513,11 +4513,11 @@ static int LUACALL wxLua_wxTimeSpan_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long milliseconds = 0
-    long milliseconds = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : 0);
+    long milliseconds = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : (long)0);
     // long seconds = 0
-    long seconds = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long seconds = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long minutes = 0
-    long minutes = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : 0);
+    long minutes = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)0);
     // long hours
     long hours = (long)wxlua_getnumbertype(L, 1);
     // call constructor
@@ -5087,13 +5087,13 @@ static int LUACALL wxLua_wxDateSpan_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int days = 0
-    int days = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int days = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int weeks = 0
-    int weeks = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int weeks = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int months = 0
-    int months = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int months = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int years = 0
-    int years = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int years = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxDateSpan* returns = new wxDateSpan(years, months, weeks, days);
     // add to tracked memory list
@@ -5349,7 +5349,7 @@ static int LUACALL wxLua_wxStopWatch_Start(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long t0 = 0
-    long t0 = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : 0);
+    long t0 = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)0);
     // get this
     wxStopWatch * self = (wxStopWatch *)wxluaT_getuserdatatype(L, 1, wxluatype_wxStopWatch);
     // call Start

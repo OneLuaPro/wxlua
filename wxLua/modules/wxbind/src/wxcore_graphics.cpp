@@ -653,7 +653,7 @@ static int LUACALL wxLua_wxGraphicsPenInfo_LinearGradient1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGraphicsMatrix matrix = wxNullGraphicsMatrix
-    const wxGraphicsMatrix * matrix = (argCount >= 7 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 7, wxluatype_wxGraphicsMatrix) : &wxNullGraphicsMatrix);
+    const wxGraphicsMatrix * matrix = (argCount >= 7 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 7, wxluatype_wxGraphicsMatrix) : (const wxGraphicsMatrix *)&wxNullGraphicsMatrix);
     // const wxGraphicsGradientStops stops
     const wxGraphicsGradientStops * stops = (const wxGraphicsGradientStops *)wxluaT_getuserdatatype(L, 6, wxluatype_wxGraphicsGradientStops);
     // wxDouble y2
@@ -686,7 +686,7 @@ static int LUACALL wxLua_wxGraphicsPenInfo_LinearGradient(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGraphicsMatrix matrix = wxNullGraphicsMatrix
-    const wxGraphicsMatrix * matrix = (argCount >= 8 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 8, wxluatype_wxGraphicsMatrix) : &wxNullGraphicsMatrix);
+    const wxGraphicsMatrix * matrix = (argCount >= 8 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 8, wxluatype_wxGraphicsMatrix) : (const wxGraphicsMatrix *)&wxNullGraphicsMatrix);
     // const wxColour c2
     const wxColour * c2 = (const wxColour *)wxluaT_getuserdatatype(L, 7, wxluatype_wxColour);
     // const wxColour c1
@@ -721,7 +721,7 @@ static int LUACALL wxLua_wxGraphicsPenInfo_RadialGradient1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGraphicsMatrix matrix = wxNullGraphicsMatrix
-    const wxGraphicsMatrix * matrix = (argCount >= 8 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 8, wxluatype_wxGraphicsMatrix) : &wxNullGraphicsMatrix);
+    const wxGraphicsMatrix * matrix = (argCount >= 8 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 8, wxluatype_wxGraphicsMatrix) : (const wxGraphicsMatrix *)&wxNullGraphicsMatrix);
     // const wxGraphicsGradientStops stops
     const wxGraphicsGradientStops * stops = (const wxGraphicsGradientStops *)wxluaT_getuserdatatype(L, 7, wxluatype_wxGraphicsGradientStops);
     // wxDouble radius
@@ -756,7 +756,7 @@ static int LUACALL wxLua_wxGraphicsPenInfo_RadialGradient(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGraphicsMatrix matrix = wxNullGraphicsMatrix
-    const wxGraphicsMatrix * matrix = (argCount >= 9 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 9, wxluatype_wxGraphicsMatrix) : &wxNullGraphicsMatrix);
+    const wxGraphicsMatrix * matrix = (argCount >= 9 ? (const wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 9, wxluatype_wxGraphicsMatrix) : (const wxGraphicsMatrix *)&wxNullGraphicsMatrix);
     // const wxColour cColor
     const wxColour * cColor = (const wxColour *)wxluaT_getuserdatatype(L, 8, wxluatype_wxColour);
     // const wxColour oColor
@@ -857,9 +857,9 @@ static int LUACALL wxLua_wxGraphicsPenInfo_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPenStyle style = wxPENSTYLE_SOLID
-    wxPenStyle style = (argCount >= 3 ? (wxPenStyle)wxlua_getenumtype(L, 3) : wxPENSTYLE_SOLID);
+    wxPenStyle style = (argCount >= 3 ? (wxPenStyle)wxlua_getenumtype(L, 3) : (wxPenStyle)wxPENSTYLE_SOLID);
     // wxDouble width = 1.0
-    wxDouble width = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 1.0);
+    wxDouble width = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)1.0);
     // const wxColour colour
     const wxColour * colour = (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour);
     // call constructor
@@ -1309,17 +1309,17 @@ static int LUACALL wxLua_wxGraphicsMatrix_Get(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble ty = NULL
-    wxDouble * ty = (argCount >= 7 ? (wxDouble *)wxlua_touserdata(L, 7) : NULL);
+    wxDouble * ty = (argCount >= 7 ? (wxDouble *)wxlua_touserdata(L, 7) : (wxDouble *)NULL);
     // wxDouble tx = NULL
-    wxDouble * tx = (argCount >= 6 ? (wxDouble *)wxlua_touserdata(L, 6) : NULL);
+    wxDouble * tx = (argCount >= 6 ? (wxDouble *)wxlua_touserdata(L, 6) : (wxDouble *)NULL);
     // wxDouble d = NULL
-    wxDouble * d = (argCount >= 5 ? (wxDouble *)wxlua_touserdata(L, 5) : NULL);
+    wxDouble * d = (argCount >= 5 ? (wxDouble *)wxlua_touserdata(L, 5) : (wxDouble *)NULL);
     // wxDouble c = NULL
-    wxDouble * c = (argCount >= 4 ? (wxDouble *)wxlua_touserdata(L, 4) : NULL);
+    wxDouble * c = (argCount >= 4 ? (wxDouble *)wxlua_touserdata(L, 4) : (wxDouble *)NULL);
     // wxDouble b = NULL
-    wxDouble * b = (argCount >= 3 ? (wxDouble *)wxlua_touserdata(L, 3) : NULL);
+    wxDouble * b = (argCount >= 3 ? (wxDouble *)wxlua_touserdata(L, 3) : (wxDouble *)NULL);
     // wxDouble a = NULL
-    wxDouble * a = (argCount >= 2 ? (wxDouble *)wxlua_touserdata(L, 2) : NULL);
+    wxDouble * a = (argCount >= 2 ? (wxDouble *)wxlua_touserdata(L, 2) : (wxDouble *)NULL);
     // get this
     wxGraphicsMatrix * self = (wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsMatrix);
     // call Get
@@ -1453,17 +1453,17 @@ static int LUACALL wxLua_wxGraphicsMatrix_Set(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble ty = 0.0
-    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : 0.0);
+    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : (wxDouble)0.0);
     // wxDouble tx = 0.0
-    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : 0.0);
+    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : (wxDouble)0.0);
     // wxDouble d = 1.0
-    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : 1.0);
+    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : (wxDouble)1.0);
     // wxDouble c = 0.0
-    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : 0.0);
+    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : (wxDouble)0.0);
     // wxDouble b = 0.0
-    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : 0.0);
+    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : (wxDouble)0.0);
     // wxDouble a = 1.0
-    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 1.0);
+    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)1.0);
     // get this
     wxGraphicsMatrix * self = (wxGraphicsMatrix *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsMatrix);
     // call Set
@@ -1928,7 +1928,7 @@ static int LUACALL wxLua_wxGraphicsPath_Contains1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPolygonFillMode fillStyle = wxODDEVEN_RULE
-    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : wxODDEVEN_RULE);
+    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : (wxPolygonFillMode)wxODDEVEN_RULE);
     // const wxPoint2DDouble c
     const wxPoint2DDouble * c = (const wxPoint2DDouble *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPoint2DDouble);
     // get this
@@ -1953,7 +1953,7 @@ static int LUACALL wxLua_wxGraphicsPath_Contains(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPolygonFillMode fillStyle = wxODDEVEN_RULE
-    wxPolygonFillMode fillStyle = (argCount >= 4 ? (wxPolygonFillMode)wxlua_getenumtype(L, 4) : wxODDEVEN_RULE);
+    wxPolygonFillMode fillStyle = (argCount >= 4 ? (wxPolygonFillMode)wxlua_getenumtype(L, 4) : (wxPolygonFillMode)wxODDEVEN_RULE);
     // wxDouble y
     wxDouble y = (wxDouble)wxlua_getnumbertype(L, 3);
     // wxDouble x
@@ -2403,9 +2403,9 @@ static int LUACALL wxLua_wxGraphicsGradientStop_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // float pos = 0.0
-    float pos = (argCount >= 2 ? (float)wxlua_getnumbertype(L, 2) : 0.0);
+    float pos = (argCount >= 2 ? (float)wxlua_getnumbertype(L, 2) : (float)0.0);
     // wxColour col = wxTransparentColour
-    wxColour col = (argCount >= 1 ? *(wxColour*)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : wxTransparentColour);
+    wxColour col = (argCount >= 1 ? *(wxColour*)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : (wxColour)wxTransparentColour);
     // call constructor
     wxGraphicsGradientStop* returns = new wxGraphicsGradientStop(col, pos);
     // add to tracked memory list
@@ -2610,9 +2610,9 @@ static int LUACALL wxLua_wxGraphicsGradientStops_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxColour endCol = wxTransparentColour
-    wxColour endCol = (argCount >= 2 ? *(wxColour*)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : wxTransparentColour);
+    wxColour endCol = (argCount >= 2 ? *(wxColour*)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : (wxColour)wxTransparentColour);
     // wxColour startCol = wxTransparentColour
-    wxColour startCol = (argCount >= 1 ? *(wxColour*)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : wxTransparentColour);
+    wxColour startCol = (argCount >= 1 ? *(wxColour*)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : (wxColour)wxTransparentColour);
     // call constructor
     wxGraphicsGradientStops* returns = new wxGraphicsGradientStops(startCol, endCol);
     // add to tracked memory list
@@ -2975,7 +2975,7 @@ static int LUACALL wxLua_wxGraphicsContext_CreateFont2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxFONTFLAG_DEFAULT
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxFONTFLAG_DEFAULT);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxFONTFLAG_DEFAULT);
     // const wxString facename
     const wxString facename = wxlua_getwxStringtype(L, 3);
     // double sizeInPixels
@@ -3172,17 +3172,17 @@ static int LUACALL wxLua_wxGraphicsContext_CreateMatrix(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble ty = 0.0
-    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : 0.0);
+    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : (wxDouble)0.0);
     // wxDouble tx = 0.0
-    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : 0.0);
+    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : (wxDouble)0.0);
     // wxDouble d = 1.0
-    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : 1.0);
+    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : (wxDouble)1.0);
     // wxDouble c = 0.0
-    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : 0.0);
+    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : (wxDouble)0.0);
     // wxDouble b = 0.0
-    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : 0.0);
+    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : (wxDouble)0.0);
     // wxDouble a = 1.0
-    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 1.0);
+    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)1.0);
     // get this
     wxGraphicsContext * self = (wxGraphicsContext *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsContext);
     // call CreateMatrix
@@ -3487,7 +3487,7 @@ static int LUACALL wxLua_wxGraphicsContext_DrawLines(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPolygonFillMode fillStyle = wxODDEVEN_RULE
-    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : wxODDEVEN_RULE);
+    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : (wxPolygonFillMode)wxODDEVEN_RULE);
     // wxPoint2DDoubleArray_FromLuaTable points
     wxLuaSharedPtr<std::vector<wxPoint2DDouble> > points = wxlua_getwxPoint2DDoubleArray(L, 2);
     // get this
@@ -3507,7 +3507,7 @@ static int LUACALL wxLua_wxGraphicsContext_DrawPath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPolygonFillMode fillStyle = wxODDEVEN_RULE
-    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : wxODDEVEN_RULE);
+    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : (wxPolygonFillMode)wxODDEVEN_RULE);
     // const wxGraphicsPath path
     const wxGraphicsPath * path = (const wxGraphicsPath *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGraphicsPath);
     // get this
@@ -3663,7 +3663,7 @@ static int LUACALL wxLua_wxGraphicsContext_EnableOffset(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGraphicsContext * self = (wxGraphicsContext *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsContext);
     // call EnableOffset
@@ -3725,7 +3725,7 @@ static int LUACALL wxLua_wxGraphicsContext_FillPath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPolygonFillMode fillStyle = wxODDEVEN_RULE
-    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : wxODDEVEN_RULE);
+    wxPolygonFillMode fillStyle = (argCount >= 3 ? (wxPolygonFillMode)wxlua_getenumtype(L, 3) : (wxPolygonFillMode)wxODDEVEN_RULE);
     // const wxGraphicsPath path
     const wxGraphicsPath * path = (const wxGraphicsPath *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGraphicsPath);
     // get this
@@ -4324,9 +4324,9 @@ static int LUACALL wxLua_wxGraphicsContext_StartPage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble height = 0
-    wxDouble height = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : 0);
+    wxDouble height = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : (wxDouble)0);
     // wxDouble width = 0
-    wxDouble width = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 0);
+    wxDouble width = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)0);
     // get this
     wxGraphicsContext * self = (wxGraphicsContext *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsContext);
     // call StartPage
@@ -5034,17 +5034,17 @@ static int LUACALL wxLua_wxGraphicsRenderer_CreateMatrix(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDouble ty = 0.0
-    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : 0.0);
+    wxDouble ty = (argCount >= 7 ? (wxDouble)wxlua_getnumbertype(L, 7) : (wxDouble)0.0);
     // wxDouble tx = 0.0
-    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : 0.0);
+    wxDouble tx = (argCount >= 6 ? (wxDouble)wxlua_getnumbertype(L, 6) : (wxDouble)0.0);
     // wxDouble d = 1.0
-    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : 1.0);
+    wxDouble d = (argCount >= 5 ? (wxDouble)wxlua_getnumbertype(L, 5) : (wxDouble)1.0);
     // wxDouble c = 0.0
-    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : 0.0);
+    wxDouble c = (argCount >= 4 ? (wxDouble)wxlua_getnumbertype(L, 4) : (wxDouble)0.0);
     // wxDouble b = 0.0
-    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : 0.0);
+    wxDouble b = (argCount >= 3 ? (wxDouble)wxlua_getnumbertype(L, 3) : (wxDouble)0.0);
     // wxDouble a = 1.0
-    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : 1.0);
+    wxDouble a = (argCount >= 2 ? (wxDouble)wxlua_getnumbertype(L, 2) : (wxDouble)1.0);
     // get this
     wxGraphicsRenderer * self = (wxGraphicsRenderer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGraphicsRenderer);
     // call CreateMatrix
@@ -5232,9 +5232,9 @@ static int LUACALL wxLua_wxGraphicsRenderer_GetVersion(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int micro = NULL
-    int * micro = (argCount >= 4 ? (int *)wxlua_touserdata(L, 4) : NULL);
+    int * micro = (argCount >= 4 ? (int *)wxlua_touserdata(L, 4) : (int *)NULL);
     // int minor = NULL
-    int * minor = (argCount >= 3 ? (int *)wxlua_touserdata(L, 3) : NULL);
+    int * minor = (argCount >= 3 ? (int *)wxlua_touserdata(L, 3) : (int *)NULL);
     // int major
     int * major = (int *)wxlua_touserdata(L, 2);
     // get this

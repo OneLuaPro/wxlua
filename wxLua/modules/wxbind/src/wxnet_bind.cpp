@@ -452,7 +452,7 @@ static int LUACALL wxLua_wxSocketBase_SetEventHandler(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = -1
-    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // wxEvtHandler handler
     wxEvtHandler * handler = (wxEvtHandler *)wxluaT_getuserdatatype(L, 2, wxluatype_wxEvtHandler);
     // get this
@@ -542,9 +542,9 @@ static int LUACALL wxLua_wxSocketBase_Wait(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long millisecond = 0
-    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketBase * self = (wxSocketBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketBase);
     // call Wait
@@ -564,9 +564,9 @@ static int LUACALL wxLua_wxSocketBase_WaitForLost(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long millisecond = 0
-    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketBase * self = (wxSocketBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketBase);
     // call WaitForLost
@@ -586,9 +586,9 @@ static int LUACALL wxLua_wxSocketBase_WaitForRead(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long millisecond = 0
-    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketBase * self = (wxSocketBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketBase);
     // call WaitForRead
@@ -608,9 +608,9 @@ static int LUACALL wxLua_wxSocketBase_WaitForWrite(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long millisecond = 0
-    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketBase * self = (wxSocketBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketBase);
     // call WaitForWrite
@@ -735,7 +735,7 @@ static int LUACALL wxLua_wxSocketClient_Connect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool wait = true
-    bool wait = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool wait = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxSockAddress address
     wxSockAddress * address = (wxSockAddress *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSockAddress);
     // get this
@@ -757,9 +757,9 @@ static int LUACALL wxLua_wxSocketClient_WaitOnConnect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long milliseconds = 0
-    long milliseconds = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long milliseconds = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketClient * self = (wxSocketClient *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketClient);
     // call WaitOnConnect
@@ -782,7 +782,7 @@ static int LUACALL wxLua_wxSocketClient_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSocketFlags flags = wxSOCKET_NONE
-    wxSocketFlags flags = (argCount >= 1 ? (wxSocketFlags)wxlua_getenumtype(L, 1) : wxSOCKET_NONE);
+    wxSocketFlags flags = (argCount >= 1 ? (wxSocketFlags)wxlua_getenumtype(L, 1) : (wxSocketFlags)wxSOCKET_NONE);
     // call constructor
     wxSocketClient* returns = new wxSocketClient(flags);
     // add to tracked memory list
@@ -834,7 +834,7 @@ static int LUACALL wxLua_wxSocketServer_Accept(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool wait = true
-    bool wait = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool wait = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxSocketServer * self = (wxSocketServer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketServer);
     // call Accept
@@ -854,7 +854,7 @@ static int LUACALL wxLua_wxSocketServer_AcceptWith(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool wait = true
-    bool wait = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool wait = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxSocketBase socket
     wxSocketBase * socket = (wxSocketBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSocketBase);
     // get this
@@ -876,9 +876,9 @@ static int LUACALL wxLua_wxSocketServer_WaitForAccept(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long millisecond = 0
-    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long millisecond = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // long seconds = -1
-    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : -1);
+    long seconds = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)-1);
     // get this
     wxSocketServer * self = (wxSocketServer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSocketServer);
     // call WaitForAccept
@@ -901,7 +901,7 @@ static int LUACALL wxLua_wxSocketServer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSocketFlags flags = wxSOCKET_NONE
-    wxSocketFlags flags = (argCount >= 2 ? (wxSocketFlags)wxlua_getenumtype(L, 2) : wxSOCKET_NONE);
+    wxSocketFlags flags = (argCount >= 2 ? (wxSocketFlags)wxlua_getenumtype(L, 2) : (wxSocketFlags)wxSOCKET_NONE);
     // wxSockAddress address
     wxSockAddress * address = (wxSockAddress *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSockAddress);
     // call constructor
@@ -1023,7 +1023,7 @@ static int LUACALL wxLua_wxSocketEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxSocketEvent* returns = new wxSocketEvent(id);
     // add to tracked memory list
@@ -1780,7 +1780,7 @@ static int LUACALL wxLua_wxFTP_GetDirList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString wildcard = ""
-    const wxString wildcard = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString wildcard = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxArrayString files
     wxArrayString * files = (wxArrayString *)wxluaT_getuserdatatype(L, 2, wxluatype_wxArrayString);
     // get this
@@ -1832,7 +1832,7 @@ static int LUACALL wxLua_wxFTP_GetFilesList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString wildcard = ""
-    const wxString wildcard = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString wildcard = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxArrayString files
     wxArrayString * files = (wxArrayString *)wxluaT_getuserdatatype(L, 2, wxluatype_wxArrayString);
     // get this
@@ -2535,7 +2535,7 @@ static int LUACALL wxLua_wxURI_Resolve(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxURI_STRICT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxURI_STRICT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxURI_STRICT);
     // const wxURI base
     const wxURI * base = (const wxURI *)wxluaT_getuserdatatype(L, 2, wxluatype_wxURI);
     // get this

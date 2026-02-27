@@ -1266,9 +1266,9 @@ static int LUACALL wxLua_wxStringTokenizer_SetString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxStringTokenizerMode mode = wxTOKEN_DEFAULT
-    wxStringTokenizerMode mode = (argCount >= 4 ? (wxStringTokenizerMode)wxlua_getenumtype(L, 4) : wxTOKEN_DEFAULT);
+    wxStringTokenizerMode mode = (argCount >= 4 ? (wxStringTokenizerMode)wxlua_getenumtype(L, 4) : (wxStringTokenizerMode)wxTOKEN_DEFAULT);
     // const wxString delims = wxDEFAULT_DELIMITERS
-    const wxString delims = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxDEFAULT_DELIMITERS));
+    const wxString delims = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxDEFAULT_DELIMITERS));
     // const wxString str
     const wxString str = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1306,9 +1306,9 @@ static int LUACALL wxLua_wxStringTokenizer_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxStringTokenizerMode mode = wxTOKEN_DEFAULT
-    wxStringTokenizerMode mode = (argCount >= 3 ? (wxStringTokenizerMode)wxlua_getenumtype(L, 3) : wxTOKEN_DEFAULT);
+    wxStringTokenizerMode mode = (argCount >= 3 ? (wxStringTokenizerMode)wxlua_getenumtype(L, 3) : (wxStringTokenizerMode)wxTOKEN_DEFAULT);
     // const wxString delims = wxDEFAULT_DELIMITERS
-    const wxString delims = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxDEFAULT_DELIMITERS));
+    const wxString delims = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxDEFAULT_DELIMITERS));
     // const wxString str
     const wxString str = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -1430,7 +1430,7 @@ static int LUACALL wxLua_wxStringClientData_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString data = ""
-    const wxString data = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString data = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxStringClientData* returns = new wxStringClientData(data);
     // push the constructed class pointer
@@ -2881,7 +2881,7 @@ static int LUACALL wxLua_wxArrayInt_Index(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool searchFromEnd = false
-    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int n
     int n = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -2911,7 +2911,7 @@ static int LUACALL wxLua_wxArrayInt_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int copies = 1
-    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int n
     int n = (int)wxlua_getnumbertype(L, 3);
     // int num
@@ -3238,7 +3238,7 @@ static int LUACALL wxLua_wxArrayDouble_Index(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool searchFromEnd = false
-    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // double n
     double n = (double)wxlua_getnumbertype(L, 2);
     // get this
@@ -3268,7 +3268,7 @@ static int LUACALL wxLua_wxArrayDouble_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int copies = 1
-    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int n
     int n = (int)wxlua_getnumbertype(L, 3);
     // double num
@@ -3495,7 +3495,7 @@ static int LUACALL wxLua_wxArrayString_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t copies = 1
-    size_t copies = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t copies = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // const wxString str
     const wxString str = wxlua_getwxStringtype(L, 2);
     // get this
@@ -3593,9 +3593,9 @@ static int LUACALL wxLua_wxArrayString_Index(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bFromEnd = false
-    bool bFromEnd = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool bFromEnd = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // bool bCase = true
-    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString sz
     const wxString sz = wxlua_getwxStringtype(L, 2);
     // get this
@@ -3625,7 +3625,7 @@ static int LUACALL wxLua_wxArrayString_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t copies = 1
-    size_t copies = (argCount >= 4 ? (size_t)wxlua_getuintegertype(L, 4) : 1);
+    size_t copies = (argCount >= 4 ? (size_t)wxlua_getuintegertype(L, 4) : (size_t)1);
     // int nIndex
     int nIndex = (int)wxlua_getnumbertype(L, 3);
     // const wxString str
@@ -3713,7 +3713,7 @@ static int LUACALL wxLua_wxArrayString_RemoveAt(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t count = 1
-    size_t count = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t count = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t nIndex
     size_t nIndex = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -3747,7 +3747,7 @@ static int LUACALL wxLua_wxArrayString_Sort(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool reverseOrder = false
-    bool reverseOrder = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool reverseOrder = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxArrayString * self = (wxArrayString *)wxluaT_getuserdatatype(L, 1, wxluatype_wxArrayString);
     // call Sort
@@ -4135,9 +4135,9 @@ static int LUACALL wxLua_wxLongLong_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned long lo = 0
-    unsigned long lo = (argCount >= 2 ? (unsigned long)wxlua_getuintegertype(L, 2) : 0);
+    unsigned long lo = (argCount >= 2 ? (unsigned long)wxlua_getuintegertype(L, 2) : (unsigned long)0);
     // long hi = 0
-    long hi = (argCount >= 1 ? (long)wxlua_getnumbertype(L, 1) : 0);
+    long hi = (argCount >= 1 ? (long)wxlua_getnumbertype(L, 1) : (long)0);
     // call constructor
     wxLongLong* returns = new wxLongLong(hi, lo);
     // add to tracked memory list
@@ -4285,9 +4285,9 @@ static int LUACALL wxLua_wxULongLong_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned long lo = 0
-    unsigned long lo = (argCount >= 2 ? (unsigned long)wxlua_getuintegertype(L, 2) : 0);
+    unsigned long lo = (argCount >= 2 ? (unsigned long)wxlua_getuintegertype(L, 2) : (unsigned long)0);
     // unsigned long hi = 0
-    unsigned long hi = (argCount >= 1 ? (unsigned long)wxlua_getuintegertype(L, 1) : 0);
+    unsigned long hi = (argCount >= 1 ? (unsigned long)wxlua_getuintegertype(L, 1) : (unsigned long)0);
     // call constructor
     wxULongLong* returns = new wxULongLong(hi, lo);
     // add to tracked memory list
@@ -4703,7 +4703,7 @@ static int LUACALL wxLua_wxMemoryBuffer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t size = wxMemoryBufferData::DefBufSize
-    size_t size = (argCount >= 1 ? (size_t)wxlua_getuintegertype(L, 1) : wxMemoryBufferData::DefBufSize);
+    size_t size = (argCount >= 1 ? (size_t)wxlua_getuintegertype(L, 1) : (size_t)wxMemoryBufferData::DefBufSize);
     // call constructor
     wxMemoryBuffer* returns = new wxMemoryBuffer(size);
     // add to tracked memory list
@@ -5389,7 +5389,7 @@ static int LUACALL wxLua_wxVariant_constructor7(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxEmptyString
-    const wxString name = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxVariantList val
     const wxVariantList * val = (const wxVariantList *)wxluaT_getuserdatatype(L, 1, wxluatype_wxVariantList);
     // call constructor

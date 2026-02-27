@@ -401,9 +401,9 @@ static int LUACALL wxLua_wxLuaPrintout_SetPageInfo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pageTo = 0
-    int pageTo = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int pageTo = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int pageFrom = 0
-    int pageFrom = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int pageFrom = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int maxPage
     int maxPage = (int)wxlua_getnumbertype(L, 3);
     // int minPage
@@ -598,7 +598,7 @@ static int LUACALL wxLua_wxPrinter_Print(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool prompt = true
-    bool prompt = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool prompt = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // wxPrintout printout
     wxPrintout * printout = (wxPrintout *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPrintout);
     // wxWindow parent
@@ -691,7 +691,7 @@ static int LUACALL wxLua_wxPrinter_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPrintDialogData data = NULL
-    wxPrintDialogData * data = (argCount >= 1 ? (wxPrintDialogData *)wxluaT_getuserdatatype(L, 1, wxluatype_wxPrintDialogData) : NULL);
+    wxPrintDialogData * data = (argCount >= 1 ? (wxPrintDialogData *)wxluaT_getuserdatatype(L, 1, wxluatype_wxPrintDialogData) : (wxPrintDialogData *)NULL);
     // call constructor
     wxPrinter* returns = new wxPrinter(data);
     // add to tracked memory list
@@ -2302,7 +2302,7 @@ static int LUACALL wxLua_wxPageSetupDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPageSetupDialogData data = NULL
-    wxPageSetupDialogData * data = (argCount >= 2 ? (wxPageSetupDialogData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPageSetupDialogData) : NULL);
+    wxPageSetupDialogData * data = (argCount >= 2 ? (wxPageSetupDialogData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPageSetupDialogData) : (wxPageSetupDialogData *)NULL);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -2434,7 +2434,7 @@ static int LUACALL wxLua_wxPrintDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPrintDialogData data = NULL
-    wxPrintDialogData * data = (argCount >= 2 ? (wxPrintDialogData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPrintDialogData) : NULL);
+    wxPrintDialogData * data = (argCount >= 2 ? (wxPrintDialogData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPrintDialogData) : (wxPrintDialogData *)NULL);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -3143,13 +3143,13 @@ static int LUACALL wxLua_wxPreviewCanvas_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxPreviewCanvas"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxPreviewCanvas")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxPreviewCanvas")));
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // wxPrintPreview preview
@@ -3247,13 +3247,13 @@ static int LUACALL wxLua_wxPreviewControlBar_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxPreviewControlBar"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxPreviewControlBar")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxPreviewControlBar")));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow);
     // long buttons
@@ -3828,13 +3828,13 @@ static int LUACALL wxLua_wxPreviewFrame_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxPreviewFrame"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxPreviewFrame")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxPreviewFrame")));
     // long style = wxDEFAULT_FRAME_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxDEFAULT_FRAME_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxDEFAULT_FRAME_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 3);
     // wxFrame parent

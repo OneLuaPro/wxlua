@@ -402,9 +402,9 @@ static int LUACALL wxLua_wxCommandEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandEventType = wxEVT_NULL
-    wxEventType commandEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxCommandEvent* returns = new wxCommandEvent(commandEventType, id);
     // add to tracked memory list
@@ -510,9 +510,9 @@ static int LUACALL wxLua_wxNotifyEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType eventType = wxEVT_NULL
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxNotifyEvent* returns = new wxNotifyEvent(eventType, id);
     // add to tracked memory list
@@ -579,11 +579,11 @@ static int LUACALL wxLua_wxActivateEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // bool active = true
-    bool active = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool active = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // wxEventType eventType = wxEVT_NULL
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxActivateEvent* returns = new wxActivateEvent(eventType, active, id);
     // add to tracked memory list
@@ -693,7 +693,7 @@ static int LUACALL wxLua_wxCloseEvent_Veto(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool veto = true
-    bool veto = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool veto = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxCloseEvent * self = (wxCloseEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxCloseEvent);
     // call Veto
@@ -714,9 +714,9 @@ static int LUACALL wxLua_wxCloseEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandEventType = wxEVT_NULL
-    wxEventType commandEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxCloseEvent* returns = new wxCloseEvent(commandEventType, id);
     // add to tracked memory list
@@ -790,9 +790,9 @@ static int LUACALL wxLua_wxEraseEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDC dc = NULL
-    wxDC * dc = (argCount >= 2 ? (wxDC *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDC) : NULL);
+    wxDC * dc = (argCount >= 2 ? (wxDC *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDC) : (wxDC *)NULL);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxEraseEvent* returns = new wxEraseEvent(id, dc);
     // add to tracked memory list
@@ -882,9 +882,9 @@ static int LUACALL wxLua_wxFocusEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType eventType = wxEVT_NULL
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxFocusEvent* returns = new wxFocusEvent(eventType, id);
     // add to tracked memory list
@@ -950,7 +950,7 @@ static int LUACALL wxLua_wxChildFocusEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxChildFocusEvent* returns = new wxChildFocusEvent(win);
     // add to tracked memory list
@@ -1031,7 +1031,7 @@ static int LUACALL wxLua_wxQueryNewPaletteEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxQueryNewPaletteEvent* returns = new wxQueryNewPaletteEvent(winid);
     // add to tracked memory list
@@ -1113,7 +1113,7 @@ static int LUACALL wxLua_wxPaletteChangedEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxPaletteChangedEvent* returns = new wxPaletteChangedEvent(winid);
     // add to tracked memory list
@@ -1798,7 +1798,7 @@ static int LUACALL wxLua_wxIdleEvent_RequestMore(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool needMore = true
-    bool needMore = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool needMore = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxIdleEvent * self = (wxIdleEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxIdleEvent);
     // call RequestMore
@@ -1884,7 +1884,7 @@ static int LUACALL wxLua_wxInitDialogEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxInitDialogEvent* returns = new wxInitDialogEvent(id);
     // add to tracked memory list
@@ -1972,11 +1972,11 @@ static int LUACALL wxLua_wxContextMenuEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pt = wxDefaultPosition
-    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : 0);
+    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)0);
     // wxEventType type = wxEVT_NULL
-    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxContextMenuEvent* returns = new wxContextMenuEvent(type, winid, *pt);
     // add to tracked memory list
@@ -2166,7 +2166,7 @@ static int LUACALL wxLua_wxMouseEvent_ButtonDClick(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int but = wxMOUSE_BTN_ANY
-    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxMOUSE_BTN_ANY);
+    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxMOUSE_BTN_ANY);
     // get this
     wxMouseEvent * self = (wxMouseEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMouseEvent);
     // call ButtonDClick
@@ -2186,7 +2186,7 @@ static int LUACALL wxLua_wxMouseEvent_ButtonDown(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int but = wxMOUSE_BTN_ANY
-    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxMOUSE_BTN_ANY);
+    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxMOUSE_BTN_ANY);
     // get this
     wxMouseEvent * self = (wxMouseEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMouseEvent);
     // call ButtonDown
@@ -2206,7 +2206,7 @@ static int LUACALL wxLua_wxMouseEvent_ButtonUp(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int but = wxMOUSE_BTN_ANY
-    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxMOUSE_BTN_ANY);
+    int but = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxMOUSE_BTN_ANY);
     // get this
     wxMouseEvent * self = (wxMouseEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMouseEvent);
     // call ButtonUp
@@ -2911,7 +2911,7 @@ static int LUACALL wxLua_wxMouseEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxEventType mouseEventType = wxEVT_NULL
-    wxEventType mouseEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType mouseEventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxMouseEvent* returns = new wxMouseEvent(mouseEventType);
     // add to tracked memory list
@@ -3055,9 +3055,9 @@ static int LUACALL wxLua_wxMouseCaptureChangedEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow gainedCapture = NULL
-    wxWindow * gainedCapture = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * gainedCapture = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxMouseCaptureChangedEvent* returns = new wxMouseCaptureChangedEvent(winid, gainedCapture);
     // add to tracked memory list
@@ -3108,7 +3108,7 @@ static int LUACALL wxLua_wxMouseCaptureLostEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID winid = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxMouseCaptureLostEvent* returns = new wxMouseCaptureLostEvent(winid);
     // add to tracked memory list
@@ -3183,7 +3183,7 @@ static int LUACALL wxLua_wxMoveEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxPoint pt
     const wxPoint * pt = (const wxPoint *)wxluaT_getuserdatatype(L, 1, wxluatype_wxPoint);
     // call constructor
@@ -3245,7 +3245,7 @@ static int LUACALL wxLua_wxPaintEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxPaintEvent* returns = new wxPaintEvent(id);
     // add to tracked memory list
@@ -3352,11 +3352,11 @@ static int LUACALL wxLua_wxProcessEvent_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int exitcode = 0
-    int exitcode = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int exitcode = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int pid = 0
-    int pid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int nId = 0
-    int nId = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int nId = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxProcessEvent* returns = new wxProcessEvent(nId, pid, exitcode);
     // add to tracked memory list
@@ -3379,9 +3379,9 @@ static int LUACALL wxLua_wxProcessEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pid = 0
-    int pid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxProcessEvent* returns = new wxProcessEvent(id, pid);
     // add to tracked memory list
@@ -3505,13 +3505,13 @@ static int LUACALL wxLua_wxScrollEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int orientation = 0
-    int orientation = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int orientation = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int pos = 0
-    int pos = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int pos = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxScrollEvent* returns = new wxScrollEvent(commandType, id, pos, orientation);
     // add to tracked memory list
@@ -3609,11 +3609,11 @@ static int LUACALL wxLua_wxScrollWinEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int orientation = 0
-    int orientation = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int orientation = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int pos = 0
-    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxScrollWinEvent* returns = new wxScrollWinEvent(commandType, pos, orientation);
     // add to tracked memory list
@@ -3687,7 +3687,7 @@ static int LUACALL wxLua_wxSizeEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxSize sz
     const wxSize * sz = (const wxSize *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSize);
     // call constructor
@@ -3801,9 +3801,9 @@ static int LUACALL wxLua_wxShowEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool show = false
-    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // int winid = 0
-    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxShowEvent* returns = new wxShowEvent(winid, show);
     // add to tracked memory list
@@ -3898,9 +3898,9 @@ static int LUACALL wxLua_wxIconizeEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool iconized = true
-    bool iconized = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool iconized = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // int winid = 0
-    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxIconizeEvent* returns = new wxIconizeEvent(winid, iconized);
     // add to tracked memory list
@@ -3956,7 +3956,7 @@ static int LUACALL wxLua_wxMaximizeEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int winid = 0
-    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int winid = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxMaximizeEvent* returns = new wxMaximizeEvent(winid);
     // add to tracked memory list
@@ -4020,7 +4020,7 @@ static int LUACALL wxLua_wxWindowCreateEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxWindowCreateEvent* returns = new wxWindowCreateEvent(win);
     // add to tracked memory list
@@ -4085,7 +4085,7 @@ static int LUACALL wxLua_wxWindowDestroyEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxWindowDestroyEvent* returns = new wxWindowDestroyEvent(win);
     // add to tracked memory list
@@ -4503,9 +4503,9 @@ static int LUACALL wxLua_wxSetCursorEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCoord y = 0
-    wxCoord y = (argCount >= 2 ? (wxCoord)wxlua_getnumbertype(L, 2) : 0);
+    wxCoord y = (argCount >= 2 ? (wxCoord)wxlua_getnumbertype(L, 2) : (wxCoord)0);
     // wxCoord x = 0
-    wxCoord x = (argCount >= 1 ? (wxCoord)wxlua_getnumbertype(L, 1) : 0);
+    wxCoord x = (argCount >= 1 ? (wxCoord)wxlua_getnumbertype(L, 1) : (wxCoord)0);
     // call constructor
     wxSetCursorEvent* returns = new wxSetCursorEvent(x, y);
     // add to tracked memory list
@@ -4866,7 +4866,7 @@ static int LUACALL wxLua_wxUpdateUIEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID commandId = wxID_ANY
-    wxWindowID commandId = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : wxID_ANY);
+    wxWindowID commandId = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)wxID_ANY);
     // call constructor
     wxUpdateUIEvent* returns = new wxUpdateUIEvent(commandId);
     // add to tracked memory list
@@ -5099,13 +5099,13 @@ static int LUACALL wxLua_wxHelpEvent_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxHelpEvent::Origin origin = wxHelpEvent::Origin_Unknown
-    wxHelpEvent::Origin origin = (argCount >= 4 ? (wxHelpEvent::Origin)wxlua_getenumtype(L, 4) : wxHelpEvent::Origin_Unknown);
+    wxHelpEvent::Origin origin = (argCount >= 4 ? (wxHelpEvent::Origin)wxlua_getenumtype(L, 4) : (wxHelpEvent::Origin)wxHelpEvent::Origin_Unknown);
     // const wxPoint pt = wxDefaultPosition
-    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = 0
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : 0);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)0);
     // wxEventType type = wxEVT_NULL
-    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxHelpEvent* returns = new wxHelpEvent(type, id, *pt, origin);
     // add to tracked memory list
@@ -5128,11 +5128,11 @@ static int LUACALL wxLua_wxHelpEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pt = wxDefaultPosition
-    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pt = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = 0
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : 0);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)0);
     // wxEventType type = wxEVT_NULL
-    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxHelpEvent* returns = new wxHelpEvent(type, id, *pt);
     // add to tracked memory list
@@ -5347,9 +5347,9 @@ static int LUACALL wxLua_wxThreadEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = wxID_ANY
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
     // wxEventType eventType = wxEVT_THREAD
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_THREAD);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_THREAD);
     // call constructor
     wxThreadEvent* returns = new wxThreadEvent(eventType, id);
     // add to tracked memory list

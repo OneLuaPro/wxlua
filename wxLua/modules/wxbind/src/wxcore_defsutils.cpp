@@ -263,9 +263,9 @@ static int LUACALL wxLua_wxProcess_Kill(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxKILL_NOCHILDREN
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxKILL_NOCHILDREN);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxKILL_NOCHILDREN);
     // wxSignal sig = wxSIGTERM
-    wxSignal sig = (argCount >= 2 ? (wxSignal)wxlua_getenumtype(L, 2) : wxSIGTERM);
+    wxSignal sig = (argCount >= 2 ? (wxSignal)wxlua_getenumtype(L, 2) : (wxSignal)wxSIGTERM);
     // int pid
     int pid = (int)wxlua_getnumbertype(L, 1);
     // call Kill
@@ -293,7 +293,7 @@ static int LUACALL wxLua_wxProcess_Open(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxEXEC_ASYNC
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxEXEC_ASYNC);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxEXEC_ASYNC);
     // const wxString cmd
     const wxString cmd = wxlua_getwxStringtype(L, 1);
     // call Open
@@ -388,9 +388,9 @@ static int LUACALL wxLua_wxProcess_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int nId = wxID_ANY
-    int nId = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    int nId = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
     // wxEvtHandler parent = NULL
-    wxEvtHandler * parent = (argCount >= 1 ? (wxEvtHandler *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvtHandler) : NULL);
+    wxEvtHandler * parent = (argCount >= 1 ? (wxEvtHandler *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvtHandler) : (wxEvtHandler *)NULL);
     // call constructor
     wxProcess* returns = new wxProcess(parent, nId);
     // add to tracked memory list
@@ -574,9 +574,9 @@ static int LUACALL wxLua_wxLuaProcess_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int nId = wxID_ANY
-    int nId = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    int nId = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
     // wxEvtHandler parent = NULL
-    wxEvtHandler * parent = (argCount >= 1 ? (wxEvtHandler *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvtHandler) : NULL);
+    wxEvtHandler * parent = (argCount >= 1 ? (wxEvtHandler *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvtHandler) : (wxEvtHandler *)NULL);
     // call constructor
     wxLuaProcess* returns = new wxLuaProcess(parent, nId);
     // add to tracked memory list
@@ -874,13 +874,13 @@ static int LUACALL wxLua_wxKeyboardState_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool metaDown = false
-    bool metaDown = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool metaDown = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // bool altDown = false
-    bool altDown = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool altDown = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // bool shiftDown = false
-    bool shiftDown = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool shiftDown = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // bool controlDown = false
-    bool controlDown = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : false);
+    bool controlDown = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)false);
     // call constructor
     wxKeyboardState* returns = new wxKeyboardState(controlDown, shiftDown, altDown, metaDown);
     // push the constructed class pointer
@@ -1802,7 +1802,7 @@ static int LUACALL wxLua_wxBusyInfo_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow parent = NULL
-    wxWindow * parent = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * parent = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // const wxString message
     const wxString message = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -1964,7 +1964,7 @@ static int LUACALL wxLua_wxTimer_SetOwner(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = -1
-    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // wxEvtHandler owner
     wxEvtHandler * owner = (wxEvtHandler *)wxluaT_getuserdatatype(L, 2, wxluatype_wxEvtHandler);
     // get this
@@ -1984,9 +1984,9 @@ static int LUACALL wxLua_wxTimer_Start(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool oneShot = false
-    bool oneShot = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool oneShot = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int milliseconds = -1
-    int milliseconds = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int milliseconds = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // get this
     wxTimer * self = (wxTimer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTimer);
     // call Start
@@ -2008,7 +2008,7 @@ static int LUACALL wxLua_wxTimer_StartOnce(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int milliseconds = -1
-    int milliseconds = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int milliseconds = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // get this
     wxTimer * self = (wxTimer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTimer);
     // call StartOnce
@@ -2047,7 +2047,7 @@ static int LUACALL wxLua_wxTimer_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = -1
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // wxEvtHandler owner
     wxEvtHandler * owner = (wxEvtHandler *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvtHandler);
     // call constructor

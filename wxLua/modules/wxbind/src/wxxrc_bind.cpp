@@ -44,7 +44,7 @@ static int LUACALL wxLua_wxXmlResource_AttachUnknownControl(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow parent = NULL
-    wxWindow * parent = (argCount >= 4 ? (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow) : NULL);
+    wxWindow * parent = (argCount >= 4 ? (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxWindow control
     wxWindow * control = (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow);
     // const wxString name
@@ -175,7 +175,7 @@ static int LUACALL wxLua_wxXmlResource_GetXRCID(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int value_if_not_found = wxID_NONE
-    int value_if_not_found = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_NONE);
+    int value_if_not_found = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_NONE);
     // const wxString stringID
     const wxString stringID = wxlua_getwxStringtype(L, 1);
     // call GetXRCID
@@ -550,9 +550,9 @@ static int LUACALL wxLua_wxXmlResource_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = ""
-    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // int flags = wxXRC_USE_LOCALE
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxXRC_USE_LOCALE);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxXRC_USE_LOCALE);
     // const wxString filemask
     const wxString filemask = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -574,9 +574,9 @@ static int LUACALL wxLua_wxXmlResource_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = ""
-    const wxString domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // int flags = wxXRC_USE_LOCALE
-    int flags = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxXRC_USE_LOCALE);
+    int flags = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxXRC_USE_LOCALE);
     // call constructor
     wxXmlResource* returns = new wxXmlResource(flags, domain);
     // add to tracked memory list

@@ -4018,9 +4018,19 @@ if ((double)(lua_Integer)(%s) == (double)(%s)) {
                     codeList = {}
 
                     if opt then
-                        CommentBindingTable(codeList, "    // "..param.DataTypeWithAttrib.." "..param.Name.." = "..param.DefaultValue.."\n")
-                        table.insert(codeList, "    "..declare.." "..argName.." = (argCount >= "..argNum.." ? "..argItem.." : "..opt..");\n")
-                    else
+		        CommentBindingTable(codeList, "    // "..param.DataTypeWithAttrib.." "..param.Name.." = "..param.DefaultValue.."\n")
+		        -- IntelLLVM/Clang requires explicit type casting for the ternary operator 
+			-- when the default value (opt) and the retrieved value (argItem) have 
+			-- ambiguous types (e.g. wxEventType vs enum).
+			-- We only apply the cast if 'declare' is a simple type name. If it contains 
+			-- a semicolon, it's a complex multi-line declaration (like SmartIntArray) 
+			-- where a C-style cast would cause a syntax error.
+			if not declare:find(";") then
+			   table.insert(codeList, "    "..declare.." "..argName.." = (argCount >= "..argNum.." ? "..argItem.." : ("..declare..")"..opt..");\n")
+			else
+			   table.insert(codeList, "    "..declare.." "..argName.." = (argCount >= "..argNum.." ? "..argItem.." : "..opt..");\n")
+			end
+		    else
                         CommentBindingTable(codeList, "    // "..param.DataTypeWithAttrib.." "..param.Name.."\n")
                         table.insert(codeList, "    "..declare.." "..argName.." = "..argItem..";\n")
                     end

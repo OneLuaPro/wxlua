@@ -1168,9 +1168,9 @@ static int LUACALL wxLua_wxHtmlCell_GetLink(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int y = 0
-    int y = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int y = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int x = 0
-    int x = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int x = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxHtmlCell * self = (wxHtmlCell *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHtmlCell);
     // call GetLink
@@ -1586,7 +1586,7 @@ static int LUACALL wxLua_wxHtmlWidgetCell_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int w = 0
-    int w = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int w = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxWindow wnd
     wxWindow * wnd = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -1860,7 +1860,7 @@ static int LUACALL wxLua_wxHtmlContainerCell_SetIndent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int units = wxHTML_UNITS_PIXELS
-    int units = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxHTML_UNITS_PIXELS);
+    int units = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxHTML_UNITS_PIXELS);
     // int what
     int what = (int)wxlua_getnumbertype(L, 3);
     // int i
@@ -1882,7 +1882,7 @@ static int LUACALL wxLua_wxHtmlContainerCell_SetMinHeight(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxHTML_ALIGN_TOP
-    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxHTML_ALIGN_TOP);
+    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxHTML_ALIGN_TOP);
     // int h
     int h = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -1902,7 +1902,7 @@ static int LUACALL wxLua_wxHtmlContainerCell_SetWidthFloat1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double pixel_scale = 1.0
-    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 1.0);
+    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)1.0);
     // const wxHtmlTag tag
     const wxHtmlTag * tag = (const wxHtmlTag *)wxluaT_getuserdatatype(L, 2, wxluatype_wxHtmlTag);
     // get this
@@ -2023,7 +2023,7 @@ static int LUACALL wxLua_wxHtmlColourCell_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxHTML_CLR_FOREGROUND
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxHTML_CLR_FOREGROUND);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxHTML_CLR_FOREGROUND);
     // const wxColour clr
     const wxColour * clr = (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour);
     // call constructor
@@ -2473,7 +2473,7 @@ static int LUACALL wxLua_wxHtmlLinkInfo_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString target = ""
-    const wxString target = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString target = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString href
     const wxString href = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2637,7 +2637,7 @@ static int LUACALL wxLua_wxHtmlTag_GetParam(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool with_commas = false
-    bool with_commas = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool with_commas = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString par
     const wxString par = wxlua_getwxStringtype(L, 2);
     // get this
@@ -3003,7 +3003,7 @@ static int LUACALL wxLua_wxHtmlWindow_ReadCustomization(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString path = wxEmptyString
-    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString)wxString(wxEmptyString));
     // wxConfigBase cfg
     wxConfigBase * cfg = (wxConfigBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxConfigBase);
     // get this
@@ -3240,7 +3240,7 @@ static int LUACALL wxLua_wxHtmlWindow_WriteCustomization(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString path = wxEmptyString
-    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString)wxString(wxEmptyString));
     // wxConfigBase cfg
     wxConfigBase * cfg = (wxConfigBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxConfigBase);
     // get this
@@ -3263,15 +3263,15 @@ static int LUACALL wxLua_wxHtmlWindow_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxHtmlWindow"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxHtmlWindow")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxHtmlWindow")));
     // long style = wxHW_SCROLLBAR_AUTO
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxHW_SCROLLBAR_AUTO);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxHW_SCROLLBAR_AUTO);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : -1);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -3492,7 +3492,7 @@ static int LUACALL wxLua_wxLuaHtmlWinTagEvent_SetParseInnerCalled(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool fParseInnerCalled = true
-    bool fParseInnerCalled = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool fParseInnerCalled = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxLuaHtmlWinTagEvent * self = (wxLuaHtmlWinTagEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxLuaHtmlWinTagEvent);
     // call SetParseInnerCalled
@@ -4139,7 +4139,7 @@ static int LUACALL wxLua_wxHtmlWinParser_SetDC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double pixel_scale = 1.0
-    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 1.0);
+    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)1.0);
     // wxDC dc
     wxDC * dc = (wxDC *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDC);
     // get this
@@ -4823,11 +4823,11 @@ static int LUACALL wxLua_wxSimpleHtmlListBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSimpleHtmlListBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxSimpleHtmlListBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxSimpleHtmlListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxHLB_DEFAULT_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxHLB_DEFAULT_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxHLB_DEFAULT_STYLE);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 6);
     // const wxSize size
@@ -5000,11 +5000,11 @@ static int LUACALL wxLua_wxSimpleHtmlListBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSimpleHtmlListBox"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxSimpleHtmlListBox")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxSimpleHtmlListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxHLB_DEFAULT_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxHLB_DEFAULT_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxHLB_DEFAULT_STYLE);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 5);
     // const wxSize size
@@ -5213,11 +5213,11 @@ static int LUACALL wxLua_wxHtmlDCRenderer_Render1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int to = INT_MAX
-    int to = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : INT_MAX);
+    int to = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)INT_MAX);
     // int dont_render = false
-    int dont_render = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : false);
+    int dont_render = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)false);
     // int from = 0
-    int from = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int from = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // wxArrayInt known_pagebreaks
     wxArrayInt * known_pagebreaks = (wxArrayInt *)wxluaT_getuserdatatype(L, 4, wxluatype_wxArrayInt);
     // int y
@@ -5254,9 +5254,9 @@ static int LUACALL wxLua_wxHtmlDCRenderer_Render(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int to = INT_MAX
-    int to = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : INT_MAX);
+    int to = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)INT_MAX);
     // int from = 0
-    int from = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int from = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int y
     int y = (int)wxlua_getnumbertype(L, 3);
     // int x
@@ -5281,7 +5281,7 @@ static int LUACALL wxLua_wxHtmlDCRenderer_SetDC(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double pixel_scale = 1.0
-    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 1.0);
+    double pixel_scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)1.0);
     // wxDC dc
     wxDC * dc = (wxDC *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDC);
     // get this
@@ -5322,9 +5322,9 @@ static int LUACALL wxLua_wxHtmlDCRenderer_SetHtmlText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isdir = true
-    bool isdir = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool isdir = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString basepath = wxEmptyString
-    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString html
     const wxString html = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5364,11 +5364,11 @@ static int LUACALL wxLua_wxHtmlDCRenderer_SetStandardFonts(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString fixed_face = wxEmptyString
-    const wxString fixed_face = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString fixed_face = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString normal_face = wxEmptyString
-    const wxString normal_face = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString normal_face = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // int size = -1
-    int size = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int size = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // get this
     wxHtmlDCRenderer * self = (wxHtmlDCRenderer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHtmlDCRenderer);
     // call SetStandardFonts
@@ -5546,7 +5546,7 @@ static int LUACALL wxLua_wxHtmlEasyPrinting_PreviewText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString basepath = ""
-    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString htmltext
     const wxString htmltext = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5586,7 +5586,7 @@ static int LUACALL wxLua_wxHtmlEasyPrinting_PrintText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString basepath = ""
-    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString htmltext
     const wxString htmltext = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5626,7 +5626,7 @@ static int LUACALL wxLua_wxHtmlEasyPrinting_SetFooter(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pg = wxPAGE_ALL
-    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxPAGE_ALL);
+    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxPAGE_ALL);
     // const wxString footer
     const wxString footer = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5646,7 +5646,7 @@ static int LUACALL wxLua_wxHtmlEasyPrinting_SetHeader(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pg = wxPAGE_ALL
-    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxPAGE_ALL);
+    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxPAGE_ALL);
     // const wxString header
     const wxString header = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5671,9 +5671,9 @@ static int LUACALL wxLua_wxHtmlEasyPrinting_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFrame parent_frame = NULL
-    wxFrame * parent_frame = (argCount >= 2 ? (wxFrame *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFrame) : NULL);
+    wxFrame * parent_frame = (argCount >= 2 ? (wxFrame *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFrame) : (wxFrame *)NULL);
     // const wxString name = "Printing"
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("Printing")));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("Printing")));
     // call constructor
     wxHtmlEasyPrinting* returns = new wxHtmlEasyPrinting(name, parent_frame);
     // add to tracked memory list
@@ -5744,7 +5744,7 @@ static int LUACALL wxLua_wxHtmlPrintout_SetFooter(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pg = wxPAGE_ALL
-    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxPAGE_ALL);
+    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxPAGE_ALL);
     // const wxString footer
     const wxString footer = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5764,7 +5764,7 @@ static int LUACALL wxLua_wxHtmlPrintout_SetHeader(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pg = wxPAGE_ALL
-    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxPAGE_ALL);
+    int pg = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxPAGE_ALL);
     // const wxString header
     const wxString header = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5800,9 +5800,9 @@ static int LUACALL wxLua_wxHtmlPrintout_SetHtmlText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isdir = true
-    bool isdir = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool isdir = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString basepath = ""
-    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString basepath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString html
     const wxString html = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5822,15 +5822,15 @@ static int LUACALL wxLua_wxHtmlPrintout_SetMargins(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // float spaces = 5
-    float spaces = (argCount >= 6 ? (float)wxlua_getnumbertype(L, 6) : 5);
+    float spaces = (argCount >= 6 ? (float)wxlua_getnumbertype(L, 6) : (float)5);
     // float right = 25.2
-    float right = (argCount >= 5 ? (float)wxlua_getnumbertype(L, 5) : 25.2);
+    float right = (argCount >= 5 ? (float)wxlua_getnumbertype(L, 5) : (float)25.2);
     // float left = 25.2
-    float left = (argCount >= 4 ? (float)wxlua_getnumbertype(L, 4) : 25.2);
+    float left = (argCount >= 4 ? (float)wxlua_getnumbertype(L, 4) : (float)25.2);
     // float bottom = 25.2
-    float bottom = (argCount >= 3 ? (float)wxlua_getnumbertype(L, 3) : 25.2);
+    float bottom = (argCount >= 3 ? (float)wxlua_getnumbertype(L, 3) : (float)25.2);
     // float top = 25.2
-    float top = (argCount >= 2 ? (float)wxlua_getnumbertype(L, 2) : 25.2);
+    float top = (argCount >= 2 ? (float)wxlua_getnumbertype(L, 2) : (float)25.2);
     // get this
     wxHtmlPrintout * self = (wxHtmlPrintout *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHtmlPrintout);
     // call SetMargins
@@ -5851,7 +5851,7 @@ static int LUACALL wxLua_wxHtmlPrintout_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString title = "Printout"
-    const wxString title = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("Printout")));
+    const wxString title = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("Printout")));
     // call constructor
     wxHtmlPrintout* returns = new wxHtmlPrintout(title);
     // add to tracked memory list
@@ -6119,7 +6119,7 @@ static int LUACALL wxLua_wxHtmlHelpController_ReadCustomization(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString path = ""
-    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString)wxString(wxEmptyString));
     // wxConfigBase cfg
     wxConfigBase * cfg = (wxConfigBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxConfigBase);
     // get this
@@ -6175,7 +6175,7 @@ static int LUACALL wxLua_wxHtmlHelpController_UseConfig(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString rootpath = ""
-    const wxString rootpath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString rootpath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxConfigBase config
     wxConfigBase * config = (wxConfigBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxConfigBase);
     // get this
@@ -6195,7 +6195,7 @@ static int LUACALL wxLua_wxHtmlHelpController_WriteCustomization(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString path = ""
-    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString)wxString(wxEmptyString));
     // wxConfigBase cfg
     wxConfigBase * cfg = (wxConfigBase *)wxluaT_getuserdatatype(L, 2, wxluatype_wxConfigBase);
     // get this
@@ -6220,7 +6220,7 @@ static int LUACALL wxLua_wxHtmlHelpController_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = wxHF_DEFAULT_STYLE
-    int style = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxHF_DEFAULT_STYLE);
+    int style = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxHF_DEFAULT_STYLE);
     // call constructor
     wxHtmlHelpController* returns = new wxHtmlHelpController(style);
     // add to tracked memory list

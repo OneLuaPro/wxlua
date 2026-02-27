@@ -185,19 +185,19 @@ static int LUACALL wxLua_wxGLCanvas_constructor4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // const wxString name = "GLCanvas"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("GLCanvas")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("GLCanvas")));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int attribList = 0
     int count = 0; wxLuaSmartIntArray  attribList = (argCount >= 3 ? wxlua_getintarray(L, 3, count) : 0);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -222,19 +222,19 @@ static int LUACALL wxLua_wxGLCanvas_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // const wxString name = "GLCanvas"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("GLCanvas")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("GLCanvas")));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int attribList = 0
     int count = 0; wxLuaSmartIntArray  attribList = (argCount >= 3 ? wxlua_getintarray(L, 3, count) : 0);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -259,19 +259,19 @@ static int LUACALL wxLua_wxGLCanvas_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 9 ? (const wxPalette *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 9 ? (const wxPalette *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // int attribList = 0
     int count = 0; wxLuaSmartIntArray  attribList = (argCount >= 8 ? wxlua_getintarray(L, 8, count) : 0);
     // const wxString name = "GLCanvas"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("GLCanvas")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("GLCanvas")));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : -1);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)-1);
     // wxGLCanvas sharedCanvas
     wxGLCanvas * sharedCanvas = (wxGLCanvas *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLCanvas);
     // wxWindow parent
@@ -295,19 +295,19 @@ static int LUACALL wxLua_wxGLCanvas_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 9 ? (const wxPalette *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 9 ? (const wxPalette *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // int attribList = 0
     int count = 0; wxLuaSmartIntArray  attribList = (argCount >= 8 ? wxlua_getintarray(L, 8, count) : 0);
     // const wxString name = "GLCanvas"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("GLCanvas")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("GLCanvas")));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : -1);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)-1);
     // wxGLContext sharedContext
     wxGLContext * sharedContext = (wxGLContext *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLContext);
     // wxWindow parent
@@ -331,19 +331,19 @@ static int LUACALL wxLua_wxGLCanvas_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 8 ? (const wxPalette *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // int attribList = 0
     int count = 0; wxLuaSmartIntArray  attribList = (argCount >= 7 ? wxlua_getintarray(L, 7, count) : 0);
     // const wxString name = "GLCanvas"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("GLCanvas")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("GLCanvas")));
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -584,7 +584,7 @@ static int LUACALL wxLua_wxGLAttribsBase_SetNeedsARB(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool needsARB = true
-    bool needsARB = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool needsARB = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGLAttribsBase * self = (wxGLAttribsBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGLAttribsBase);
     // call SetNeedsARB
@@ -1191,7 +1191,7 @@ static int LUACALL wxLua_wxGLContextAttrs_ReleaseFlush(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int val = 1
-    int val = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int val = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxGLContextAttrs * self = (wxGLContextAttrs *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGLContextAttrs);
     // call ReleaseFlush
@@ -1403,9 +1403,9 @@ static int LUACALL wxLua_wxGLContext_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGLContext other = NULL
-    const wxGLContext * other = (argCount >= 4 ? (const wxGLContext *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGLContext) : NULL);
+    const wxGLContext * other = (argCount >= 4 ? (const wxGLContext *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGLContext) : (const wxGLContext *)NULL);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 3 ? (const wxPalette *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 3 ? (const wxPalette *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // wxGLCanvas win
     wxGLCanvas * win = (wxGLCanvas *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLCanvas);
     // bool isRGB
@@ -1427,7 +1427,7 @@ static int LUACALL wxLua_wxGLContext_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPalette palette = wxNullPalette
-    const wxPalette * palette = (argCount >= 3 ? (const wxPalette *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPalette) : &wxNullPalette);
+    const wxPalette * palette = (argCount >= 3 ? (const wxPalette *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPalette) : (const wxPalette *)&wxNullPalette);
     // wxGLCanvas win
     wxGLCanvas * win = (wxGLCanvas *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLCanvas);
     // bool isRGB
@@ -1452,7 +1452,7 @@ static int LUACALL wxLua_wxGLContext_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxGLContext other = NULL
-    const wxGLContext * other = (argCount >= 2 ? (const wxGLContext *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLContext) : NULL);
+    const wxGLContext * other = (argCount >= 2 ? (const wxGLContext *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGLContext) : (const wxGLContext *)NULL);
     // wxGLCanvas win
     wxGLCanvas * win = (wxGLCanvas *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGLCanvas);
     // call constructor

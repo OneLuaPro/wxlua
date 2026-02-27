@@ -45,19 +45,19 @@ static int LUACALL wxLua_wxMediaCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxMediaCtrl"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxMediaCtrl")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxMediaCtrl")));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // const wxString szBackend = ""
-    const wxString szBackend = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxEmptyString));
+    const wxString szBackend = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxEmptyString));
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString fileName = ""
-    const wxString fileName = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString fileName = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID winid
     wxWindowID winid = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -343,7 +343,7 @@ static int LUACALL wxLua_wxMediaCtrl_Seek(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSeekMode mode = wxFromStart
-    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : wxFromStart);
+    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : (wxSeekMode)wxFromStart);
     // wxFileOffset where
     wxFileOffset where = (wxFileOffset)wxlua_getuintegertype(L, 2);
     // get this
@@ -393,7 +393,7 @@ static int LUACALL wxLua_wxMediaCtrl_ShowPlayerControls(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxMediaCtrlPlayerControls flags = wxMEDIACTRLPLAYERCONTROLS_DEFAULT
-    wxMediaCtrlPlayerControls flags = (argCount >= 2 ? (wxMediaCtrlPlayerControls)wxlua_getenumtype(L, 2) : wxMEDIACTRLPLAYERCONTROLS_DEFAULT);
+    wxMediaCtrlPlayerControls flags = (argCount >= 2 ? (wxMediaCtrlPlayerControls)wxlua_getenumtype(L, 2) : (wxMediaCtrlPlayerControls)wxMEDIACTRLPLAYERCONTROLS_DEFAULT);
     // get this
     wxMediaCtrl * self = (wxMediaCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMediaCtrl);
     // call ShowPlayerControls
@@ -455,19 +455,19 @@ static int LUACALL wxLua_wxMediaCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxMediaCtrl"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxMediaCtrl")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxMediaCtrl")));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // const wxString szBackend = ""
-    const wxString szBackend = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxEmptyString));
+    const wxString szBackend = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxEmptyString));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString fileName = ""
-    const wxString fileName = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString fileName = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID winid
     wxWindowID winid = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -617,9 +617,9 @@ static int LUACALL wxLua_wxMediaEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int winid = 0
-    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxMediaEvent* returns = new wxMediaEvent(commandType, winid);
     // add to tracked memory list

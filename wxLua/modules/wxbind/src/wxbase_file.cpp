@@ -229,7 +229,7 @@ static int LUACALL wxLua_wxStandardPaths_GetLocalizedResourcesDir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxStandardPaths::ResourceCat category = wxStandardPaths::ResourceCat_None
-    wxStandardPaths::ResourceCat category = (argCount >= 3 ? (wxStandardPaths::ResourceCat)wxlua_getenumtype(L, 3) : wxStandardPaths::ResourceCat_None);
+    wxStandardPaths::ResourceCat category = (argCount >= 3 ? (wxStandardPaths::ResourceCat)wxlua_getenumtype(L, 3) : (wxStandardPaths::ResourceCat)wxStandardPaths::ResourceCat_None);
     // const wxString lang
     const wxString lang = wxlua_getwxStringtype(L, 2);
     // get this
@@ -420,7 +420,7 @@ static int LUACALL wxLua_wxStandardPaths_MakeConfigFileName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxStandardPaths::ConfigFileConv conv = wxStandardPaths::ConfigFileConv_Ext
-    wxStandardPaths::ConfigFileConv conv = (argCount >= 3 ? (wxStandardPaths::ConfigFileConv)wxlua_getenumtype(L, 3) : wxStandardPaths::ConfigFileConv_Ext);
+    wxStandardPaths::ConfigFileConv conv = (argCount >= 3 ? (wxStandardPaths::ConfigFileConv)wxlua_getenumtype(L, 3) : (wxStandardPaths::ConfigFileConv)wxStandardPaths::ConfigFileConv_Ext);
     // const wxString basename
     const wxString basename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -857,7 +857,7 @@ static int LUACALL wxLua_wxFileName_Assign5(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 5 ? (wxPathFormat)wxlua_getenumtype(L, 5) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 5 ? (wxPathFormat)wxlua_getenumtype(L, 5) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 4);
     // const wxString name
@@ -881,7 +881,7 @@ static int LUACALL wxLua_wxFileName_Assign4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 3);
     // const wxString path
@@ -903,7 +903,7 @@ static int LUACALL wxLua_wxFileName_Assign3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 6 ? (wxPathFormat)wxlua_getenumtype(L, 6) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 6 ? (wxPathFormat)wxlua_getenumtype(L, 6) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 5);
     // const wxString name
@@ -931,7 +931,7 @@ static int LUACALL wxLua_wxFileName_Assign2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 7 ? (wxPathFormat)wxlua_getenumtype(L, 7) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 7 ? (wxPathFormat)wxlua_getenumtype(L, 7) : (wxPathFormat)wxPATH_NATIVE);
     // bool hasExt
     bool hasExt = wxlua_getbooleantype(L, 6);
     // const wxString ext
@@ -961,7 +961,7 @@ static int LUACALL wxLua_wxFileName_Assign1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString fullpath
     const wxString fullpath = wxlua_getwxStringtype(L, 2);
     // get this
@@ -997,7 +997,7 @@ static int LUACALL wxLua_wxFileName_AssignCwd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString volume = ""
-    const wxString volume = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString volume = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call AssignCwd
@@ -1015,7 +1015,7 @@ static int LUACALL wxLua_wxFileName_AssignDir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1215,7 +1215,7 @@ static int LUACALL wxLua_wxFileName_DirName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call DirName
@@ -1255,7 +1255,7 @@ static int LUACALL wxLua_wxFileName_Exists1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxFILE_EXISTS_ANY
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxFILE_EXISTS_ANY);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxFILE_EXISTS_ANY);
     // const wxString path
     const wxString path = wxlua_getwxStringtype(L, 1);
     // call Exists
@@ -1275,7 +1275,7 @@ static int LUACALL wxLua_wxFileName_Exists(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxFILE_EXISTS_ANY
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxFILE_EXISTS_ANY);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxFILE_EXISTS_ANY);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call Exists
@@ -1353,7 +1353,7 @@ static int LUACALL wxLua_wxFileName_FileName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString file
     const wxString file = wxlua_getwxStringtype(L, 1);
     // call FileName
@@ -1397,7 +1397,7 @@ static int LUACALL wxLua_wxFileName_GetCwd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString volume = ""
-    const wxString volume = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString volume = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call GetCwd
     wxString returns = (wxFileName::GetCwd(volume));
     // push the result string
@@ -1477,7 +1477,7 @@ static int LUACALL wxLua_wxFileName_GetForbiddenChars(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetForbiddenChars
     wxString returns = (wxFileName::GetForbiddenChars(format));
     // push the result string
@@ -1495,7 +1495,7 @@ static int LUACALL wxLua_wxFileName_GetFormat(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetFormat
     wxPathFormat returns = (wxFileName::GetFormat(format));
     // push the result number
@@ -1537,7 +1537,7 @@ static int LUACALL wxLua_wxFileName_GetFullPath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call GetFullPath
@@ -1572,11 +1572,11 @@ static int LUACALL wxLua_wxFileName_GetHumanReadableSize3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSizeConvention conv = wxSIZE_CONV_TRADITIONAL
-    wxSizeConvention conv = (argCount >= 4 ? (wxSizeConvention)wxlua_getenumtype(L, 4) : wxSIZE_CONV_TRADITIONAL);
+    wxSizeConvention conv = (argCount >= 4 ? (wxSizeConvention)wxlua_getenumtype(L, 4) : (wxSizeConvention)wxSIZE_CONV_TRADITIONAL);
     // int precision = 1
-    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString failmsg = "Not available"
-    const wxString failmsg = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Not available")));
+    const wxString failmsg = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Not available")));
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call GetHumanReadableSize
@@ -1599,11 +1599,11 @@ static int LUACALL wxLua_wxFileName_GetHumanReadableSize2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSizeConvention conv = wxSIZE_CONV_TRADITIONAL
-    wxSizeConvention conv = (argCount >= 4 ? (wxSizeConvention)wxlua_getenumtype(L, 4) : wxSIZE_CONV_TRADITIONAL);
+    wxSizeConvention conv = (argCount >= 4 ? (wxSizeConvention)wxlua_getenumtype(L, 4) : (wxSizeConvention)wxSIZE_CONV_TRADITIONAL);
     // int precision = 1
-    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString nullsize = "Not available"
-    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Not available")));
+    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Not available")));
     // const wxULongLong bytes
     const wxULongLong * bytes = (const wxULongLong *)wxluaT_getuserdatatype(L, 1, wxluatype_wxULongLong);
     // call GetHumanReadableSize
@@ -1626,9 +1626,9 @@ static int LUACALL wxLua_wxFileName_GetHumanReadableSize1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int precision = 1
-    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString nullsize = "Not available"
-    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Not available")));
+    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Not available")));
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call GetHumanReadableSize
@@ -1651,9 +1651,9 @@ static int LUACALL wxLua_wxFileName_GetHumanReadableSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int precision = 1
-    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int precision = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString nullsize = "Not available"
-    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Not available")));
+    const wxString nullsize = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Not available")));
     // const wxULongLong sz
     const wxULongLong * sz = (const wxULongLong *)wxluaT_getuserdatatype(L, 1, wxluatype_wxULongLong);
     // call GetHumanReadableSize
@@ -1730,9 +1730,9 @@ static int LUACALL wxLua_wxFileName_GetPath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call GetPath
@@ -1752,7 +1752,7 @@ static int LUACALL wxLua_wxFileName_GetPathSeparator(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetPathSeparator
     int returns = (wxFileName::GetPathSeparator(format));
     // push the result number
@@ -1778,7 +1778,7 @@ static int LUACALL wxLua_wxFileName_GetPathSeparators(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetPathSeparators
     wxString returns = (wxFileName::GetPathSeparators(format));
     // push the result string
@@ -1796,7 +1796,7 @@ static int LUACALL wxLua_wxFileName_GetPathTerminators(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetPathTerminators
     wxString returns = (wxFileName::GetPathTerminators(format));
     // push the result string
@@ -1814,7 +1814,7 @@ static int LUACALL wxLua_wxFileName_GetPathWithSep(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call GetPathWithSep
@@ -1953,7 +1953,7 @@ static int LUACALL wxLua_wxFileName_GetVolumeSeparator(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call GetVolumeSeparator
     wxString returns = (wxFileName::GetVolumeSeparator(format));
     // push the result string
@@ -1973,7 +1973,7 @@ static int LUACALL wxLua_wxFileName_GetVolumeString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxPATH_GET_SEPARATOR
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxPATH_GET_SEPARATOR);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxPATH_GET_SEPARATOR);
     // char drive
     char drive = (char)wxlua_getnumbertype(L, 1);
     // call GetVolumeString
@@ -2088,7 +2088,7 @@ static int LUACALL wxLua_wxFileName_IsAbsolute(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call IsAbsolute
@@ -2108,7 +2108,7 @@ static int LUACALL wxLua_wxFileName_IsCaseSensitive(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 1 ? (wxPathFormat)wxlua_getenumtype(L, 1) : (wxPathFormat)wxPATH_NATIVE);
     // call IsCaseSensitive
     bool returns = (wxFileName::IsCaseSensitive(format));
     // push the result flag
@@ -2307,7 +2307,7 @@ static int LUACALL wxLua_wxFileName_IsMSWUniqueVolumeNamePath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString path
     const wxString path = wxlua_getwxStringtype(L, 1);
     // call IsMSWUniqueVolumeNamePath
@@ -2347,7 +2347,7 @@ static int LUACALL wxLua_wxFileName_IsPathSeparator1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // int ch
     int ch = (int)wxlua_getnumbertype(L, 1);
     // call IsPathSeparator
@@ -2370,7 +2370,7 @@ static int LUACALL wxLua_wxFileName_IsPathSeparator(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // wxChar ch
     wxChar ch = (wxChar)wxlua_getnumbertype(L, 1);
     // call IsPathSeparator
@@ -2392,7 +2392,7 @@ static int LUACALL wxLua_wxFileName_IsRelative(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call IsRelative
@@ -2412,9 +2412,9 @@ static int LUACALL wxLua_wxFileName_MakeAbsolute(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString cwd = ""
-    const wxString cwd = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString cwd = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call MakeAbsolute
@@ -2434,9 +2434,9 @@ static int LUACALL wxLua_wxFileName_MakeRelativeTo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString pathBase = ""
-    const wxString pathBase = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString pathBase = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call MakeRelativeTo
@@ -2456,9 +2456,9 @@ static int LUACALL wxLua_wxFileName_Mkdir1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int perm = 4095
-    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 4095);
+    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)4095);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call Mkdir
@@ -2478,9 +2478,9 @@ static int LUACALL wxLua_wxFileName_Mkdir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int perm = 4095
-    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 4095);
+    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)4095);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call Mkdir
@@ -2500,11 +2500,11 @@ static int LUACALL wxLua_wxFileName_Normalize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString cwd = wxEmptyString
-    const wxString cwd = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString cwd = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // int flags = wxPATH_NORM_ALL
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxPATH_NORM_ALL);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxPATH_NORM_ALL);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call Normalize
@@ -2595,9 +2595,9 @@ static int LUACALL wxLua_wxFileName_ReplaceEnvVariable(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString replacementFmtString = "$%s"
-    const wxString replacementFmtString = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("$%s")));
+    const wxString replacementFmtString = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("$%s")));
     // const wxString envname
     const wxString envname = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2619,7 +2619,7 @@ static int LUACALL wxLua_wxFileName_ReplaceHomeDir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call ReplaceHomeDir
@@ -2677,7 +2677,7 @@ static int LUACALL wxLua_wxFileName_Rmdir1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call Rmdir
@@ -2697,7 +2697,7 @@ static int LUACALL wxLua_wxFileName_Rmdir(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxFileName * self = (wxFileName *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileName);
     // call Rmdir
@@ -2719,7 +2719,7 @@ static int LUACALL wxLua_wxFileName_SameAs(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxFileName filepath
     const wxFileName * filepath = (const wxFileName *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFileName);
     // get this
@@ -2837,7 +2837,7 @@ static int LUACALL wxLua_wxFileName_SetPath(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString path
     const wxString path = wxlua_getwxStringtype(L, 2);
     // get this
@@ -3204,7 +3204,7 @@ static int LUACALL wxLua_wxFileName_constructor5(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 5 ? (wxPathFormat)wxlua_getenumtype(L, 5) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 5 ? (wxPathFormat)wxlua_getenumtype(L, 5) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 4);
     // const wxString name
@@ -3234,7 +3234,7 @@ static int LUACALL wxLua_wxFileName_constructor4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 4 ? (wxPathFormat)wxlua_getenumtype(L, 4) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 3);
     // const wxString name
@@ -3262,7 +3262,7 @@ static int LUACALL wxLua_wxFileName_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 3 ? (wxPathFormat)wxlua_getenumtype(L, 3) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // const wxString path
@@ -3286,7 +3286,7 @@ static int LUACALL wxLua_wxFileName_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPathFormat format = wxPATH_NATIVE
-    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : wxPATH_NATIVE);
+    wxPathFormat format = (argCount >= 2 ? (wxPathFormat)wxlua_getenumtype(L, 2) : (wxPathFormat)wxPATH_NATIVE);
     // const wxString fullpath
     const wxString fullpath = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -4028,9 +4028,9 @@ static int LUACALL wxLua_wxFile_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int access = wxS_DEFAULT
-    int access = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxS_DEFAULT);
+    int access = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxS_DEFAULT);
     // bool overwrite = false
-    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool overwrite = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -4178,7 +4178,7 @@ static int LUACALL wxLua_wxFile_Open(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFile::OpenMode mode = wxFile::read
-    wxFile::OpenMode mode = (argCount >= 3 ? (wxFile::OpenMode)wxlua_getenumtype(L, 3) : wxFile::read);
+    wxFile::OpenMode mode = (argCount >= 3 ? (wxFile::OpenMode)wxlua_getenumtype(L, 3) : (wxFile::OpenMode)wxFile::read);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -4228,7 +4228,7 @@ static int LUACALL wxLua_wxFile_Seek(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSeekMode mode = wxFromStart
-    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : wxFromStart);
+    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : (wxSeekMode)wxFromStart);
     // wxFileOffset offset
     wxFileOffset offset = (wxFileOffset)wxlua_getuintegertype(L, 2);
     // get this
@@ -4258,7 +4258,7 @@ static int LUACALL wxLua_wxFile_SeekEnd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFileOffset offset = 0
-    wxFileOffset offset = (argCount >= 2 ? (wxFileOffset)wxlua_getuintegertype(L, 2) : 0);
+    wxFileOffset offset = (argCount >= 2 ? (wxFileOffset)wxlua_getuintegertype(L, 2) : (wxFileOffset)0);
     // get this
     wxFile * self = (wxFile *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFile);
     // call SeekEnd
@@ -4387,7 +4387,7 @@ static int LUACALL wxLua_wxFile_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFile::OpenMode mode = wxFile::read
-    wxFile::OpenMode mode = (argCount >= 2 ? (wxFile::OpenMode)wxlua_getenumtype(L, 2) : wxFile::read);
+    wxFile::OpenMode mode = (argCount >= 2 ? (wxFile::OpenMode)wxlua_getenumtype(L, 2) : (wxFile::OpenMode)wxFile::read);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -4602,7 +4602,7 @@ static int LUACALL wxLua_wxTempFile_Seek(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSeekMode mode = wxFromStart
-    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : wxFromStart);
+    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : (wxSeekMode)wxFromStart);
     // wxFileOffset ofs
     wxFileOffset ofs = (wxFileOffset)wxlua_getuintegertype(L, 2);
     // get this
@@ -4797,7 +4797,7 @@ static int LUACALL wxLua_wxDir_FindFirst(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDIR_DEFAULT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDIR_DEFAULT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDIR_DEFAULT);
     // const wxString filespec
     const wxString filespec = wxlua_getwxStringtype(L, 2);
     // const wxString dirname
@@ -4955,7 +4955,7 @@ static int LUACALL wxLua_wxDir_HasFiles(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filespec = ""
-    const wxString filespec = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString filespec = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxDir * self = (wxDir *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDir);
     // call HasFiles
@@ -4975,7 +4975,7 @@ static int LUACALL wxLua_wxDir_HasSubDirs(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString dirspec = ""
-    const wxString dirspec = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString dirspec = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxDir * self = (wxDir *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDir);
     // call HasSubDirs
@@ -5013,9 +5013,9 @@ static int LUACALL wxLua_wxDir_Make(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int perm = wxS_DIR_DEFAULT
-    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxS_DIR_DEFAULT);
+    int perm = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxS_DIR_DEFAULT);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call Make
@@ -5057,7 +5057,7 @@ static int LUACALL wxLua_wxDir_Remove(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString dir
     const wxString dir = wxlua_getwxStringtype(L, 1);
     // call Remove
@@ -5378,7 +5378,7 @@ static int LUACALL wxLua_wxFileTypeInfo_SetIcon(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int iconIndex = 0
-    int iconIndex = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int iconIndex = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString iconFile
     const wxString iconFile = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5614,9 +5614,9 @@ static int LUACALL wxLua_wxIconLocation_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int num = 0
-    int num = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int num = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString file = ""
-    const wxString file = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString file = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxIconLocation* returns = new wxIconLocation(file, num);
     // add to tracked memory list
@@ -5639,7 +5639,7 @@ static int LUACALL wxLua_wxIconLocation_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filename = ""
-    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxIconLocation* returns = new wxIconLocation(filename);
     // add to tracked memory list
@@ -5773,7 +5773,7 @@ static int LUACALL wxLua_wxFileType_MessageParameters_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString mimetype = ""
-    const wxString mimetype = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString mimetype = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -5999,7 +5999,7 @@ static int LUACALL wxLua_wxFileType_SetCommand(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool overwriteprompt = true
-    bool overwriteprompt = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool overwriteprompt = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString verb
     const wxString verb = wxlua_getwxStringtype(L, 3);
     // const wxString cmd
@@ -6023,9 +6023,9 @@ static int LUACALL wxLua_wxFileType_SetDefaultIcon(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = 0
-    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString cmd = ""
-    const wxString cmd = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString cmd = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxFileType * self = (wxFileType *)wxluaT_getuserdatatype(L, 1, wxluatype_wxFileType);
     // call SetDefaultIcon
@@ -6244,9 +6244,9 @@ static int LUACALL wxLua_wxMimeTypesManager_Initialize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString extraDir = ""
-    const wxString extraDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString extraDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // int mailcapStyle = wxMAILCAP_ALL
-    int mailcapStyle = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxMAILCAP_ALL);
+    int mailcapStyle = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxMAILCAP_ALL);
     // get this
     wxMimeTypesManager * self = (wxMimeTypesManager *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMimeTypesManager);
     // call Initialize
@@ -6284,7 +6284,7 @@ static int LUACALL wxLua_wxMimeTypesManager_ReadMailcap(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool fallback = false
-    bool fallback = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool fallback = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6700,7 +6700,7 @@ static int LUACALL wxLua_wxInputStream_SeekI(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSeekMode mode = wxFromStart
-    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : wxFromStart);
+    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : (wxSeekMode)wxFromStart);
     // wxFileOffset pos
     wxFileOffset pos = (wxFileOffset)wxlua_getuintegertype(L, 2);
     // get this
@@ -6921,7 +6921,7 @@ static int LUACALL wxLua_wxOutputStream_SeekO(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSeekMode mode = wxFromStart
-    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : wxFromStart);
+    wxSeekMode mode = (argCount >= 3 ? (wxSeekMode)wxlua_getenumtype(L, 3) : (wxSeekMode)wxFromStart);
     // wxFileOffset pos
     wxFileOffset pos = (wxFileOffset)wxlua_getuintegertype(L, 2);
     // get this
@@ -7879,7 +7879,7 @@ static int LUACALL wxLua_wxTextInputStream_Read16(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read16
@@ -7907,7 +7907,7 @@ static int LUACALL wxLua_wxTextInputStream_Read16S(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read16S
@@ -7935,7 +7935,7 @@ static int LUACALL wxLua_wxTextInputStream_Read32(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read32
@@ -7963,7 +7963,7 @@ static int LUACALL wxLua_wxTextInputStream_Read32S(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read32S
@@ -7993,7 +7993,7 @@ static int LUACALL wxLua_wxTextInputStream_Read64(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read64
@@ -8021,7 +8021,7 @@ static int LUACALL wxLua_wxTextInputStream_Read64S(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read64S
@@ -8051,7 +8051,7 @@ static int LUACALL wxLua_wxTextInputStream_Read8(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read8
@@ -8079,7 +8079,7 @@ static int LUACALL wxLua_wxTextInputStream_Read8S(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int base = 10
-    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 10);
+    int base = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)10);
     // get this
     wxTextInputStream * self = (wxTextInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextInputStream);
     // call Read8S
@@ -8313,7 +8313,7 @@ static int LUACALL wxLua_wxTextOutputStream_SetMode(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxEOL mode = wxEOL_NATIVE
-    wxEOL mode = (argCount >= 2 ? (wxEOL)wxlua_getenumtype(L, 2) : wxEOL_NATIVE);
+    wxEOL mode = (argCount >= 2 ? (wxEOL)wxlua_getenumtype(L, 2) : (wxEOL)wxEOL_NATIVE);
     // get this
     wxTextOutputStream * self = (wxTextOutputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextOutputStream);
     // call SetMode
@@ -8895,7 +8895,7 @@ static int LUACALL wxLua_wxFileSystemHandler_FindFirst(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString spec
     const wxString spec = wxlua_getwxStringtype(L, 2);
     // get this
@@ -9067,7 +9067,7 @@ static int LUACALL wxLua_wxFileSystem_ChangePathTo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool is_dir = false
-    bool is_dir = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool is_dir = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString location
     const wxString location = wxlua_getwxStringtype(L, 2);
     // get this
@@ -9143,7 +9143,7 @@ static int LUACALL wxLua_wxFileSystem_FindFirst(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString spec
     const wxString spec = wxlua_getwxStringtype(L, 2);
     // get this
@@ -9213,7 +9213,7 @@ static int LUACALL wxLua_wxFileSystem_OpenFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxFS_READ
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxFS_READ);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxFS_READ);
     // const wxString location
     const wxString location = wxlua_getwxStringtype(L, 2);
     // get this
@@ -9664,7 +9664,7 @@ static int LUACALL wxLua_wxFileSystemWatcherEvent_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int watchid = wxID_ANY
-    int watchid = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxID_ANY);
+    int watchid = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxID_ANY);
     // const wxFileName newPath
     const wxFileName * newPath = (const wxFileName *)wxluaT_getuserdatatype(L, 3, wxluatype_wxFileName);
     // const wxFileName path
@@ -9693,9 +9693,9 @@ static int LUACALL wxLua_wxFileSystemWatcherEvent_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int watchid = wxID_ANY
-    int watchid = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxID_ANY);
+    int watchid = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxID_ANY);
     // const wxString errorMsg = ""
-    const wxString errorMsg = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString errorMsg = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxFSWWarningType warningType
     wxFSWWarningType warningType = (wxFSWWarningType)wxlua_getenumtype(L, 2);
     // int changeType
@@ -9721,9 +9721,9 @@ static int LUACALL wxLua_wxFileSystemWatcherEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int watchid = wxID_ANY
-    int watchid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    int watchid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
     // int changeType = 0
-    int changeType = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int changeType = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxFileSystemWatcherEvent* returns = new wxFileSystemWatcherEvent(changeType, watchid);
     // add to tracked memory list
@@ -9815,7 +9815,7 @@ static int LUACALL wxLua_wxFileSystemWatcher_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int events = wxFSW_EVENT_ALL
-    int events = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxFSW_EVENT_ALL);
+    int events = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxFSW_EVENT_ALL);
     // const wxFileName path
     const wxFileName * path = (const wxFileName *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFileName);
     // get this
@@ -9837,7 +9837,7 @@ static int LUACALL wxLua_wxFileSystemWatcher_AddAny(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filespec = ""
-    const wxString filespec = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
+    const wxString filespec = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxEmptyString));
     // wxFSWPathType type
     wxFSWPathType type = (wxFSWPathType)wxlua_getenumtype(L, 4);
     // int events
@@ -9863,9 +9863,9 @@ static int LUACALL wxLua_wxFileSystemWatcher_AddTree(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filespec = wxEmptyString
-    const wxString filespec = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString filespec = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // int events = wxFSW_EVENT_ALL
-    int events = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxFSW_EVENT_ALL);
+    int events = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxFSW_EVENT_ALL);
     // const wxFileName path
     const wxFileName * path = (const wxFileName *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFileName);
     // get this

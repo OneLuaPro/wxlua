@@ -58,7 +58,7 @@ static int LUACALL wxLua_wxTextAttrDimension_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttrDimension compareWith = NULL
-    const wxTextAttrDimension * compareWith = (argCount >= 3 ? (const wxTextAttrDimension *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrDimension) : NULL);
+    const wxTextAttrDimension * compareWith = (argCount >= 3 ? (const wxTextAttrDimension *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrDimension) : (const wxTextAttrDimension *)NULL);
     // const wxTextAttrDimension dim
     const wxTextAttrDimension * dim = (const wxTextAttrDimension *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrDimension);
     // get this
@@ -100,7 +100,7 @@ static int LUACALL wxLua_wxTextAttrDimension_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttrDimension dim
     const wxTextAttrDimension * dim = (const wxTextAttrDimension *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrDimension);
     // get this
@@ -507,7 +507,7 @@ static int LUACALL wxLua_wxTextAttrDimension_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTextAttrUnits units = wxTEXT_ATTR_UNITS_TENTHS_MM
-    wxTextAttrUnits units = (argCount >= 2 ? (wxTextAttrUnits)wxlua_getenumtype(L, 2) : wxTEXT_ATTR_UNITS_TENTHS_MM);
+    wxTextAttrUnits units = (argCount >= 2 ? (wxTextAttrUnits)wxlua_getenumtype(L, 2) : (wxTextAttrUnits)wxTEXT_ATTR_UNITS_TENTHS_MM);
     // int value
     int value = (int)wxlua_getnumbertype(L, 1);
     // call constructor
@@ -627,7 +627,7 @@ static int LUACALL wxLua_wxTextAttrDimensions_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttrDimensions compareWith = NULL
-    const wxTextAttrDimensions * compareWith = (argCount >= 3 ? (const wxTextAttrDimensions *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrDimensions) : NULL);
+    const wxTextAttrDimensions * compareWith = (argCount >= 3 ? (const wxTextAttrDimensions *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrDimensions) : (const wxTextAttrDimensions *)NULL);
     // const wxTextAttrDimensions dims
     const wxTextAttrDimensions * dims = (const wxTextAttrDimensions *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrDimensions);
     // get this
@@ -669,7 +669,7 @@ static int LUACALL wxLua_wxTextAttrDimensions_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttrDimensions dims
     const wxTextAttrDimensions * dims = (const wxTextAttrDimensions *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrDimensions);
     // get this
@@ -1115,7 +1115,7 @@ static int LUACALL wxLua_wxTextAttrSize_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttrSize compareWith = NULL
-    const wxTextAttrSize * compareWith = (argCount >= 3 ? (const wxTextAttrSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrSize) : NULL);
+    const wxTextAttrSize * compareWith = (argCount >= 3 ? (const wxTextAttrSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrSize) : (const wxTextAttrSize *)NULL);
     // const wxTextAttrSize dims
     const wxTextAttrSize * dims = (const wxTextAttrSize *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrSize);
     // get this
@@ -1157,7 +1157,7 @@ static int LUACALL wxLua_wxTextAttrSize_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttrSize size
     const wxTextAttrSize * size = (const wxTextAttrSize *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrSize);
     // get this
@@ -1679,7 +1679,7 @@ static int LUACALL wxLua_wxTextAttrDimensionConverter_GetPixels(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int direction = wxHORIZONTAL
-    int direction = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxHORIZONTAL);
+    int direction = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxHORIZONTAL);
     // const wxTextAttrDimension dim
     const wxTextAttrDimension * dim = (const wxTextAttrDimension *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrDimension);
     // get this
@@ -1915,9 +1915,9 @@ static int LUACALL wxLua_wxTextAttrDimensionConverter_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // double scale = 1.0
-    double scale = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : 1.0);
+    double scale = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : (double)1.0);
     // int ppi
     int ppi = (int)wxlua_getnumbertype(L, 1);
     // call constructor
@@ -1942,9 +1942,9 @@ static int LUACALL wxLua_wxTextAttrDimensionConverter_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // double scale = 1.0
-    double scale = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : 1.0);
+    double scale = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : (double)1.0);
     // wxDC dc
     wxDC * dc = (wxDC *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDC);
     // call constructor
@@ -2075,7 +2075,7 @@ static int LUACALL wxLua_wxTextAttrBorder_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttrBorder compareWith = NULL
-    const wxTextAttrBorder * compareWith = (argCount >= 3 ? (const wxTextAttrBorder *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrBorder) : NULL);
+    const wxTextAttrBorder * compareWith = (argCount >= 3 ? (const wxTextAttrBorder *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrBorder) : (const wxTextAttrBorder *)NULL);
     // const wxTextAttrBorder border
     const wxTextAttrBorder * border = (const wxTextAttrBorder *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrBorder);
     // get this
@@ -2117,7 +2117,7 @@ static int LUACALL wxLua_wxTextAttrBorder_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttrBorder border
     const wxTextAttrBorder * border = (const wxTextAttrBorder *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrBorder);
     // get this
@@ -2556,7 +2556,7 @@ static int LUACALL wxLua_wxTextAttrBorder_SetWidth1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTextAttrUnits units = wxTEXT_ATTR_UNITS_TENTHS_MM
-    wxTextAttrUnits units = (argCount >= 3 ? (wxTextAttrUnits)wxlua_getenumtype(L, 3) : wxTEXT_ATTR_UNITS_TENTHS_MM);
+    wxTextAttrUnits units = (argCount >= 3 ? (wxTextAttrUnits)wxlua_getenumtype(L, 3) : (wxTextAttrUnits)wxTEXT_ATTR_UNITS_TENTHS_MM);
     // int value
     int value = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -2809,7 +2809,7 @@ static int LUACALL wxLua_wxTextAttrBorders_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttrBorders compareWith = NULL
-    const wxTextAttrBorders * compareWith = (argCount >= 3 ? (const wxTextAttrBorders *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrBorders) : NULL);
+    const wxTextAttrBorders * compareWith = (argCount >= 3 ? (const wxTextAttrBorders *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttrBorders) : (const wxTextAttrBorders *)NULL);
     // const wxTextAttrBorders borders
     const wxTextAttrBorders * borders = (const wxTextAttrBorders *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrBorders);
     // get this
@@ -2851,7 +2851,7 @@ static int LUACALL wxLua_wxTextAttrBorders_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttrBorders borders
     const wxTextAttrBorders * borders = (const wxTextAttrBorders *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttrBorders);
     // get this
@@ -3117,7 +3117,7 @@ static int LUACALL wxLua_wxTextAttrBorders_SetWidth1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTextAttrUnits units = wxTEXT_ATTR_UNITS_TENTHS_MM
-    wxTextAttrUnits units = (argCount >= 3 ? (wxTextAttrUnits)wxlua_getenumtype(L, 3) : wxTEXT_ATTR_UNITS_TENTHS_MM);
+    wxTextAttrUnits units = (argCount >= 3 ? (wxTextAttrUnits)wxlua_getenumtype(L, 3) : (wxTextAttrUnits)wxTEXT_ATTR_UNITS_TENTHS_MM);
     // int value
     int value = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -3322,7 +3322,7 @@ static int LUACALL wxLua_wxTextBoxAttr_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextBoxAttr compareWith = NULL
-    const wxTextBoxAttr * compareWith = (argCount >= 3 ? (const wxTextBoxAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextBoxAttr) : NULL);
+    const wxTextBoxAttr * compareWith = (argCount >= 3 ? (const wxTextBoxAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextBoxAttr) : (const wxTextBoxAttr *)NULL);
     // const wxTextBoxAttr style
     const wxTextBoxAttr * style = (const wxTextBoxAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextBoxAttr);
     // get this
@@ -3364,7 +3364,7 @@ static int LUACALL wxLua_wxTextBoxAttr_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextBoxAttr attr
     const wxTextBoxAttr * attr = (const wxTextBoxAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextBoxAttr);
     // get this
@@ -5732,7 +5732,7 @@ static int LUACALL wxLua_wxRichTextAttr_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr compareWith = NULL
-    const wxRichTextAttr * compareWith = (argCount >= 3 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    const wxRichTextAttr * compareWith = (argCount >= 3 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)NULL);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // get this
@@ -5790,7 +5790,7 @@ static int LUACALL wxLua_wxRichTextAttr_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxRichTextAttr attr
     const wxRichTextAttr * attr = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // get this
@@ -9468,7 +9468,7 @@ static int LUACALL wxLua_wxRichTextObject_ConvertPixelsToTenthsMM1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double scale = 1.0
-    double scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 1.0);
+    double scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)1.0);
     // int pixels
     int pixels = (int)wxlua_getnumbertype(L, 2);
     // int ppi
@@ -9530,7 +9530,7 @@ static int LUACALL wxLua_wxRichTextObject_ConvertTenthsMMToPixels1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double scale = 1.0
-    double scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 1.0);
+    double scale = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)1.0);
     // int units
     int units = (int)wxlua_getnumbertype(L, 2);
     // int ppi
@@ -9693,7 +9693,7 @@ static int LUACALL wxLua_wxRichTextObject_DrawBorder1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // const wxRect rect
     const wxRect * rect = (const wxRect *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRect);
     // const wxTextAttrBorders borders
@@ -9724,7 +9724,7 @@ static int LUACALL wxLua_wxRichTextObject_DrawBorder(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxRect rect
     const wxRect * rect = (const wxRect *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRect);
     // const wxTextAttrBorders attr
@@ -9753,9 +9753,9 @@ static int LUACALL wxLua_wxRichTextObject_DrawBoxAttributes(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject obj = NULL
-    wxRichTextObject * obj = (argCount >= 6 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * obj = (argCount >= 6 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxRect boxRect
     const wxRect * boxRect = (const wxRect *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRect);
     // const wxRichTextAttr attr
@@ -10457,11 +10457,11 @@ static int LUACALL wxLua_wxRichTextObject_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -10672,7 +10672,7 @@ static int LUACALL wxLua_wxRichTextObject_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -10741,7 +10741,7 @@ static int LUACALL wxLua_wxRichTextObject_Invalidate(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextRange invalidRange = wxRICHTEXT_ALL
-    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : &wxRICHTEXT_ALL);
+    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : (const wxRichTextRange *)&wxRICHTEXT_ALL);
     // get this
     wxRichTextObject * self = (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject);
     // call Invalidate
@@ -11674,7 +11674,7 @@ static int LUACALL wxLua_wxRichTextCompositeObject_Defragment(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextRange range = wxRICHTEXT_ALL
-    const wxRichTextRange * range = (argCount >= 3 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange) : &wxRICHTEXT_ALL);
+    const wxRichTextRange * range = (argCount >= 3 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange) : (const wxRichTextRange *)&wxRICHTEXT_ALL);
     // wxRichTextDrawingContext context
     wxRichTextDrawingContext * context = (wxRichTextDrawingContext *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextDrawingContext);
     // get this
@@ -11859,11 +11859,11 @@ static int LUACALL wxLua_wxRichTextCompositeObject_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -11917,7 +11917,7 @@ static int LUACALL wxLua_wxRichTextCompositeObject_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -11979,7 +11979,7 @@ static int LUACALL wxLua_wxRichTextCompositeObject_Invalidate(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextRange invalidRange = wxRICHTEXT_ALL
-    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : &wxRICHTEXT_ALL);
+    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : (const wxRichTextRange *)&wxRICHTEXT_ALL);
     // get this
     wxRichTextCompositeObject * self = (wxRichTextCompositeObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCompositeObject);
     // call Invalidate
@@ -12065,7 +12065,7 @@ static int LUACALL wxLua_wxRichTextCompositeObject_RemoveChild(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteChild = false
-    bool deleteChild = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteChild = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextObject child
     wxRichTextObject * child = (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject);
     // get this
@@ -12195,7 +12195,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_AddImage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr paraStyle = NULL
-    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // const wxImage image
     const wxImage * image = (const wxImage *)wxluaT_getuserdatatype(L, 2, wxluatype_wxImage);
     // get this
@@ -12222,7 +12222,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_AddParagraph(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr paraStyle = NULL
-    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -12247,7 +12247,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_AddParagraphs(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr paraStyle = NULL
-    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -12304,7 +12304,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_ClearListStyle(lua_State *
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange);
     // get this
@@ -12442,7 +12442,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_DoGetStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool combineStyles = true
-    bool combineStyles = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool combineStyles = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // wxRichTextAttr style
     wxRichTextAttr * style = (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // long position
@@ -12482,11 +12482,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_DoNumberList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : -1);
+    int specifiedLevel = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 1);
+    int startFrom = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def
     wxRichTextListStyleDefinition * def = (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextListStyleDefinition);
     // int promoteBy
@@ -12725,7 +12725,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetInvalidRange(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool wholeParagraphs = false
-    bool wholeParagraphs = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool wholeParagraphs = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxRichTextParagraphLayoutBox * self = (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextParagraphLayoutBox);
     // call GetInvalidRange
@@ -12766,7 +12766,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetLineAtPosition(lua_Stat
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool caretPosition = false
-    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -12850,7 +12850,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(lua_
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool caretPosition = false
-    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -12895,7 +12895,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetParagraphAtPosition(lua
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool caretPosition = false
-    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -13021,11 +13021,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -13102,9 +13102,9 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetStyleForNewParagraph(lu
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool lookUpNewParaStyle = false
-    bool lookUpNewParaStyle = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool lookUpNewParaStyle = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // bool caretPosition = false
-    bool caretPosition = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool caretPosition = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 3);
     // wxRichTextBuffer buffer
@@ -13235,9 +13235,9 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_GetVisibleLineNumber(lua_S
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool startOfLine = false
-    bool startOfLine = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool startOfLine = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // bool caretPosition = false
-    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool caretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -13325,7 +13325,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -13486,7 +13486,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_InsertNewlineWithUndo(lua_
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextCtrl);
     // long pos
@@ -13512,7 +13512,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_InsertObjectWithUndo(lua_S
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextCtrl);
     // wxRichTextObject object
@@ -13540,7 +13540,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_InsertParagraphsWithUndo(l
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextCtrl);
     // const wxRichTextParagraphLayoutBox paragraphs
@@ -13568,7 +13568,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_InsertTextWithUndo(lua_Sta
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextCtrl);
     // const wxString text
@@ -13596,7 +13596,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_Invalidate(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextRange invalidRange = wxRICHTEXT_ALL
-    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : &wxRICHTEXT_ALL);
+    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : (const wxRichTextRange *)&wxRICHTEXT_ALL);
     // get this
     wxRichTextParagraphLayoutBox * self = (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextParagraphLayoutBox);
     // call Invalidate
@@ -13614,7 +13614,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_InvalidateHierarchy(lua_St
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextRange invalidRange = wxRICHTEXT_ALL
-    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : &wxRICHTEXT_ALL);
+    const wxRichTextRange * invalidRange = (argCount >= 2 ? (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange) : (const wxRichTextRange *)&wxRICHTEXT_ALL);
     // get this
     wxRichTextParagraphLayoutBox * self = (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextParagraphLayoutBox);
     // call InvalidateHierarchy
@@ -13714,11 +13714,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_NumberList1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 3);
     // const wxRichTextRange range
@@ -13742,13 +13742,13 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_NumberList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def = NULL
-    wxRichTextListStyleDefinition * def = (argCount >= 3 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition) : NULL);
+    wxRichTextListStyleDefinition * def = (argCount >= 3 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition) : (wxRichTextListStyleDefinition *)NULL);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange);
     // get this
@@ -13808,9 +13808,9 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_PromoteList1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 4);
     // const wxRichTextRange range
@@ -13836,11 +13836,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_PromoteList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def = NULL
-    wxRichTextListStyleDefinition * def = (argCount >= 4 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextListStyleDefinition) : NULL);
+    wxRichTextListStyleDefinition * def = (argCount >= 4 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextListStyleDefinition) : (wxRichTextListStyleDefinition *)NULL);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange);
     // int promoteBy
@@ -13912,11 +13912,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetListStyle1(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 3);
     // const wxRichTextRange range
@@ -13940,11 +13940,11 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def
     wxRichTextListStyleDefinition * def = (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition);
     // const wxRichTextRange range
@@ -13968,7 +13968,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetObjectPropertiesWithUnd
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject objToSet = NULL
-    wxRichTextObject * objToSet = (argCount >= 4 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * objToSet = (argCount >= 4 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxRichTextProperties properties
     const wxRichTextProperties * properties = (const wxRichTextProperties *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextProperties);
     // wxRichTextObject obj
@@ -14008,7 +14008,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetProperties(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETPROPERTIES_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETPROPERTIES_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETPROPERTIES_WITH_UNDO);
     // const wxRichTextProperties properties
     const wxRichTextProperties * properties = (const wxRichTextProperties *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextProperties);
     // const wxRichTextRange range
@@ -14048,7 +14048,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetStyle1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextAttr textAttr
     const wxRichTextAttr * textAttr = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // wxRichTextObject obj
@@ -14070,7 +14070,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_SetStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // const wxRichTextRange range
@@ -14096,7 +14096,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_UpdateFloatingObjects(lua_
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject untilObj = NULL
-    wxRichTextObject * untilObj = (argCount >= 3 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * untilObj = (argCount >= 3 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxRect availableRect
     const wxRect * availableRect = (const wxRect *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRect);
     // get this
@@ -14199,7 +14199,7 @@ static int LUACALL wxLua_wxRichTextParagraphLayoutBox_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextParagraphLayoutBox* returns = new wxRichTextParagraphLayoutBox(parent);
     // add to tracked memory list
@@ -14600,7 +14600,7 @@ static int LUACALL wxLua_wxRichTextBox_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextBox* returns = new wxRichTextBox(parent);
     // add to tracked memory list
@@ -14845,11 +14845,11 @@ static int LUACALL wxLua_wxRichTextField_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -15032,9 +15032,9 @@ static int LUACALL wxLua_wxRichTextField_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxString fieldType = wxEmptyString
-    const wxString fieldType = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString fieldType = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextField* returns = new wxRichTextField(fieldType, parent);
     // add to tracked memory list
@@ -15255,11 +15255,11 @@ static int LUACALL wxLua_wxRichTextFieldType_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 11 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 11, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 11 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 11, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 10 ? (const wxSize *)wxluaT_getuserdatatype(L, 10, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 10 ? (const wxSize *)wxluaT_getuserdatatype(L, 10, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 9 ? (const wxPoint *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 9 ? (const wxPoint *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 8);
     // wxRichTextDrawingContext context
@@ -15996,11 +15996,11 @@ static int LUACALL wxLua_wxRichTextFieldTypeStandard_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 11 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 11, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 11 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 11, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 10 ? (const wxSize *)wxluaT_getuserdatatype(L, 10, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 10 ? (const wxSize *)wxluaT_getuserdatatype(L, 10, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 9 ? (const wxPoint *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 9 ? (const wxPoint *)wxluaT_getuserdatatype(L, 9, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 8);
     // wxRichTextDrawingContext context
@@ -16444,7 +16444,7 @@ static int LUACALL wxLua_wxRichTextFieldTypeStandard_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int displayStyle = wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_NO_BORDER
-    int displayStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_NO_BORDER);
+    int displayStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_NO_BORDER);
     // const wxBitmap bitmap
     const wxBitmap * bitmap = (const wxBitmap *)wxluaT_getuserdatatype(L, 2, wxluatype_wxBitmap);
     // const wxString name
@@ -16470,7 +16470,7 @@ static int LUACALL wxLua_wxRichTextFieldTypeStandard_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int displayStyle = wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_RECTANGLE
-    int displayStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_RECTANGLE);
+    int displayStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRichTextFieldTypeStandard::wxRICHTEXT_FIELD_STYLE_RECTANGLE);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 2);
     // const wxString name
@@ -17440,7 +17440,7 @@ static int LUACALL wxLua_wxRichTextParagraph_GetCombinedAttributes1(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool includingBoxAttr = false
-    bool includingBoxAttr = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool includingBoxAttr = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxRichTextParagraph * self = (wxRichTextParagraph *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextParagraph);
     // call GetCombinedAttributes
@@ -17463,7 +17463,7 @@ static int LUACALL wxLua_wxRichTextParagraph_GetCombinedAttributes(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool includingBoxAttr = false
-    bool includingBoxAttr = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool includingBoxAttr = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxRichTextAttr contentStyle
     const wxRichTextAttr * contentStyle = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // get this
@@ -17488,7 +17488,7 @@ static int LUACALL wxLua_wxRichTextParagraph_GetContiguousPlainText(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool fromStart = true
-    bool fromStart = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool fromStart = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange);
     // wxString text
@@ -17576,11 +17576,11 @@ static int LUACALL wxLua_wxRichTextParagraph_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -17632,7 +17632,7 @@ static int LUACALL wxLua_wxRichTextParagraph_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -17772,7 +17772,7 @@ static int LUACALL wxLua_wxRichTextParagraph_SplitAt(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject previousObject = NULL
-    wxRichTextObject ** previousObject = (argCount >= 3 ? (wxRichTextObject **)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject ** previousObject = (argCount >= 3 ? (wxRichTextObject **)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextObject) : (wxRichTextObject **)NULL);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -17815,11 +17815,11 @@ static int LUACALL wxLua_wxRichTextParagraph_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr charStyle = NULL
-    wxRichTextAttr * charStyle = (argCount >= 4 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * charStyle = (argCount >= 4 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextAttr paraStyle = NULL
-    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -17841,9 +17841,9 @@ static int LUACALL wxLua_wxRichTextParagraph_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr style = NULL
-    wxRichTextAttr * style = (argCount >= 2 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * style = (argCount >= 2 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextParagraph* returns = new wxRichTextParagraph(parent, style);
     // add to tracked memory list
@@ -18257,11 +18257,11 @@ static int LUACALL wxLua_wxRichTextPlainText_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -18510,11 +18510,11 @@ static int LUACALL wxLua_wxRichTextPlainText_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr style = NULL
-    wxRichTextAttr * style = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * style = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxString text = wxEmptyString
-    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextPlainText* returns = new wxRichTextPlainText(text, parent, style);
     // add to tracked memory list
@@ -18824,7 +18824,7 @@ static int LUACALL wxLua_wxRichTextImageBlock_MakeImageBlock1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int quality = 80
-    int quality = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 80);
+    int quality = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)80);
     // wxBitmapType imageType
     wxBitmapType imageType = (wxBitmapType)wxlua_getenumtype(L, 3);
     // wxImage image
@@ -18848,7 +18848,7 @@ static int LUACALL wxLua_wxRichTextImageBlock_MakeImageBlock(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool convertToJPEG = true
-    bool convertToJPEG = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : true);
+    bool convertToJPEG = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)true);
     // wxImage image
     wxImage * image = (wxImage *)wxluaT_getuserdatatype(L, 4, wxluatype_wxImage);
     // wxBitmapType imageType
@@ -19537,11 +19537,11 @@ static int LUACALL wxLua_wxRichTextImage_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -19696,9 +19696,9 @@ static int LUACALL wxLua_wxRichTextImage_LoadImageCache1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // bool resetCache = false
-    bool resetCache = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool resetCache = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // wxSize retImageSize
     wxSize * retImageSize = (wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize);
     // wxRichTextDrawingContext context
@@ -19727,9 +19727,9 @@ static int LUACALL wxLua_wxRichTextImage_LoadImageCache(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // bool resetCache = false
-    bool resetCache = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool resetCache = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxDC dc
     wxDC * dc = (wxDC *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDC);
     // get this
@@ -19843,9 +19843,9 @@ static int LUACALL wxLua_wxRichTextImage_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr charStyle = NULL
-    wxRichTextAttr * charStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * charStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxRichTextImageBlock imageBlock
     const wxRichTextImageBlock * imageBlock = (const wxRichTextImageBlock *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextImageBlock);
     // call constructor
@@ -19869,9 +19869,9 @@ static int LUACALL wxLua_wxRichTextImage_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr charStyle = NULL
-    wxRichTextAttr * charStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * charStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 2 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // const wxImage image
     const wxImage * image = (const wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call constructor
@@ -19895,7 +19895,7 @@ static int LUACALL wxLua_wxRichTextImage_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextImage* returns = new wxRichTextImage(parent);
     // add to tracked memory list
@@ -20119,7 +20119,7 @@ static int LUACALL wxLua_wxRichTextBuffer_AddParagraph(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr paraStyle = NULL
-    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * paraStyle = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -20290,7 +20290,7 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginLeftIndent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int leftSubIndent = 0
-    int leftSubIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int leftSubIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int leftIndent
     int leftIndent = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -20330,9 +20330,9 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int number = 1
-    int number = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int number = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int level = 1
-    int level = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int level = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString listStyle
     const wxString listStyle = wxlua_getwxStringtype(L, 2);
     // get this
@@ -20354,7 +20354,7 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginNumberedBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -20436,7 +20436,7 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginStandardBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_STANDARD
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_STANDARD);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_STANDARD);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -20496,7 +20496,7 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginSymbolBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_SYMBOL
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_SYMBOL);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_SYMBOL);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -20544,7 +20544,7 @@ static int LUACALL wxLua_wxRichTextBuffer_BeginURL(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString characterStyle = wxEmptyString
-    const wxString characterStyle = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString characterStyle = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 2);
     // get this
@@ -21319,11 +21319,11 @@ static int LUACALL wxLua_wxRichTextBuffer_GetExtWildcard(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt types = NULL
-    wxArrayInt * types = (argCount >= 3 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 3, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * types = (argCount >= 3 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 3, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // bool save = false
-    bool save = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool save = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // bool combine = false
-    bool combine = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : false);
+    bool combine = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)false);
     // call GetExtWildcard
     wxString returns = (wxRichTextBuffer::GetExtWildcard(combine, save, types));
     // push the result string
@@ -21529,7 +21529,7 @@ static int LUACALL wxLua_wxRichTextBuffer_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -21624,7 +21624,7 @@ static int LUACALL wxLua_wxRichTextBuffer_InsertImageWithUndo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 6 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 6, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 6 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 6, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 5);
     // wxRichTextCtrl ctrl
@@ -21652,7 +21652,7 @@ static int LUACALL wxLua_wxRichTextBuffer_InsertNewlineWithUndo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextCtrl);
     // long pos
@@ -21700,7 +21700,7 @@ static int LUACALL wxLua_wxRichTextBuffer_InsertParagraphsWithUndo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextCtrl);
     // const wxRichTextParagraphLayoutBox paragraphs
@@ -21726,7 +21726,7 @@ static int LUACALL wxLua_wxRichTextBuffer_InsertTextWithUndo(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextCtrl);
     // const wxString text
@@ -21770,7 +21770,7 @@ static int LUACALL wxLua_wxRichTextBuffer_LoadFile1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextFileType type = wxRICHTEXT_TYPE_ANY
-    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : wxRICHTEXT_TYPE_ANY);
+    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : (wxRichTextFileType)wxRICHTEXT_TYPE_ANY);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxInputStream);
     // get this
@@ -21795,7 +21795,7 @@ static int LUACALL wxLua_wxRichTextBuffer_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextFileType type = wxRICHTEXT_TYPE_ANY
-    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : wxRICHTEXT_TYPE_ANY);
+    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : (wxRichTextFileType)wxRICHTEXT_TYPE_ANY);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -21819,7 +21819,7 @@ static int LUACALL wxLua_wxRichTextBuffer_Modify(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool modify = true
-    bool modify = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool modify = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxRichTextBuffer * self = (wxRichTextBuffer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextBuffer);
     // call Modify
@@ -21905,7 +21905,7 @@ static int LUACALL wxLua_wxRichTextBuffer_RemoveEventHandler(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteHandler = false
-    bool deleteHandler = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteHandler = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxEvtHandler handler
     wxEvtHandler * handler = (wxEvtHandler *)wxluaT_getuserdatatype(L, 2, wxluatype_wxEvtHandler);
     // get this
@@ -21975,7 +21975,7 @@ static int LUACALL wxLua_wxRichTextBuffer_SaveFile1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextFileType type = wxRICHTEXT_TYPE_ANY
-    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : wxRICHTEXT_TYPE_ANY);
+    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : (wxRichTextFileType)wxRICHTEXT_TYPE_ANY);
     // wxOutputStream stream
     wxOutputStream * stream = (wxOutputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxOutputStream);
     // get this
@@ -22000,7 +22000,7 @@ static int LUACALL wxLua_wxRichTextBuffer_SaveFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextFileType type = wxRICHTEXT_TYPE_ANY
-    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : wxRICHTEXT_TYPE_ANY);
+    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : (wxRichTextFileType)wxRICHTEXT_TYPE_ANY);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -22024,7 +22024,7 @@ static int LUACALL wxLua_wxRichTextBuffer_SendEvent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool sendToAll = true
-    bool sendToAll = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool sendToAll = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxEvent event
     wxEvent * event = (wxEvent *)wxluaT_getuserdatatype(L, 2, wxluatype_wxEvent);
     // get this
@@ -22784,7 +22784,7 @@ static int LUACALL wxLua_wxRichTextCell_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -22879,7 +22879,7 @@ static int LUACALL wxLua_wxRichTextCell_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextCell* returns = new wxRichTextCell(parent);
     // add to tracked memory list
@@ -23401,7 +23401,7 @@ static int LUACALL wxLua_wxRichTextTable_AddColumns(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr attr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * attr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * attr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // int noCols
     int noCols = (int)wxlua_getnumbertype(L, 3);
     // int startCol
@@ -23425,7 +23425,7 @@ static int LUACALL wxLua_wxRichTextTable_AddRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr attr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * attr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * attr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // int noRows
     int noRows = (int)wxlua_getnumbertype(L, 3);
     // int startRow
@@ -23569,7 +23569,7 @@ static int LUACALL wxLua_wxRichTextTable_DeleteColumns(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int noCols = 1
-    int noCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int noCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int startCol
     int startCol = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -23609,7 +23609,7 @@ static int LUACALL wxLua_wxRichTextTable_DeleteRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int noRows = 1
-    int noRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int noRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int startRow
     int startRow = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -23906,11 +23906,11 @@ static int LUACALL wxLua_wxRichTextTable_GetRangeSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt partialExtents = NULL
-    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * partialExtents = (argCount >= 10 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 10, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxSize parentSize = wxDefaultSize
-    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * parentSize = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint position = wxNULLPOINT
-    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxNULLPOINT);
+    const wxPoint * position = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxNULLPOINT);
     // int flags
     int flags = (int)wxlua_getnumbertype(L, 7);
     // wxRichTextDrawingContext context
@@ -24043,7 +24043,7 @@ static int LUACALL wxLua_wxRichTextTable_HitTest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int flags = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // wxRichTextObject contextObj
     wxRichTextObject ** contextObj = (wxRichTextObject **)wxluaT_getuserdatatype(L, 7, wxluatype_wxRichTextObject);
     // wxRichTextObject obj
@@ -24141,7 +24141,7 @@ static int LUACALL wxLua_wxRichTextTable_SetCellStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // const wxRichTextSelection selection
@@ -24218,7 +24218,7 @@ static int LUACALL wxLua_wxRichTextTable_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextObject parent = NULL
-    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : NULL);
+    wxRichTextObject * parent = (argCount >= 1 ? (wxRichTextObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextObject) : (wxRichTextObject *)NULL);
     // call constructor
     wxRichTextTable* returns = new wxRichTextTable(parent);
     // add to tracked memory list
@@ -24470,7 +24470,7 @@ static int LUACALL wxLua_wxRichTextTableBlock_ComputeBlockForSelection(lua_State
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool requireCellSelection = true
-    bool requireCellSelection = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool requireCellSelection = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextCtrl);
     // wxRichTextTable table
@@ -25219,7 +25219,7 @@ static int LUACALL wxLua_wxRichTextCommand_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool ignoreFirstTime = false
-    bool ignoreFirstTime = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : false);
+    bool ignoreFirstTime = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)false);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextCtrl);
     // wxRichTextParagraphLayoutBox container
@@ -25729,15 +25729,15 @@ static int LUACALL wxLua_wxRichTextAction_UpdateAppearance1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isDoCmd = true
-    bool isDoCmd = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : true);
+    bool isDoCmd = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : (bool)true);
     // wxArrayInt optimizationLineYPositions = NULL
-    wxArrayInt * optimizationLineYPositions = (argCount >= 6 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 6, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * optimizationLineYPositions = (argCount >= 6 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 6, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // wxArrayInt optimizationLineCharPositions = NULL
-    wxArrayInt * optimizationLineCharPositions = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * optimizationLineCharPositions = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // const wxRect oldFloatRect = wxNULLRECT
-    const wxRect * oldFloatRect = (argCount >= 4 ? (const wxRect *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRect) : &wxNULLRECT);
+    const wxRect * oldFloatRect = (argCount >= 4 ? (const wxRect *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRect) : (const wxRect *)&wxNULLRECT);
     // bool sendUpdateEvent = false
-    bool sendUpdateEvent = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool sendUpdateEvent = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long caretPosition
     long caretPosition = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -25760,13 +25760,13 @@ static int LUACALL wxLua_wxRichTextAction_UpdateAppearance(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isDoCmd = true
-    bool isDoCmd = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : true);
+    bool isDoCmd = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)true);
     // wxArrayInt optimizationLineYPositions = NULL
-    wxArrayInt * optimizationLineYPositions = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * optimizationLineYPositions = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // wxArrayInt optimizationLineCharPositions = NULL
-    wxArrayInt * optimizationLineCharPositions = (argCount >= 4 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 4, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * optimizationLineCharPositions = (argCount >= 4 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 4, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // bool sendUpdateEvent = false
-    bool sendUpdateEvent = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool sendUpdateEvent = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long caretPosition
     long caretPosition = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -25791,7 +25791,7 @@ static int LUACALL wxLua_wxRichTextAction_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool ignoreFirstTime = false
-    bool ignoreFirstTime = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : false);
+    bool ignoreFirstTime = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : (bool)false);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 6, wxluatype_wxRichTextCtrl);
     // wxRichTextParagraphLayoutBox container
@@ -26415,11 +26415,11 @@ static int LUACALL wxLua_wxRichTextPlainTextHandler_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextFileType type = wxRICHTEXT_TYPE_TEXT
-    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : wxRICHTEXT_TYPE_TEXT);
+    wxRichTextFileType type = (argCount >= 3 ? (wxRichTextFileType)wxlua_getenumtype(L, 3) : (wxRichTextFileType)wxRICHTEXT_TYPE_TEXT);
     // const wxString ext = "txt"
-    const wxString ext = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("txt")));
+    const wxString ext = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("txt")));
     // const wxString name = "Text"
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("Text")));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("Text")));
     // call constructor
     wxRichTextPlainTextHandler* returns = new wxRichTextPlainTextHandler(name, ext, type);
     // add to tracked memory list
@@ -26886,7 +26886,7 @@ static int LUACALL wxLua_wxRichTextBufferDataObject_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextBuffer richTextBuffer = NULL
-    wxRichTextBuffer * richTextBuffer = (argCount >= 1 ? (wxRichTextBuffer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextBuffer) : NULL);
+    wxRichTextBuffer * richTextBuffer = (argCount >= 1 ? (wxRichTextBuffer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextBuffer) : (wxRichTextBuffer *)NULL);
     // call constructor
     wxRichTextBufferDataObject* returns = new wxRichTextBufferDataObject(richTextBuffer);
     // add to tracked memory list
@@ -27343,7 +27343,7 @@ static int LUACALL wxLua_wxRichTextContextMenuPropertiesInfo_AddMenuItems(lua_St
     // get number of arguments
     int argCount = lua_gettop(L);
     // int startCmd = wxID_RICHTEXT_PROPERTIES1
-    int startCmd = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxID_RICHTEXT_PROPERTIES1);
+    int startCmd = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxID_RICHTEXT_PROPERTIES1);
     // wxMenu menu
     wxMenu * menu = (wxMenu *)wxluaT_getuserdatatype(L, 2, wxluatype_wxMenu);
     // get this
@@ -27821,7 +27821,7 @@ static int LUACALL wxLua_wxRichTextCtrl_ApplyStyleSheet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextStyleSheet styleSheet = NULL
-    wxRichTextStyleSheet * styleSheet = (argCount >= 2 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleSheet) : NULL);
+    wxRichTextStyleSheet * styleSheet = (argCount >= 2 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleSheet) : (wxRichTextStyleSheet *)NULL);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call ApplyStyleSheet
@@ -28021,7 +28021,7 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginLeftIndent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int leftSubIndent = 0
-    int leftSubIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int leftSubIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int leftIndent
     int leftIndent = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -28061,9 +28061,9 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int number = 1
-    int number = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int number = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int level = 1
-    int level = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int level = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString listStyle
     const wxString listStyle = wxlua_getwxStringtype(L, 2);
     // get this
@@ -28085,7 +28085,7 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginNumberedBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_ARABIC | wxTEXT_ATTR_BULLET_STYLE_PERIOD);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -28167,7 +28167,7 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginStandardBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_STANDARD
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_STANDARD);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_STANDARD);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -28227,7 +28227,7 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginSymbolBullet(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int bulletStyle = wxTEXT_ATTR_BULLET_STYLE_SYMBOL
-    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTEXT_ATTR_BULLET_STYLE_SYMBOL);
+    int bulletStyle = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTEXT_ATTR_BULLET_STYLE_SYMBOL);
     // int leftSubIndent
     int leftSubIndent = (int)wxlua_getnumbertype(L, 4);
     // int leftIndent
@@ -28275,7 +28275,7 @@ static int LUACALL wxLua_wxRichTextCtrl_BeginURL(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString characterStyle = wxEmptyString
-    const wxString characterStyle = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString characterStyle = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 2);
     // get this
@@ -28492,7 +28492,7 @@ static int LUACALL wxLua_wxRichTextCtrl_ClearListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange);
     // get this
@@ -28546,19 +28546,19 @@ static int LUACALL wxLua_wxRichTextCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxTextCtrlNameStr
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxTextCtrlNameStr));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxTextCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxRE_MULTILINE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxRE_MULTILINE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxRE_MULTILINE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : -1);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -28711,9 +28711,9 @@ static int LUACALL wxLua_wxRichTextCtrl_DoSaveFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int fileType = wxRICHTEXT_TYPE_ANY
-    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_TYPE_ANY);
+    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_TYPE_ANY);
     // const wxString file = wxEmptyString
-    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call DoSaveFile
@@ -28735,7 +28735,7 @@ static int LUACALL wxLua_wxRichTextCtrl_DoWriteText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString value
     const wxString value = wxlua_getwxStringtype(L, 2);
     // get this
@@ -29233,7 +29233,7 @@ static int LUACALL wxLua_wxRichTextCtrl_FindContainerAtPoint(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // wxRichTextObject hitObj
     wxRichTextObject * hitObj = (wxRichTextObject *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextObject);
     // int hit
@@ -29263,7 +29263,7 @@ static int LUACALL wxLua_wxRichTextCtrl_FindNextWordPosition(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int direction = 1
-    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call FindNextWordPosition
@@ -31064,7 +31064,7 @@ static int LUACALL wxLua_wxRichTextCtrl_LayoutContent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool onlyVisibleRect = false
-    bool onlyVisibleRect = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool onlyVisibleRect = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call LayoutContent
@@ -31114,9 +31114,9 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveCaret(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextParagraphLayoutBox container = NULL
-    wxRichTextParagraphLayoutBox * container = (argCount >= 4 ? (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextParagraphLayoutBox) : NULL);
+    wxRichTextParagraphLayoutBox * container = (argCount >= 4 ? (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextParagraphLayoutBox) : (wxRichTextParagraphLayoutBox *)NULL);
     // bool showAtLineStart = false
-    bool showAtLineStart = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool showAtLineStart = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long pos
     long pos = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -31170,9 +31170,9 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveDown(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noLines = 1
-    int noLines = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noLines = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveDown
@@ -31192,7 +31192,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveEnd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveEnd
@@ -31212,7 +31212,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveHome(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveHome
@@ -31232,9 +31232,9 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveLeft(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPositions = 1
-    int noPositions = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPositions = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveLeft
@@ -31254,9 +31254,9 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveRight(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPositions = 1
-    int noPositions = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPositions = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveRight
@@ -31276,7 +31276,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveToLineEnd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveToLineEnd
@@ -31296,7 +31296,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveToLineStart(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveToLineStart
@@ -31316,7 +31316,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveToParagraphEnd(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveToParagraphEnd
@@ -31336,7 +31336,7 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveToParagraphStart(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveToParagraphStart
@@ -31356,9 +31356,9 @@ static int LUACALL wxLua_wxRichTextCtrl_MoveUp(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noLines = 1
-    int noLines = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noLines = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call MoveUp
@@ -31394,11 +31394,11 @@ static int LUACALL wxLua_wxRichTextCtrl_NumberList1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 3);
     // const wxRichTextRange range
@@ -31422,13 +31422,13 @@ static int LUACALL wxLua_wxRichTextCtrl_NumberList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def = NULL
-    wxRichTextListStyleDefinition * def = (argCount >= 3 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition) : NULL);
+    wxRichTextListStyleDefinition * def = (argCount >= 3 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition) : (wxRichTextListStyleDefinition *)NULL);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextRange);
     // get this
@@ -32027,9 +32027,9 @@ static int LUACALL wxLua_wxRichTextCtrl_PageDown(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPages = 1
-    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call PageDown
@@ -32049,9 +32049,9 @@ static int LUACALL wxLua_wxRichTextCtrl_PageUp(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPages = 1
-    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call PageUp
@@ -32137,7 +32137,7 @@ static int LUACALL wxLua_wxRichTextCtrl_PositionCaret(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextParagraphLayoutBox container = NULL
-    wxRichTextParagraphLayoutBox * container = (argCount >= 2 ? (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextParagraphLayoutBox) : NULL);
+    wxRichTextParagraphLayoutBox * container = (argCount >= 2 ? (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextParagraphLayoutBox) : (wxRichTextParagraphLayoutBox *)NULL);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call PositionCaret
@@ -32195,7 +32195,7 @@ static int LUACALL wxLua_wxRichTextCtrl_PrepareContextMenu(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool addPropertyCommands = true
-    bool addPropertyCommands = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool addPropertyCommands = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxPoint pt
     const wxPoint * pt = (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint);
     // wxMenu menu
@@ -32277,9 +32277,9 @@ static int LUACALL wxLua_wxRichTextCtrl_PromoteList1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 4);
     // const wxRichTextRange range
@@ -32305,11 +32305,11 @@ static int LUACALL wxLua_wxRichTextCtrl_PromoteList(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def = NULL
-    wxRichTextListStyleDefinition * def = (argCount >= 4 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextListStyleDefinition) : NULL);
+    wxRichTextListStyleDefinition * def = (argCount >= 4 ? (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextListStyleDefinition) : (wxRichTextListStyleDefinition *)NULL);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange);
     // int promoteBy
@@ -32353,7 +32353,7 @@ static int LUACALL wxLua_wxRichTextCtrl_RecreateBuffer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 2 ? (const wxSize *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 2 ? (const wxSize *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call RecreateBuffer
@@ -32547,7 +32547,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetCaretPosition(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool showAtLineStart = false
-    bool showAtLineStart = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool showAtLineStart = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // long position
     long position = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -32567,7 +32567,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetCaretPositionAfterClick(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool extendSelection = false
-    bool extendSelection = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool extendSelection = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // int hitTestFlags
     int hitTestFlags = (int)wxlua_getnumbertype(L, 4);
     // long position
@@ -32701,7 +32701,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetDimensionScale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool refresh = false
-    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // double dimScale
     double dimScale = (double)wxlua_getnumbertype(L, 2);
     // get this
@@ -32808,7 +32808,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetFocusObject(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool setCaretPosition = true
-    bool setCaretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool setCaretPosition = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxRichTextParagraphLayoutBox obj
     wxRichTextParagraphLayoutBox * obj = (wxRichTextParagraphLayoutBox *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextParagraphLayoutBox);
     // get this
@@ -32852,7 +32852,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetFontScale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool refresh = false
-    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // double fontScale
     double fontScale = (double)wxlua_getnumbertype(L, 2);
     // get this
@@ -32986,11 +32986,11 @@ static int LUACALL wxLua_wxRichTextCtrl_SetListStyle1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxString defName
     const wxString defName = wxlua_getwxStringtype(L, 3);
     // const wxRichTextRange range
@@ -33014,11 +33014,11 @@ static int LUACALL wxLua_wxRichTextCtrl_SetListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int specifiedLevel = -1
-    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int specifiedLevel = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int startFrom = 1
-    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 1);
+    int startFrom = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)1);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextListStyleDefinition def
     wxRichTextListStyleDefinition * def = (wxRichTextListStyleDefinition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextListStyleDefinition);
     // const wxRichTextRange range
@@ -33078,7 +33078,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetProperties(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETPROPERTIES_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETPROPERTIES_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETPROPERTIES_WITH_UNDO);
     // const wxRichTextProperties properties
     const wxRichTextProperties * properties = (const wxRichTextProperties *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextProperties);
     // const wxRichTextRange range
@@ -33102,7 +33102,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetScale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool refresh = false
-    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool refresh = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // double scale
     double scale = (double)wxlua_getnumbertype(L, 2);
     // get this
@@ -33204,7 +33204,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetStyle4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextAttr textAttr
     const wxRichTextAttr * textAttr = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // wxRichTextObject obj
@@ -33318,7 +33318,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetStyleEx(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // const wxRichTextRange range
@@ -33394,7 +33394,7 @@ static int LUACALL wxLua_wxRichTextCtrl_SetupScrollbars(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool atTop = false
-    bool atTop = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool atTop = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call SetupScrollbars
@@ -33430,7 +33430,7 @@ static int LUACALL wxLua_wxRichTextCtrl_ShowContextMenu(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool addPropertyCommands = true
-    bool addPropertyCommands = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool addPropertyCommands = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxPoint pt
     const wxPoint * pt = (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint);
     // wxMenu menu
@@ -33518,9 +33518,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WordLeft(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPages = 1
-    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call WordLeft
@@ -33540,9 +33540,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WordRight(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int noPages = 1
-    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int noPages = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call WordRight
@@ -33562,7 +33562,7 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteField(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // const wxRichTextProperties properties
     const wxRichTextProperties * properties = (const wxRichTextProperties *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextProperties);
     // const wxString fieldType
@@ -33586,7 +33586,7 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteImage3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 3 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 3 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // const wxRichTextImageBlock imageBlock
     const wxRichTextImageBlock * imageBlock = (const wxRichTextImageBlock *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextImageBlock);
     // get this
@@ -33608,9 +33608,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteImage2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // wxBitmapType bitmapType = wxBITMAP_TYPE_PNG
-    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : wxBITMAP_TYPE_PNG);
+    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : (wxBitmapType)wxBITMAP_TYPE_PNG);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -33634,9 +33634,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteImage1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // wxBitmapType bitmapType = wxBITMAP_TYPE_PNG
-    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : wxBITMAP_TYPE_PNG);
+    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : (wxBitmapType)wxBITMAP_TYPE_PNG);
     // const wxBitmap bitmap
     const wxBitmap * bitmap = (const wxBitmap *)wxluaT_getuserdatatype(L, 2, wxluatype_wxBitmap);
     // get this
@@ -33661,9 +33661,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteImage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // wxBitmapType bitmapType = wxBITMAP_TYPE_PNG
-    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : wxBITMAP_TYPE_PNG);
+    wxBitmapType bitmapType = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : (wxBitmapType)wxBITMAP_TYPE_PNG);
     // const wxImage image
     const wxImage * image = (const wxImage *)wxluaT_getuserdatatype(L, 2, wxluatype_wxImage);
     // get this
@@ -33687,9 +33687,9 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteTable(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr cellAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * cellAttr = (argCount >= 5 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * cellAttr = (argCount >= 5 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 5, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // const wxRichTextAttr tableAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * tableAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * tableAttr = (argCount >= 4 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // int cols
     int cols = (int)wxlua_getnumbertype(L, 3);
     // int rows
@@ -33729,7 +33729,7 @@ static int LUACALL wxLua_wxRichTextCtrl_WriteTextBox(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxRichTextAttr textAttr = wxDEFAULT_RICHTEXTATTR
-    const wxRichTextAttr * textAttr = (argCount >= 2 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr) : &wxDEFAULT_RICHTEXTATTR);
+    const wxRichTextAttr * textAttr = (argCount >= 2 ? (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr) : (const wxRichTextAttr *)&wxDEFAULT_RICHTEXTATTR);
     // get this
     wxRichTextCtrl * self = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextCtrl);
     // call WriteTextBox
@@ -33779,19 +33779,19 @@ static int LUACALL wxLua_wxRichTextCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxTextCtrlNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxTextCtrlNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxTextCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxRE_MULTILINE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxRE_MULTILINE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxRE_MULTILINE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : -1);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -35035,9 +35035,9 @@ static int LUACALL wxLua_wxRichTextEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int winid = 0
-    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxRichTextEvent* returns = new wxRichTextEvent(commandType, winid);
     // add to tracked memory list
@@ -35390,7 +35390,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_ApplyStyle1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_SETSTYLE_WITH_UNDO);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO);
     // wxRichTextCtrl ctrl
     wxRichTextCtrl * ctrl = (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextCtrl);
     // get this
@@ -35412,7 +35412,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_ApplyStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRICHTEXT_SETSTYLE_WITH_UNDO | wxRICHTEXT_SETSTYLE_OPTIMIZE
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRICHTEXT_SETSTYLE_WITH_UNDO | wxRICHTEXT_SETSTYLE_OPTIMIZE);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRICHTEXT_SETSTYLE_WITH_UNDO | wxRICHTEXT_SETSTYLE_OPTIMIZE);
     // const wxRichTextRange range
     const wxRichTextRange * range = (const wxRichTextRange *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextRange);
     // wxRichTextCtrl ctrl
@@ -35460,13 +35460,13 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxSize sz = wxDefaultSize
-    const wxSize * sz = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * sz = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : wxID_ANY);
+    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : (wxWindowID)wxID_ANY);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 4);
     // wxWindow parent
@@ -35603,7 +35603,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_GetDimensionValue(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt units = NULL
-    wxArrayInt * units = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * units = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // wxCheckBox checkBox
     wxCheckBox * checkBox = (wxCheckBox *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCheckBox);
     // wxComboBox unitsCtrl
@@ -35827,7 +35827,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_SetDimensionValue(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxArrayInt units = NULL
-    wxArrayInt * units = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : NULL);
+    wxArrayInt * units = (argCount >= 5 ? (wxArrayInt *)wxluaT_getuserdatatype(L, 5, wxluatype_wxArrayInt) : (wxArrayInt *)NULL);
     // wxCheckBox checkBox
     wxCheckBox * checkBox = (wxCheckBox *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCheckBox);
     // wxComboBox unitsCtrl
@@ -35919,7 +35919,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_SetStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool update = true
-    bool update = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool update = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // get this
@@ -35941,7 +35941,7 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_SetStyleDefinition(lua_State
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool update = true
-    bool update = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool update = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // wxRichTextStyleSheet sheet
     wxRichTextStyleSheet * sheet = (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextStyleSheet);
     // const wxRichTextStyleDefinition styleDef
@@ -36033,13 +36033,13 @@ static int LUACALL wxLua_wxRichTextFormattingDialog_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxSize sz = wxDefaultSize
-    const wxSize * sz = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * sz = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 4 ? (wxWindowID)wxlua_getnumbertype(L, 4) : wxID_ANY);
+    wxWindowID id = (argCount >= 4 ? (wxWindowID)wxlua_getnumbertype(L, 4) : (wxWindowID)wxID_ANY);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 3);
     // wxWindow parent
@@ -36478,7 +36478,7 @@ static int LUACALL wxLua_wxRichTextHTMLHandler_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int type = wxRICHTEXT_TYPE_HTML
-    int type = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_TYPE_HTML);
+    int type = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_TYPE_HTML);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 2);
     // const wxString name
@@ -36578,15 +36578,15 @@ static int LUACALL wxLua_wxRichTextObjectPropertiesDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Object Properties"
-    const wxString caption = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxT("Object Properties")));
+    const wxString caption = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxT("Object Properties")));
     // wxWindowID id = wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG
-    wxWindowID id = (argCount >= 4 ? (wxWindowID)wxlua_getnumbertype(L, 4) : wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG);
+    wxWindowID id = (argCount >= 4 ? (wxWindowID)wxlua_getnumbertype(L, 4) : (wxWindowID)wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow);
     // wxRichTextObject obj
@@ -36707,15 +36707,15 @@ static int LUACALL wxLua_wxRichTextObjectPropertiesDialog_constructor1(lua_State
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)SYMBOL_WXRICHTEXTOBJECTPROPERTIESDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Object Properties"
-    const wxString caption = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxT("Object Properties")));
+    const wxString caption = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxT("Object Properties")));
     // wxWindowID id = wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxRichTextObjectPropertiesDialog::ID_RICHTEXTOBJECTPROPERTIESDIALOG);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // wxRichTextObject obj
@@ -36910,9 +36910,9 @@ static int LUACALL wxLua_wxRichTextHeaderFooterData_GetFooterText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_EVEN
-    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : wxRICHTEXT_PAGE_EVEN);
+    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_EVEN);
     // get this
     wxRichTextHeaderFooterData * self = (wxRichTextHeaderFooterData *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextHeaderFooterData);
     // call GetFooterText
@@ -36956,9 +36956,9 @@ static int LUACALL wxLua_wxRichTextHeaderFooterData_GetHeaderText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_EVEN
-    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : wxRICHTEXT_PAGE_EVEN);
+    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_EVEN);
     // get this
     wxRichTextHeaderFooterData * self = (wxRichTextHeaderFooterData *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextHeaderFooterData);
     // call GetHeaderText
@@ -37070,9 +37070,9 @@ static int LUACALL wxLua_wxRichTextHeaderFooterData_SetFooterText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_ALL
-    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_ALL);
+    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_ALL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -37092,9 +37092,9 @@ static int LUACALL wxLua_wxRichTextHeaderFooterData_SetHeaderText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_ALL
-    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_ALL);
+    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_ALL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -37486,13 +37486,13 @@ static int LUACALL wxLua_wxRichTextPrintout_SetMargins(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int right = 254
-    int right = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 254);
+    int right = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)254);
     // int left = 254
-    int left = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 254);
+    int left = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)254);
     // int bottom = 254
-    int bottom = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 254);
+    int bottom = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)254);
     // int top = 254
-    int top = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 254);
+    int top = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)254);
     // get this
     wxRichTextPrintout * self = (wxRichTextPrintout *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextPrintout);
     // call SetMargins
@@ -37591,9 +37591,9 @@ static int LUACALL wxLua_wxRichTextPrinting_GetFooterText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_EVEN
-    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : wxRICHTEXT_PAGE_EVEN);
+    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_EVEN);
     // get this
     wxRichTextPrinting * self = (wxRichTextPrinting *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextPrinting);
     // call GetFooterText
@@ -37629,9 +37629,9 @@ static int LUACALL wxLua_wxRichTextPrinting_GetHeaderText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 3 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 3) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_EVEN
-    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : wxRICHTEXT_PAGE_EVEN);
+    wxRichTextOddEvenPage page = (argCount >= 2 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 2) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_EVEN);
     // get this
     wxRichTextPrinting * self = (wxRichTextPrinting *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextPrinting);
     // call GetHeaderText
@@ -37828,7 +37828,7 @@ static int LUACALL wxLua_wxRichTextPrinting_PrintBuffer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool showPrintDialog = true
-    bool showPrintDialog = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool showPrintDialog = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxRichTextBuffer buffer
     const wxRichTextBuffer * buffer = (const wxRichTextBuffer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextBuffer);
     // get this
@@ -37852,7 +37852,7 @@ static int LUACALL wxLua_wxRichTextPrinting_PrintFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool showPrintDialog = true
-    bool showPrintDialog = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool showPrintDialog = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString richTextFile
     const wxString richTextFile = wxlua_getwxStringtype(L, 2);
     // get this
@@ -37876,9 +37876,9 @@ static int LUACALL wxLua_wxRichTextPrinting_SetFooterText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_ALL
-    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_ALL);
+    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_ALL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -37953,9 +37953,9 @@ static int LUACALL wxLua_wxRichTextPrinting_SetHeaderText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextPageLocation location = wxRICHTEXT_PAGE_CENTRE
-    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : wxRICHTEXT_PAGE_CENTRE);
+    wxRichTextPageLocation location = (argCount >= 4 ? (wxRichTextPageLocation)wxlua_getenumtype(L, 4) : (wxRichTextPageLocation)wxRICHTEXT_PAGE_CENTRE);
     // wxRichTextOddEvenPage page = wxRICHTEXT_PAGE_ALL
-    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : wxRICHTEXT_PAGE_ALL);
+    wxRichTextOddEvenPage page = (argCount >= 3 ? (wxRichTextOddEvenPage)wxlua_getenumtype(L, 3) : (wxRichTextOddEvenPage)wxRICHTEXT_PAGE_ALL);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -38117,7 +38117,7 @@ static int LUACALL wxLua_wxRichTextPrinting_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow parentWindow = NULL
-    wxWindow * parentWindow = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * parentWindow = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -38243,7 +38243,7 @@ static int LUACALL wxLua_wxRichTextStyleOrganiserDialog_ApplyStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextCtrl ctrl = NULL
-    wxRichTextCtrl * ctrl = (argCount >= 2 ? (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextCtrl) : NULL);
+    wxRichTextCtrl * ctrl = (argCount >= 2 ? (wxRichTextCtrl *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextCtrl) : (wxRichTextCtrl *)NULL);
     // get this
     wxRichTextStyleOrganiserDialog * self = (wxRichTextStyleOrganiserDialog *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextStyleOrganiserDialog);
     // call ApplyStyle
@@ -38279,15 +38279,15 @@ static int LUACALL wxLua_wxRichTextStyleOrganiserDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE
-    long style = (argCount >= 10 ? (long)wxlua_getnumbertype(L, 10) : SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE);
+    long style = (argCount >= 10 ? (long)wxlua_getnumbertype(L, 10) : (long)SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Style Organiser"
-    const wxString caption = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("Style Organiser")));
+    const wxString caption = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("Style Organiser")));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 6 ? (wxWindowID)wxlua_getnumbertype(L, 6) : wxID_ANY);
+    wxWindowID id = (argCount >= 6 ? (wxWindowID)wxlua_getnumbertype(L, 6) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 5, wxluatype_wxWindow);
     // wxRichTextCtrl ctrl
@@ -39474,7 +39474,7 @@ static int LUACALL wxLua_wxRichTextStyleOrganiserDialog_ShowPreview(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // int sel = -1
-    int sel = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int sel = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // get this
     wxRichTextStyleOrganiserDialog * self = (wxRichTextStyleOrganiserDialog *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextStyleOrganiserDialog);
     // call ShowPreview
@@ -39570,15 +39570,15 @@ static int LUACALL wxLua_wxRichTextStyleOrganiserDialog_constructor1(lua_State *
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE
-    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE);
+    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : (long)SYMBOL_WXRICHTEXTSTYLEORGANISERDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Style Organiser"
-    const wxString caption = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("Style Organiser")));
+    const wxString caption = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("Style Organiser")));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : wxID_ANY);
+    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow);
     // wxRichTextCtrl ctrl
@@ -40306,7 +40306,7 @@ static int LUACALL wxLua_wxRichTextCharacterStyleDefinition_constructor1(lua_Sta
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxEmptyString
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextCharacterStyleDefinition* returns = new wxRichTextCharacterStyleDefinition(name);
     // add to tracked memory list
@@ -40490,7 +40490,7 @@ static int LUACALL wxLua_wxRichTextParagraphStyleDefinition_constructor1(lua_Sta
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxEmptyString
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextParagraphStyleDefinition* returns = new wxRichTextParagraphStyleDefinition(name);
     // add to tracked memory list
@@ -40594,7 +40594,7 @@ static int LUACALL wxLua_wxRichTextListStyleDefinition_CombineWithParagraphStyle
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextStyleSheet styleSheet = NULL
-    wxRichTextStyleSheet * styleSheet = (argCount >= 4 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextStyleSheet) : NULL);
+    wxRichTextStyleSheet * styleSheet = (argCount >= 4 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRichTextStyleSheet) : (wxRichTextStyleSheet *)NULL);
     // const wxRichTextAttr paraStyle
     const wxRichTextAttr * paraStyle = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr);
     // int indent
@@ -40663,7 +40663,7 @@ static int LUACALL wxLua_wxRichTextListStyleDefinition_GetCombinedStyle(lua_Stat
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextStyleSheet styleSheet = NULL
-    wxRichTextStyleSheet * styleSheet = (argCount >= 3 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextStyleSheet) : NULL);
+    wxRichTextStyleSheet * styleSheet = (argCount >= 3 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextStyleSheet) : (wxRichTextStyleSheet *)NULL);
     // int indent
     int indent = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -40688,7 +40688,7 @@ static int LUACALL wxLua_wxRichTextListStyleDefinition_GetCombinedStyleForLevel(
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextStyleSheet styleSheet = NULL
-    wxRichTextStyleSheet * styleSheet = (argCount >= 3 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextStyleSheet) : NULL);
+    wxRichTextStyleSheet * styleSheet = (argCount >= 3 ? (wxRichTextStyleSheet *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextStyleSheet) : (wxRichTextStyleSheet *)NULL);
     // int level
     int level = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -40791,7 +40791,7 @@ static int LUACALL wxLua_wxRichTextListStyleDefinition_SetAttributes(lua_State *
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString bulletSymbol = wxEmptyString
-    const wxString bulletSymbol = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxEmptyString));
+    const wxString bulletSymbol = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxEmptyString));
     // int bulletStyle
     int bulletStyle = (int)wxlua_getnumbertype(L, 5);
     // int leftSubIndent
@@ -40872,7 +40872,7 @@ static int LUACALL wxLua_wxRichTextListStyleDefinition_constructor1(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxEmptyString
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextListStyleDefinition* returns = new wxRichTextListStyleDefinition(name);
     // add to tracked memory list
@@ -41048,7 +41048,7 @@ static int LUACALL wxLua_wxRichTextBoxStyleDefinition_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxEmptyString
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxRichTextBoxStyleDefinition* returns = new wxRichTextBoxStyleDefinition(name);
     // add to tracked memory list
@@ -41296,7 +41296,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindBoxStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -41318,7 +41318,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindCharacterStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -41340,7 +41340,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -41362,7 +41362,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindParagraphStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -41386,7 +41386,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindStyle1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool recurse = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 3);
     // const wxList list
@@ -41412,7 +41412,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_FindStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recurse = true
-    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recurse = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -41730,7 +41730,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_RemoveBoxStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteStyle = false
-    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextStyleDefinition def
     wxRichTextStyleDefinition * def = (wxRichTextStyleDefinition *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleDefinition);
     // get this
@@ -41752,7 +41752,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_RemoveCharacterStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteStyle = false
-    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextStyleDefinition def
     wxRichTextStyleDefinition * def = (wxRichTextStyleDefinition *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleDefinition);
     // get this
@@ -41774,7 +41774,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_RemoveListStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteStyle = false
-    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextStyleDefinition def
     wxRichTextStyleDefinition * def = (wxRichTextStyleDefinition *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleDefinition);
     // get this
@@ -41796,7 +41796,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_RemoveParagraphStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteStyle = false
-    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextStyleDefinition def
     wxRichTextStyleDefinition * def = (wxRichTextStyleDefinition *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleDefinition);
     // get this
@@ -41844,7 +41844,7 @@ static int LUACALL wxLua_wxRichTextStyleSheet_RemoveStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool deleteStyle = false
-    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool deleteStyle = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextStyleDefinition def
     wxRichTextStyleDefinition * def = (wxRichTextStyleDefinition *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextStyleDefinition);
     // get this
@@ -42246,13 +42246,13 @@ static int LUACALL wxLua_wxRichTextStyleListBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -42630,13 +42630,13 @@ static int LUACALL wxLua_wxRichTextStyleListBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -42780,13 +42780,13 @@ static int LUACALL wxLua_wxRichTextStyleListCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -43077,13 +43077,13 @@ static int LUACALL wxLua_wxRichTextStyleListCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -43202,13 +43202,13 @@ static int LUACALL wxLua_wxRichTextStyleComboCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -43352,13 +43352,13 @@ static int LUACALL wxLua_wxRichTextStyleComboCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxCB_READONLY
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxCB_READONLY);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxCB_READONLY);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -43472,15 +43472,15 @@ static int LUACALL wxLua_wxSymbolPickerDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXSYMBOLPICKERDIALOG_STYLE
-    long style = (argCount >= 10 ? (long)wxlua_getnumbertype(L, 10) : SYMBOL_WXSYMBOLPICKERDIALOG_STYLE);
+    long style = (argCount >= 10 ? (long)wxlua_getnumbertype(L, 10) : (long)SYMBOL_WXSYMBOLPICKERDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 9 ? (const wxSize *)wxluaT_getuserdatatype(L, 9, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Symbols"
-    const wxString caption = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("Symbols")));
+    const wxString caption = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("Symbols")));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 6 ? (wxWindowID)wxlua_getnumbertype(L, 6) : wxID_ANY);
+    wxWindowID id = (argCount >= 6 ? (wxWindowID)wxlua_getnumbertype(L, 6) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 5, wxluatype_wxWindow);
     // const wxString normalTextFont
@@ -44387,9 +44387,9 @@ static int LUACALL wxLua_wxSymbolPickerDialog_UpdateSymbolDisplay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool showAtSubset = true
-    bool showAtSubset = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool showAtSubset = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // bool updateSymbolList = true
-    bool updateSymbolList = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool updateSymbolList = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxSymbolPickerDialog * self = (wxSymbolPickerDialog *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSymbolPickerDialog);
     // call UpdateSymbolDisplay
@@ -44451,15 +44451,15 @@ static int LUACALL wxLua_wxSymbolPickerDialog_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = SYMBOL_WXSYMBOLPICKERDIALOG_STYLE
-    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : SYMBOL_WXSYMBOLPICKERDIALOG_STYLE);
+    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : (long)SYMBOL_WXSYMBOLPICKERDIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString caption = "Symbols"
-    const wxString caption = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("Symbols")));
+    const wxString caption = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("Symbols")));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : wxID_ANY);
+    wxWindowID id = (argCount >= 5 ? (wxWindowID)wxlua_getnumbertype(L, 5) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow);
     // const wxString normalTextFont
@@ -44739,15 +44739,15 @@ static int LUACALL wxLua_wxSymbolListCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxPanelNameStr
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxPanelNameStr));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxPanelNameStr));
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -44807,7 +44807,7 @@ static int LUACALL wxLua_wxSymbolListCtrl_GetClassDefaultAttributes(lua_State *L
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowVariant variant = wxWINDOW_VARIANT_NORMAL
-    wxWindowVariant variant = (argCount >= 1 ? (wxWindowVariant)wxlua_getenumtype(L, 1) : wxWINDOW_VARIANT_NORMAL);
+    wxWindowVariant variant = (argCount >= 1 ? (wxWindowVariant)wxlua_getenumtype(L, 1) : (wxWindowVariant)wxWINDOW_VARIANT_NORMAL);
     // call GetClassDefaultAttributes
     // allocate a new object using the copy constructor
     wxVisualAttributes* returns = new wxVisualAttributes(wxSymbolListCtrl::GetClassDefaultAttributes(variant));
@@ -45126,15 +45126,15 @@ static int LUACALL wxLua_wxSymbolListCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxPanelNameStr
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxPanelNameStr));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxPanelNameStr));
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -45633,7 +45633,7 @@ static int LUACALL wxLua_wxRichTextXMLHelper_AddAttributes1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isPara = false
-    bool isPara = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool isPara = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxRichTextAttr attr
     wxRichTextAttr * attr = (wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // wxXmlNode node
@@ -45658,7 +45658,7 @@ static int LUACALL wxLua_wxRichTextXMLHelper_AddAttributes(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isPara = false
-    bool isPara = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool isPara = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // const wxRichTextAttr attr
     const wxRichTextAttr * attr = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 1, wxluatype_wxRichTextAttr);
     // call AddAttributes
@@ -46003,7 +46003,7 @@ static int LUACALL wxLua_wxRichTextXMLHelper_GetText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString param = wxEmptyString
-    const wxString param = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString param = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // wxXmlNode node
     wxXmlNode * node = (wxXmlNode *)wxluaT_getuserdatatype(L, 1, wxluatype_wxXmlNode);
     // call GetText
@@ -46143,7 +46143,7 @@ static int LUACALL wxLua_wxRichTextXMLHelper_ImportStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isPara = false
-    bool isPara = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool isPara = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // wxXmlNode node
     wxXmlNode * node = (wxXmlNode *)wxluaT_getuserdatatype(L, 3, wxluatype_wxXmlNode);
     // wxRichTextAttr attr
@@ -47207,7 +47207,7 @@ static int LUACALL wxLua_wxRichTextXMLHandler_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int type = wxRICHTEXT_TYPE_XML
-    int type = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRICHTEXT_TYPE_XML);
+    int type = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRICHTEXT_TYPE_XML);
     // const wxString ext
     const wxString ext = wxlua_getwxStringtype(L, 2);
     // const wxString name
@@ -47594,7 +47594,7 @@ static int LUACALL wxLua_function_wxRichTextApplyStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRichTextAttr compareWith = NULL
-    wxRichTextAttr * compareWith = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : NULL);
+    wxRichTextAttr * compareWith = (argCount >= 3 ? (wxRichTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRichTextAttr) : (wxRichTextAttr *)NULL);
     // const wxRichTextAttr style
     const wxRichTextAttr * style = (const wxRichTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxRichTextAttr);
     // wxRichTextAttr destStyle

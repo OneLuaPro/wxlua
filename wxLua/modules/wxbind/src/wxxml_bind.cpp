@@ -183,7 +183,7 @@ static int LUACALL wxLua_wxXmlNode_GetAttribute1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString defaultVal = wxEmptyString
-    const wxString defaultVal = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString defaultVal = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString attrName
     const wxString attrName = wxlua_getwxStringtype(L, 2);
     // get this
@@ -280,7 +280,7 @@ static int LUACALL wxLua_wxXmlNode_GetDepth(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxXmlNode grandparent = NULL
-    wxXmlNode * grandparent = (argCount >= 2 ? (wxXmlNode *)wxluaT_getuserdatatype(L, 2, wxluatype_wxXmlNode) : NULL);
+    wxXmlNode * grandparent = (argCount >= 2 ? (wxXmlNode *)wxluaT_getuserdatatype(L, 2, wxluatype_wxXmlNode) : (wxXmlNode *)NULL);
     // get this
     wxXmlNode * self = (wxXmlNode *)wxluaT_getuserdatatype(L, 1, wxluatype_wxXmlNode);
     // call GetDepth
@@ -806,7 +806,7 @@ static int LUACALL wxLua_wxXmlNode_constructor5(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString content = ""
-    const wxString content = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString content = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // wxXmlNodeType type
@@ -909,9 +909,9 @@ static int LUACALL wxLua_wxXmlNode_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int lineNo = -1
-    int lineNo = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int lineNo = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxString content = wxEmptyString
-    const wxString content = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString content = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // wxXmlNodeType type
@@ -935,13 +935,13 @@ static int LUACALL wxLua_wxXmlNode_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int lineNo = -1
-    int lineNo = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : -1);
+    int lineNo = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)-1);
     // wxXmlNode next = NULL
-    wxXmlNode * next = (argCount >= 6 ? (wxXmlNode *)wxluaT_getuserdatatype(L, 6, wxluatype_wxXmlNode) : NULL);
+    wxXmlNode * next = (argCount >= 6 ? (wxXmlNode *)wxluaT_getuserdatatype(L, 6, wxluatype_wxXmlNode) : (wxXmlNode *)NULL);
     // wxXmlAttribute attrs = NULL
-    wxXmlAttribute * attrs = (argCount >= 5 ? (wxXmlAttribute *)wxluaT_getuserdatatype(L, 5, wxluatype_wxXmlAttribute) : NULL);
+    wxXmlAttribute * attrs = (argCount >= 5 ? (wxXmlAttribute *)wxluaT_getuserdatatype(L, 5, wxluatype_wxXmlAttribute) : (wxXmlAttribute *)NULL);
     // const wxString content = wxEmptyString
-    const wxString content = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString content = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 3);
     // wxXmlNodeType type
@@ -1489,7 +1489,7 @@ static int LUACALL wxLua_wxXmlAttribute_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxXmlAttribute next = NULL
-    wxXmlAttribute * next = (argCount >= 3 ? (wxXmlAttribute *)wxluaT_getuserdatatype(L, 3, wxluatype_wxXmlAttribute) : NULL);
+    wxXmlAttribute * next = (argCount >= 3 ? (wxXmlAttribute *)wxluaT_getuserdatatype(L, 3, wxluatype_wxXmlAttribute) : (wxXmlAttribute *)NULL);
     // const wxString value
     const wxString value = wxlua_getwxStringtype(L, 2);
     // const wxString name
@@ -1677,11 +1677,11 @@ static int LUACALL wxLua_wxXmlDoctype_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString publicId = ""
-    const wxString publicId = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString publicId = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString systemId = ""
-    const wxString systemId = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString systemId = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString rootName = ""
-    const wxString rootName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString rootName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxXmlDoctype* returns = new wxXmlDoctype(rootName, systemId, publicId);
     // push the constructed class pointer
@@ -1977,7 +1977,7 @@ static int LUACALL wxLua_wxXmlDocument_Load2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString encoding = "UTF-8"
-    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("UTF-8")));
+    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("UTF-8")));
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2002,9 +2002,9 @@ static int LUACALL wxLua_wxXmlDocument_Load1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxXMLDOC_NONE
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxXMLDOC_NONE);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxXMLDOC_NONE);
     // const wxString encoding = "UTF-8"
-    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("UTF-8")));
+    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("UTF-8")));
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxInputStream);
     // get this
@@ -2029,9 +2029,9 @@ static int LUACALL wxLua_wxXmlDocument_Load(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxXMLDOC_NONE
-    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxXMLDOC_NONE);
+    int flags = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxXMLDOC_NONE);
     // const wxString encoding = "UTF-8"
-    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("UTF-8")));
+    const wxString encoding = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("UTF-8")));
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2077,7 +2077,7 @@ static int LUACALL wxLua_wxXmlDocument_Save1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int indentstep = 1
-    int indentstep = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int indentstep = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // wxOutputStream stream
     wxOutputStream * stream = (wxOutputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxOutputStream);
     // get this
@@ -2102,7 +2102,7 @@ static int LUACALL wxLua_wxXmlDocument_Save(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int indentstep = 1
-    int indentstep = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int indentstep = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2279,7 +2279,7 @@ static int LUACALL wxLua_wxXmlDocument_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString encoding = "UTF-8"
-    const wxString encoding = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("UTF-8")));
+    const wxString encoding = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("UTF-8")));
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2304,7 +2304,7 @@ static int LUACALL wxLua_wxXmlDocument_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString encoding = "UTF-8"
-    const wxString encoding = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("UTF-8")));
+    const wxString encoding = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("UTF-8")));
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 1);
     // call constructor

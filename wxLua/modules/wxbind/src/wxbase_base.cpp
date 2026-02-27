@@ -1112,7 +1112,7 @@ static int LUACALL wxLua_wxSingleInstanceChecker_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString path = ""
-    const wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString path = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1236,7 +1236,7 @@ static int LUACALL wxLua_wxLog_EnableLogging(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool doIt = true
-    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call EnableLogging
     bool returns = (wxLog::EnableLogging(doIt));
     // push the result flag
@@ -1488,7 +1488,7 @@ static int LUACALL wxLua_wxLog_SetRepetitionCounting(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bRepetCounting = true
-    bool bRepetCounting = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool bRepetCounting = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call SetRepetitionCounting
     wxLog::SetRepetitionCounting(bRepetCounting);
 
@@ -1552,7 +1552,7 @@ static int LUACALL wxLua_wxLog_SetVerbose(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bVerbose = true
-    bool bVerbose = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool bVerbose = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call SetVerbose
     wxLog::SetVerbose(bVerbose);
 
@@ -2084,7 +2084,7 @@ static int LUACALL wxLua_wxDynamicLibrary_CanonicalizeName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDynamicLibraryCategory cat = wxDL_LIBRARY
-    wxDynamicLibraryCategory cat = (argCount >= 2 ? (wxDynamicLibraryCategory)wxlua_getenumtype(L, 2) : wxDL_LIBRARY);
+    wxDynamicLibraryCategory cat = (argCount >= 2 ? (wxDynamicLibraryCategory)wxlua_getenumtype(L, 2) : (wxDynamicLibraryCategory)wxDL_LIBRARY);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 1);
     // call CanonicalizeName
@@ -2104,7 +2104,7 @@ static int LUACALL wxLua_wxDynamicLibrary_CanonicalizePluginName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPluginCategory cat = wxDL_PLUGIN_GUI
-    wxPluginCategory cat = (argCount >= 2 ? (wxPluginCategory)wxlua_getenumtype(L, 2) : wxDL_PLUGIN_GUI);
+    wxPluginCategory cat = (argCount >= 2 ? (wxPluginCategory)wxlua_getenumtype(L, 2) : (wxPluginCategory)wxDL_PLUGIN_GUI);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 1);
     // call CanonicalizePluginName
@@ -2200,7 +2200,7 @@ static int LUACALL wxLua_wxDynamicLibrary_Load(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDL_DEFAULT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDL_DEFAULT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDL_DEFAULT);
     // const wxString libname
     const wxString libname = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2254,7 +2254,7 @@ static int LUACALL wxLua_wxDynamicLibrary_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDL_DEFAULT
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxDL_DEFAULT);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxDL_DEFAULT);
     // const wxString libname
     const wxString libname = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2458,7 +2458,7 @@ static int LUACALL wxLua_wxRegEx_Compile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRE_DEFAULT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxRE_DEFAULT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxRE_DEFAULT);
     // const wxString pattern
     const wxString pattern = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2510,7 +2510,7 @@ static int LUACALL wxLua_wxRegEx_GetMatch(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t index = 0
-    size_t index = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 0);
+    size_t index = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)0);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2572,7 +2572,7 @@ static int LUACALL wxLua_wxRegEx_Matches(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -2673,7 +2673,7 @@ static int LUACALL wxLua_wxRegEx_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxRE_DEFAULT
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxRE_DEFAULT);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxRE_DEFAULT);
     // const wxString expr
     const wxString expr = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2815,7 +2815,7 @@ static int LUACALL wxLua_wxEventLoopBase_Exit(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int rc = 0
-    int rc = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int rc = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxEventLoopBase * self = (wxEventLoopBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEventLoopBase);
     // call Exit
@@ -2984,7 +2984,7 @@ static int LUACALL wxLua_wxEventLoopBase_ScheduleExit(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int rc = 0
-    int rc = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int rc = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxEventLoopBase * self = (wxEventLoopBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEventLoopBase);
     // call ScheduleExit
@@ -3044,7 +3044,7 @@ static int LUACALL wxLua_wxEventLoopBase_Yield(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool onlyIfNeeded = false
-    bool onlyIfNeeded = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool onlyIfNeeded = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxEventLoopBase * self = (wxEventLoopBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEventLoopBase);
     // call Yield
@@ -4205,7 +4205,7 @@ static int LUACALL wxLua_wxEvent_Skip(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool skip = true
-    bool skip = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool skip = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxEvent * self = (wxEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxEvent);
     // call Skip
@@ -4490,17 +4490,17 @@ static int LUACALL wxLua_wxVersionInfo_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString copyright = ""
-    const wxString copyright = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxEmptyString));
+    const wxString copyright = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxEmptyString));
     // const wxString description = ""
-    const wxString description = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
+    const wxString description = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxEmptyString));
     // int micro = 0
-    int micro = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int micro = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int minor = 0
-    int minor = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int minor = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int major = 0
-    int major = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int major = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString name = ""
-    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString name = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxVersionInfo* returns = new wxVersionInfo(name, major, minor, micro, description, copyright);
     // push the constructed class pointer
@@ -4593,9 +4593,9 @@ static int LUACALL wxLua_wxMsgCatalog_GetString1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString ct = ""
-    const wxString ct = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString ct = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // unsigned int n = UINT_MAX
-    unsigned int n = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : UINT_MAX);
+    unsigned int n = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : (unsigned int)UINT_MAX);
     // const wxString sz
     const wxString sz = wxlua_getwxStringtype(L, 2);
     // get this
@@ -4620,7 +4620,7 @@ static int LUACALL wxLua_wxMsgCatalog_GetString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned int n = UINT_MAX
-    unsigned int n = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : UINT_MAX);
+    unsigned int n = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : (unsigned int)UINT_MAX);
     // const wxString sz
     const wxString sz = wxlua_getwxStringtype(L, 2);
     // get this
@@ -4992,7 +4992,7 @@ static int LUACALL wxLua_wxTranslations_AddCatalog(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLanguage msgIdLanguage = wxLANGUAGE_ENGLISH_US
-    wxLanguage msgIdLanguage = (argCount >= 3 ? (wxLanguage)wxlua_getenumtype(L, 3) : wxLANGUAGE_ENGLISH_US);
+    wxLanguage msgIdLanguage = (argCount >= 3 ? (wxLanguage)wxlua_getenumtype(L, 3) : (wxLanguage)wxLANGUAGE_ENGLISH_US);
     // const wxString domain
     const wxString domain = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5070,7 +5070,7 @@ static int LUACALL wxLua_wxTranslations_GetBestTranslation1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString msgIdLanguage = "en"
-    const wxString msgIdLanguage = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("en")));
+    const wxString msgIdLanguage = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("en")));
     // const wxString domain
     const wxString domain = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5116,7 +5116,7 @@ static int LUACALL wxLua_wxTranslations_GetHeaderValue(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = ""
-    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString header
     const wxString header = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5140,9 +5140,9 @@ static int LUACALL wxLua_wxTranslations_GetTranslatedString3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString context = ""
-    const wxString context = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
+    const wxString context = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxEmptyString));
     // const wxString domain = ""
-    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // unsigned int n
     unsigned int n = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString origString
@@ -5166,9 +5166,9 @@ static int LUACALL wxLua_wxTranslations_GetTranslatedString2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString context = ""
-    const wxString context = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString context = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString domain = ""
-    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString origString
     const wxString origString = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5193,7 +5193,7 @@ static int LUACALL wxLua_wxTranslations_GetTranslatedString1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = wxEmptyString
-    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // unsigned int n
     unsigned int n = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString origString
@@ -5217,7 +5217,7 @@ static int LUACALL wxLua_wxTranslations_GetTranslatedString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString domain = wxEmptyString
-    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString domain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString origString
     const wxString origString = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5809,7 +5809,7 @@ static int LUACALL wxLua_wxLocale_GetHeaderValue(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString szDomain = ""
-    const wxString szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szHeader
     const wxString szHeader = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5939,7 +5939,7 @@ static int LUACALL wxLua_wxLocale_GetString3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxChar szDomain = NULL
-    wxString  szDomain = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
+    wxString  szDomain = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (wxString )wxString(wxEmptyString));
     // size_t n
     size_t n = (size_t)wxlua_getuintegertype(L, 4);
     // const wxString szOrigString2
@@ -5968,7 +5968,7 @@ static int LUACALL wxLua_wxLocale_GetString2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString szDomain = ""
-    const wxString szDomain = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
+    const wxString szDomain = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxEmptyString));
     // size_t n
     size_t n = (size_t)wxlua_getuintegertype(L, 4);
     // const wxString szOrigString2
@@ -5997,7 +5997,7 @@ static int LUACALL wxLua_wxLocale_GetString1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxChar szDomain = NULL
-    wxString  szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    wxString  szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (wxString )wxString(wxEmptyString));
     // const wxString szOrigString
     const wxString szOrigString = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6022,7 +6022,7 @@ static int LUACALL wxLua_wxLocale_GetString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString szDomain = ""
-    const wxString szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szDomain = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szOrigString
     const wxString szOrigString = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6117,9 +6117,9 @@ static int LUACALL wxLua_wxLocale_Init2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxLOCALE_LOAD_DEFAULT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxLOCALE_LOAD_DEFAULT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxLOCALE_LOAD_DEFAULT);
     // int language = wxLANGUAGE_DEFAULT
-    int language = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxLANGUAGE_DEFAULT);
+    int language = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxLANGUAGE_DEFAULT);
     // get this
     wxLocale * self = (wxLocale *)wxluaT_getuserdatatype(L, 1, wxluatype_wxLocale);
     // call Init
@@ -6141,11 +6141,11 @@ static int LUACALL wxLua_wxLocale_Init1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bLoadDefault = true
-    bool bLoadDefault = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : true);
+    bool bLoadDefault = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)true);
     // const wxString szLocale = ""
-    const wxString szLocale = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString szLocale = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString szShort = ""
-    const wxString szShort = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szShort = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szName
     const wxString szName = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6170,13 +6170,13 @@ static int LUACALL wxLua_wxLocale_Init(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bConvertEncoding = false
-    bool bConvertEncoding = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : false);
+    bool bConvertEncoding = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)false);
     // bool bLoadDefault = true
-    bool bLoadDefault = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : true);
+    bool bLoadDefault = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)true);
     // const wxString szLocale = ""
-    const wxString szLocale = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString szLocale = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString szShort = ""
-    const wxString szShort = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szShort = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szName
     const wxString szName = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6256,7 +6256,7 @@ static int LUACALL wxLua_wxLocale_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxLOCALE_LOAD_DEFAULT
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxLOCALE_LOAD_DEFAULT);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxLOCALE_LOAD_DEFAULT);
     // int language
     int language = (int)wxlua_getnumbertype(L, 1);
     // call constructor
@@ -6280,11 +6280,11 @@ static int LUACALL wxLua_wxLocale_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bLoadDefault = true
-    bool bLoadDefault = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool bLoadDefault = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString szLocale = ""
-    const wxString szLocale = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szLocale = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szShort = ""
-    const wxString szShort = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString szShort = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString szName
     const wxString szName = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -6309,13 +6309,13 @@ static int LUACALL wxLua_wxLocale_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bConvertEncoding = false
-    bool bConvertEncoding = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool bConvertEncoding = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // bool bLoadDefault = true
-    bool bLoadDefault = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool bLoadDefault = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxString szLocale = ""
-    const wxString szLocale = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString szLocale = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString szShort = ""
-    const wxString szShort = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString szShort = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString szName
     const wxString szName = wxlua_getwxStringtype(L, 1);
     // call constructor

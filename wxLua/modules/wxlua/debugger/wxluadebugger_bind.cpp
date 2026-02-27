@@ -110,7 +110,7 @@ static int LUACALL wxLua_wxLuaDebuggerServer_DisplayStackDialog(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow pParent
     wxWindow * pParent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this

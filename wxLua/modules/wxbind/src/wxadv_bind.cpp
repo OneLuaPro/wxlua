@@ -710,7 +710,7 @@ static int LUACALL wxLua_wxAboutDialogInfo_SetWebSite(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString desc = ""
-    const wxString desc = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString desc = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 2);
     // get this
@@ -964,7 +964,7 @@ static int LUACALL wxLua_wxAnimation_Load(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxAnimationType type = wxANIMATION_TYPE_ANY
-    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : wxANIMATION_TYPE_ANY);
+    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : (wxAnimationType)wxANIMATION_TYPE_ANY);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxInputStream);
     // get this
@@ -988,7 +988,7 @@ static int LUACALL wxLua_wxAnimation_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxAnimationType type = wxANIMATION_TYPE_ANY
-    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : wxANIMATION_TYPE_ANY);
+    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : (wxAnimationType)wxANIMATION_TYPE_ANY);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1110,13 +1110,13 @@ static int LUACALL wxLua_wxAnimationCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxAnimationCtrl"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxAnimationCtrl")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxAnimationCtrl")));
     // long style = wxAC_DEFAULT_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxAC_DEFAULT_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxAC_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxAnimation anim
     const wxAnimation * anim = (const wxAnimation *)wxluaT_getuserdatatype(L, 4, wxluatype_wxAnimation);
     // wxWindowID id
@@ -1202,7 +1202,7 @@ static int LUACALL wxLua_wxAnimationCtrl_LoadFile1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxAnimationType animType = wxANIMATION_TYPE_ANY
-    wxAnimationType animType = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : wxANIMATION_TYPE_ANY);
+    wxAnimationType animType = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : (wxAnimationType)wxANIMATION_TYPE_ANY);
     // const wxString file
     const wxString file = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1224,7 +1224,7 @@ static int LUACALL wxLua_wxAnimationCtrl_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxAnimationType type = wxANIMATION_TYPE_ANY
-    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : wxANIMATION_TYPE_ANY);
+    wxAnimationType type = (argCount >= 3 ? (wxAnimationType)wxlua_getenumtype(L, 3) : (wxAnimationType)wxANIMATION_TYPE_ANY);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1314,13 +1314,13 @@ static int LUACALL wxLua_wxAnimationCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxAnimationCtrl"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxAnimationCtrl")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxAnimationCtrl")));
     // long style = wxAC_DEFAULT_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxAC_DEFAULT_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxAC_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxAnimation anim
     const wxAnimation * anim = (const wxAnimation *)wxluaT_getuserdatatype(L, 3, wxluatype_wxAnimation);
     // wxWindowID id
@@ -1505,7 +1505,7 @@ static int LUACALL wxLua_wxBitmapComboBox_Append(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxBitmap bitmap = wxNullBitmap
-    const wxBitmap * bitmap = (argCount >= 3 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 3, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bitmap = (argCount >= 3 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 3, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // const wxString item
     const wxString item = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1553,17 +1553,17 @@ static int LUACALL wxLua_wxBitmapComboBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxBitmapComboBox"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxBitmapComboBox")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxBitmapComboBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : 0);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value
     const wxString value = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -1607,7 +1607,7 @@ static int LUACALL wxLua_wxBitmapComboBox_FindString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bCase = false
-    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString s
     const wxString s = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1981,17 +1981,17 @@ static int LUACALL wxLua_wxBitmapComboBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxBitmapComboBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxBitmapComboBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxBitmapComboBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value
     const wxString value = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -2177,7 +2177,7 @@ static int LUACALL wxLua_wxCalendarCtrl_EnableHolidayDisplay(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool display = true
-    bool display = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool display = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxCalendarCtrl * self = (wxCalendarCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxCalendarCtrl);
     // call EnableHolidayDisplay
@@ -2195,7 +2195,7 @@ static int LUACALL wxLua_wxCalendarCtrl_EnableMonthChange(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxCalendarCtrl * self = (wxCalendarCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxCalendarCtrl);
     // call EnableMonthChange
@@ -2215,7 +2215,7 @@ static int LUACALL wxLua_wxCalendarCtrl_EnableYearChange(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxCalendarCtrl * self = (wxCalendarCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxCalendarCtrl);
     // call EnableYearChange
@@ -2554,15 +2554,15 @@ static int LUACALL wxLua_wxCalendarCtrl_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxCalendarCtrl"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxCalendarCtrl")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxCalendarCtrl")));
     // long style = wxCAL_SHOW_HOLIDAYS
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxCAL_SHOW_HOLIDAYS);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxCAL_SHOW_HOLIDAYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxDateTime date = wxDefaultDateTime
-    const wxDateTime * date = (argCount >= 3 ? (const wxDateTime *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime) : &wxDefaultDateTime);
+    const wxDateTime * date = (argCount >= 3 ? (const wxDateTime *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDateTime) : (const wxDateTime *)&wxDefaultDateTime);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -2987,7 +2987,7 @@ static int LUACALL wxLua_wxCalendarDateAttr_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxColour colBorder = wxNullColour
-    const wxColour * colBorder = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colBorder = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // wxCalendarDateBorder border
     wxCalendarDateBorder border = (wxCalendarDateBorder)wxlua_getenumtype(L, 1);
     // call constructor
@@ -3012,13 +3012,13 @@ static int LUACALL wxLua_wxCalendarDateAttr_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCalendarDateBorder border = wxCAL_BORDER_NONE
-    wxCalendarDateBorder border = (argCount >= 5 ? (wxCalendarDateBorder)wxlua_getenumtype(L, 5) : wxCAL_BORDER_NONE);
+    wxCalendarDateBorder border = (argCount >= 5 ? (wxCalendarDateBorder)wxlua_getenumtype(L, 5) : (wxCalendarDateBorder)wxCAL_BORDER_NONE);
     // const wxFont font = wxNullFont
-    const wxFont * font = (argCount >= 4 ? (const wxFont *)wxluaT_getuserdatatype(L, 4, wxluatype_wxFont) : &wxNullFont);
+    const wxFont * font = (argCount >= 4 ? (const wxFont *)wxluaT_getuserdatatype(L, 4, wxluatype_wxFont) : (const wxFont *)&wxNullFont);
     // const wxColour colBorder = wxNullColour
-    const wxColour * colBorder = (argCount >= 3 ? (const wxColour *)wxluaT_getuserdatatype(L, 3, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colBorder = (argCount >= 3 ? (const wxColour *)wxluaT_getuserdatatype(L, 3, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // const wxColour colBack = wxNullColour
-    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // const wxColour colText
     const wxColour * colText = (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour);
     // call constructor
@@ -3432,13 +3432,13 @@ static int LUACALL wxLua_wxHyperlinkCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxHyperlinkCtrl"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxHyperlinkCtrl")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxHyperlinkCtrl")));
     // long style = wxHL_DEFAULT_STYLE
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : wxHL_DEFAULT_STYLE);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)wxHL_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 5);
     // const wxString label
@@ -3612,7 +3612,7 @@ static int LUACALL wxLua_wxHyperlinkCtrl_SetVisited(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool visited = true
-    bool visited = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool visited = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxHyperlinkCtrl * self = (wxHyperlinkCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHyperlinkCtrl);
     // call SetVisited
@@ -3651,13 +3651,13 @@ static int LUACALL wxLua_wxHyperlinkCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxHyperlinkCtrl"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxHyperlinkCtrl")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxHyperlinkCtrl")));
     // long style = wxHL_DEFAULT_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxHL_DEFAULT_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxHL_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 4);
     // const wxString label
@@ -4109,15 +4109,15 @@ static int LUACALL wxLua_wxSashWindow_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSashWindow"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxSashWindow")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxSashWindow")));
     // long style = wxSW_3D | wxCLIP_CHILDREN
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxSW_3D | wxCLIP_CHILDREN);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxSW_3D | wxCLIP_CHILDREN);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : -1);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -4223,15 +4223,15 @@ static int LUACALL wxLua_wxSashLayoutWindow_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSashLayoutWindow"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxSashLayoutWindow")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxSashLayoutWindow")));
     // long style = wxSW_3D | wxCLIP_CHILDREN
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxSW_3D | wxCLIP_CHILDREN);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxSW_3D | wxCLIP_CHILDREN);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : -1);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -4357,15 +4357,15 @@ static int LUACALL wxLua_wxSashLayoutWindow_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSashLayoutWindow"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxSashLayoutWindow")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxSashLayoutWindow")));
     // long style = wxSW_3D | wxCLIP_CHILDREN
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxSW_3D | wxCLIP_CHILDREN);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxSW_3D | wxCLIP_CHILDREN);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : -1);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -4464,7 +4464,7 @@ static int LUACALL wxLua_wxLayoutAlgorithm_LayoutFrame(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow mainWindow = NULL
-    wxWindow * mainWindow = (argCount >= 3 ? (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow) : NULL);
+    wxWindow * mainWindow = (argCount >= 3 ? (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxFrame frame
     wxFrame * frame = (wxFrame *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFrame);
     // get this
@@ -4489,7 +4489,7 @@ static int LUACALL wxLua_wxLayoutAlgorithm_LayoutMDIFrame(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxRect rect = NULL
-    wxRect * rect = (argCount >= 3 ? (wxRect *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRect) : NULL);
+    wxRect * rect = (argCount >= 3 ? (wxRect *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRect) : (wxRect *)NULL);
     // wxMDIParentFrame frame
     wxMDIParentFrame * frame = (wxMDIParentFrame *)wxluaT_getuserdatatype(L, 2, wxluatype_wxMDIParentFrame);
     // get this
@@ -4513,7 +4513,7 @@ static int LUACALL wxLua_wxLayoutAlgorithm_LayoutWindow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow mainWindow = NULL
-    wxWindow * mainWindow = (argCount >= 3 ? (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow) : NULL);
+    wxWindow * mainWindow = (argCount >= 3 ? (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxWindow frame
     wxWindow * frame = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -4798,7 +4798,7 @@ static int LUACALL wxLua_wxQueryLayoutInfoEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID id = 0
-    wxWindowID id = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID id = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxQueryLayoutInfoEvent* returns = new wxQueryLayoutInfoEvent(id);
     // add to tracked memory list
@@ -4952,7 +4952,7 @@ static int LUACALL wxLua_wxCalculateLayoutEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID id = 0
-    wxWindowID id = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : 0);
+    wxWindowID id = (argCount >= 1 ? (wxWindowID)wxlua_getnumbertype(L, 1) : (wxWindowID)0);
     // call constructor
     wxCalculateLayoutEvent* returns = new wxCalculateLayoutEvent(id);
     // add to tracked memory list
@@ -5139,9 +5139,9 @@ static int LUACALL wxLua_wxSashEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxSashEdgePosition edge = wxSASH_NONE
-    wxSashEdgePosition edge = (argCount >= 2 ? (wxSashEdgePosition)wxlua_getenumtype(L, 2) : wxSASH_NONE);
+    wxSashEdgePosition edge = (argCount >= 2 ? (wxSashEdgePosition)wxlua_getenumtype(L, 2) : (wxSashEdgePosition)wxSASH_NONE);
     // int id = 0
-    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int id = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxSashEvent* returns = new wxSashEvent(id, edge);
     // add to tracked memory list
@@ -5270,11 +5270,11 @@ static int LUACALL wxLua_wxSplashScreen_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxSIMPLE_BORDER | wxFRAME_NO_TASKBAR | wxSTAY_ON_TOP
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : wxSIMPLE_BORDER | wxFRAME_NO_TASKBAR | wxSTAY_ON_TOP);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)wxSIMPLE_BORDER | wxFRAME_NO_TASKBAR | wxSTAY_ON_TOP);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 5);
     // wxWindow parent
@@ -5407,15 +5407,15 @@ static int LUACALL wxLua_wxWizard_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxBitmap bitmap = wxNullBitmap
-    const wxBitmap * bitmap = (argCount >= 5 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 5, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bitmap = (argCount >= 5 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 5, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // const wxString title = ""
-    const wxString title = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString title = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // int id = -1
-    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int id = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -5588,15 +5588,15 @@ static int LUACALL wxLua_wxWizard_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxBitmap bitmap = wxNullBitmap
-    const wxBitmap * bitmap = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bitmap = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // const wxString title = ""
-    const wxString title = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString title = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // int id = -1
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -5837,13 +5837,13 @@ static int LUACALL wxLua_wxWizardPageSimple_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxBitmap bitmap = wxNullBitmap
-    const wxBitmap * bitmap = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bitmap = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // wxWizardPage next = NULL
-    wxWizardPage * next = (argCount >= 3 ? (wxWizardPage *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWizardPage) : NULL);
+    wxWizardPage * next = (argCount >= 3 ? (wxWizardPage *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWizardPage) : (wxWizardPage *)NULL);
     // wxWizardPage prev = NULL
-    wxWizardPage * prev = (argCount >= 2 ? (wxWizardPage *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWizardPage) : NULL);
+    wxWizardPage * prev = (argCount >= 2 ? (wxWizardPage *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWizardPage) : (wxWizardPage *)NULL);
     // wxWizard parent = NULL
-    wxWizard * parent = (argCount >= 1 ? (wxWizard *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWizard) : NULL);
+    wxWizard * parent = (argCount >= 1 ? (wxWizard *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWizard) : (wxWizard *)NULL);
     // call constructor
     wxWizardPageSimple* returns = new wxWizardPageSimple(parent, prev, next, *bitmap);
     // add to tracked window list, it will check validity
@@ -5936,11 +5936,11 @@ static int LUACALL wxLua_wxWizardEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool direction = true
-    bool direction = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool direction = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int id = -1
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // wxEventType type = wxEVT_NULL
-    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxWizardEvent* returns = new wxWizardEvent(type, id, direction);
     // add to tracked memory list
@@ -7065,7 +7065,7 @@ static int LUACALL wxLua_wxJoystick_SetCapture(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int pollingFreq = 0
-    int pollingFreq = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int pollingFreq = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow win
     wxWindow * win = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -7106,7 +7106,7 @@ static int LUACALL wxLua_wxJoystick_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int joystick = wxJOYSTICK1
-    int joystick = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxJOYSTICK1);
+    int joystick = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxJOYSTICK1);
     // call constructor
     wxJoystick* returns = new wxJoystick(joystick);
     // add to tracked memory list
@@ -7221,7 +7221,7 @@ static int LUACALL wxLua_wxJoystickEvent_ButtonDown(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int button = wxJOY_BUTTON_ANY
-    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxJOY_BUTTON_ANY);
+    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxJOY_BUTTON_ANY);
     // get this
     wxJoystickEvent * self = (wxJoystickEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxJoystickEvent);
     // call ButtonDown
@@ -7241,7 +7241,7 @@ static int LUACALL wxLua_wxJoystickEvent_ButtonIsDown(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int button = wxJOY_BUTTON_ANY
-    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxJOY_BUTTON_ANY);
+    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxJOY_BUTTON_ANY);
     // get this
     wxJoystickEvent * self = (wxJoystickEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxJoystickEvent);
     // call ButtonIsDown
@@ -7261,7 +7261,7 @@ static int LUACALL wxLua_wxJoystickEvent_ButtonUp(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int button = wxJOY_BUTTON_ANY
-    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxJOY_BUTTON_ANY);
+    int button = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxJOY_BUTTON_ANY);
     // get this
     wxJoystickEvent * self = (wxJoystickEvent *)wxluaT_getuserdatatype(L, 1, wxluatype_wxJoystickEvent);
     // call ButtonUp
@@ -7451,13 +7451,13 @@ static int LUACALL wxLua_wxJoystickEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int change = 0
-    int change = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int change = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int joystick = wxJOYSTICK1
-    int joystick = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxJOYSTICK1);
+    int joystick = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxJOYSTICK1);
     // int state = 0
-    int state = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int state = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType eventType = wxEVT_NULL
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxJoystickEvent* returns = new wxJoystickEvent(eventType, state, joystick, change);
     // add to tracked memory list
@@ -7522,7 +7522,7 @@ static int LUACALL wxLua_wxSound_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isResource = false
-    bool isResource = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool isResource = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString fileName
     const wxString fileName = wxlua_getwxStringtype(L, 2);
     // get this
@@ -7593,7 +7593,7 @@ static int LUACALL wxLua_wxSound_Play(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned int flags = wxSOUND_ASYNC
-    unsigned int flags = (argCount >= 2 ? (unsigned int)wxlua_getuintegertype(L, 2) : wxSOUND_ASYNC);
+    unsigned int flags = (argCount >= 2 ? (unsigned int)wxlua_getuintegertype(L, 2) : (unsigned int)wxSOUND_ASYNC);
     // get this
     wxSound * self = (wxSound *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSound);
     // call Play
@@ -7627,7 +7627,7 @@ static int LUACALL wxLua_wxSound_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isResource = false
-    bool isResource = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool isResource = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // const wxString fileName
     const wxString fileName = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -7728,7 +7728,7 @@ static int LUACALL wxLua_wxWave_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isResource = false
-    bool isResource = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool isResource = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString fileName
     const wxString fileName = wxlua_getwxStringtype(L, 2);
     // get this
@@ -7768,7 +7768,7 @@ static int LUACALL wxLua_wxWave_Play1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned int flags = wxSOUND_ASYNC
-    unsigned int flags = (argCount >= 2 ? (unsigned int)wxlua_getuintegertype(L, 2) : wxSOUND_ASYNC);
+    unsigned int flags = (argCount >= 2 ? (unsigned int)wxlua_getuintegertype(L, 2) : (unsigned int)wxSOUND_ASYNC);
     // get this
     wxWave * self = (wxWave *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWave);
     // call Play
@@ -7791,9 +7791,9 @@ static int LUACALL wxLua_wxWave_Play(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool looped = false
-    bool looped = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool looped = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // bool async = true
-    bool async = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool async = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxWave * self = (wxWave *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWave);
     // call Play
@@ -7818,7 +7818,7 @@ static int LUACALL wxLua_wxWave_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isResource = false
-    bool isResource = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool isResource = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // const wxString fileName
     const wxString fileName = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -8149,7 +8149,7 @@ static int LUACALL wxLua_wxDataViewItemArray_Index(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool searchFromEnd = false
-    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool searchFromEnd = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxDataViewItem n
     wxDataViewItem n = *(wxDataViewItem*)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataViewItem);
     // get this
@@ -8179,7 +8179,7 @@ static int LUACALL wxLua_wxDataViewItemArray_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int copies = 1
-    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int n
     int n = (int)wxlua_getnumbertype(L, 3);
     // wxDataViewItem num
@@ -9999,7 +9999,7 @@ static int LUACALL wxLua_wxDataViewListStoreLine_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxUIntPtr data = 0
-    wxUIntPtr data = (argCount >= 1 ? (wxUIntPtr)wxlua_getnumbertype(L, 1) : 0);
+    wxUIntPtr data = (argCount >= 1 ? (wxUIntPtr)wxlua_getnumbertype(L, 1) : (wxUIntPtr)0);
     // call constructor
     wxDataViewListStoreLine* returns = new wxDataViewListStoreLine(data);
     // add to tracked memory list
@@ -10453,9 +10453,9 @@ static int LUACALL wxLua_wxDataViewTreeStoreNode_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 4 ? (wxClientData *)wxluaT_getuserdatatype(L, 4, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 4 ? (wxClientData *)wxluaT_getuserdatatype(L, 4, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // wxDataViewTreeStoreNode parent
@@ -10619,7 +10619,7 @@ static int LUACALL wxLua_wxDataViewTreeStoreContainerNode_SetExpanded(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool expanded = true
-    bool expanded = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool expanded = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxDataViewTreeStoreContainerNode * self = (wxDataViewTreeStoreContainerNode *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataViewTreeStoreContainerNode);
     // call SetExpanded
@@ -10662,11 +10662,11 @@ static int LUACALL wxLua_wxDataViewTreeStoreContainerNode_constructor(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon expanded = wxNullIcon
-    const wxIcon * expanded = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * expanded = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // wxDataViewTreeStoreNode parent
@@ -10755,11 +10755,11 @@ static int LUACALL wxLua_wxDataViewTreeStore_AppendContainer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon expanded = wxNullIcon
-    const wxIcon * expanded = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * expanded = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxDataViewItem parent
@@ -10786,9 +10786,9 @@ static int LUACALL wxLua_wxDataViewTreeStore_AppendItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxDataViewItem parent
@@ -11093,11 +11093,11 @@ static int LUACALL wxLua_wxDataViewTreeStore_InsertContainer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 7 ? (wxClientData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 7 ? (wxClientData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon expanded = wxNullIcon
-    const wxIcon * expanded = (argCount >= 6 ? (const wxIcon *)wxluaT_getuserdatatype(L, 6, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * expanded = (argCount >= 6 ? (const wxIcon *)wxluaT_getuserdatatype(L, 6, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // const wxDataViewItem previous
@@ -11126,9 +11126,9 @@ static int LUACALL wxLua_wxDataViewTreeStore_InsertItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // const wxDataViewItem previous
@@ -11157,11 +11157,11 @@ static int LUACALL wxLua_wxDataViewTreeStore_PrependContainer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon expanded = wxNullIcon
-    const wxIcon * expanded = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * expanded = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxDataViewItem parent
@@ -11188,9 +11188,9 @@ static int LUACALL wxLua_wxDataViewTreeStore_PrependItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 5 ? (wxClientData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxClientData) : (wxClientData *)NULL);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxDataViewItem parent
@@ -12232,11 +12232,11 @@ static int LUACALL wxLua_wxDataViewColumn_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDVC_DEFAULT_WIDTH);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // wxDataViewRenderer renderer
@@ -12262,11 +12262,11 @@ static int LUACALL wxLua_wxDataViewColumn_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDVC_DEFAULT_WIDTH);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // wxDataViewRenderer renderer
@@ -12355,13 +12355,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendBitmapColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12387,13 +12387,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendBitmapColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12438,13 +12438,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendDateColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_ACTIVATABLE
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_ACTIVATABLE);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_ACTIVATABLE);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12470,13 +12470,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendDateColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_ACTIVATABLE
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_ACTIVATABLE);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_ACTIVATABLE);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12502,13 +12502,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendIconTextColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12534,13 +12534,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendIconTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12566,13 +12566,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendProgressColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12598,13 +12598,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendProgressColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12630,13 +12630,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendTextColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12662,13 +12662,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12694,13 +12694,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendToggleColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_TOGGLE_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_TOGGLE_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_TOGGLE_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -12726,13 +12726,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_AppendToggleColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_TOGGLE_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_TOGGLE_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_TOGGLE_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -12882,7 +12882,7 @@ static int LUACALL wxLua_wxDataViewCtrlBase_EnsureVisible(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDataViewColumn column = NULL
-    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : NULL);
+    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : (const wxDataViewColumn *)NULL);
     // const wxDataViewItem item
     const wxDataViewItem * item = (const wxDataViewItem *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataViewItem);
     // get this
@@ -12954,7 +12954,7 @@ static int LUACALL wxLua_wxDataViewCtrlBase_GetClassDefaultAttributes(lua_State 
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowVariant variant = wxWINDOW_VARIANT_NORMAL
-    wxWindowVariant variant = (argCount >= 1 ? (wxWindowVariant)wxlua_getenumtype(L, 1) : wxWINDOW_VARIANT_NORMAL);
+    wxWindowVariant variant = (argCount >= 1 ? (wxWindowVariant)wxlua_getenumtype(L, 1) : (wxWindowVariant)wxWINDOW_VARIANT_NORMAL);
     // call GetClassDefaultAttributes
     // allocate a new object using the copy constructor
     wxVisualAttributes* returns = new wxVisualAttributes(wxDataViewCtrlBase::GetClassDefaultAttributes(variant));
@@ -13163,7 +13163,7 @@ static int LUACALL wxLua_wxDataViewCtrlBase_GetItemRect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDataViewColumn column = NULL
-    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : NULL);
+    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : (const wxDataViewColumn *)NULL);
     // const wxDataViewItem item
     const wxDataViewItem * item = (const wxDataViewItem *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataViewItem);
     // get this
@@ -13401,13 +13401,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependBitmapColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13433,13 +13433,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependBitmapColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -13484,13 +13484,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependDateColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_ACTIVATABLE
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_ACTIVATABLE);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_ACTIVATABLE);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13516,13 +13516,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependDateColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_ACTIVATABLE
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_ACTIVATABLE);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_ACTIVATABLE);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -13548,13 +13548,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependIconTextColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13580,13 +13580,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependIconTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -13612,13 +13612,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependProgressColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13644,13 +13644,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependProgressColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -13676,13 +13676,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependTextColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13708,13 +13708,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_NOT
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_NOT);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_NOT);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -13740,13 +13740,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependToggleColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_TOGGLE_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_TOGGLE_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_TOGGLE_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxBitmap label
@@ -13772,13 +13772,13 @@ static int LUACALL wxLua_wxDataViewCtrlBase_PrependToggleColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_CENTER
-    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : wxALIGN_CENTER);
+    wxAlignment align = (argCount >= 6 ? (wxAlignment)wxlua_getenumtype(L, 6) : (wxAlignment)wxALIGN_CENTER);
     // int width = wxDVC_TOGGLE_DEFAULT_WIDTH
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxDVC_TOGGLE_DEFAULT_WIDTH);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxDVC_TOGGLE_DEFAULT_WIDTH);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 4 ? (wxDataViewCellMode)wxlua_getenumtype(L, 4) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // unsigned int model_column
     unsigned int model_column = (unsigned int)wxlua_getuintegertype(L, 3);
     // const wxString label
@@ -14270,15 +14270,15 @@ static int LUACALL wxLua_wxDataViewCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxDataViewCtrlNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxDataViewCtrlNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxDataViewCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -14340,7 +14340,7 @@ static int LUACALL wxLua_wxDataViewCtrl_EnsureVisible(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDataViewColumn column = NULL
-    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : NULL);
+    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : (const wxDataViewColumn *)NULL);
     // const wxDataViewItem item
     const wxDataViewItem * item = (const wxDataViewItem *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataViewItem);
     // get this
@@ -14466,7 +14466,7 @@ static int LUACALL wxLua_wxDataViewCtrl_GetItemRect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDataViewColumn column = NULL
-    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : NULL);
+    const wxDataViewColumn * column = (argCount >= 3 ? (const wxDataViewColumn *)wxluaT_getuserdatatype(L, 3, wxluatype_wxDataViewColumn) : (const wxDataViewColumn *)NULL);
     // const wxDataViewItem item
     const wxDataViewItem * item = (const wxDataViewItem *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataViewItem);
     // get this
@@ -14673,15 +14673,15 @@ static int LUACALL wxLua_wxDataViewCtrl_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxDataViewCtrlNameStr
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxDataViewCtrlNameStr));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxDataViewCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -14808,13 +14808,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_AppendIconTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_LEFT
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_LEFT);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_LEFT);
     // int width = -1
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 2);
     // get this
@@ -14887,13 +14887,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_AppendProgressColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_LEFT
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_LEFT);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_LEFT);
     // int width = -1
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 2);
     // get this
@@ -14915,13 +14915,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_AppendTextColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_LEFT
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_LEFT);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_LEFT);
     // int width = -1
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 2);
     // get this
@@ -14943,13 +14943,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_AppendToggleColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDATAVIEW_COL_RESIZABLE
-    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxDATAVIEW_COL_RESIZABLE);
+    int flags = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxDATAVIEW_COL_RESIZABLE);
     // wxAlignment align = wxALIGN_LEFT
-    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : wxALIGN_LEFT);
+    wxAlignment align = (argCount >= 5 ? (wxAlignment)wxlua_getenumtype(L, 5) : (wxAlignment)wxALIGN_LEFT);
     // int width = -1
-    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int width = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_ACTIVATABLE
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_ACTIVATABLE);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_ACTIVATABLE);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 2);
     // get this
@@ -14973,13 +14973,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxDV_ROW_LINES
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxDV_ROW_LINES);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxDV_ROW_LINES);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -15466,13 +15466,13 @@ static int LUACALL wxLua_wxDataViewListCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxDV_ROW_LINES
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxDV_ROW_LINES);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxDV_ROW_LINES);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -16501,9 +16501,9 @@ static int LUACALL wxLua_wxDataViewIconText_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text = wxEmptyString
-    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxDataViewIconText* returns = new wxDataViewIconText(text, *icon);
     // push the constructed class pointer
@@ -16626,9 +16626,9 @@ static int LUACALL wxLua_wxDataViewCheckIconText_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCheckBoxState checkedState = wxCHK_UNDETERMINED
-    wxCheckBoxState checkedState = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : wxCHK_UNDETERMINED);
+    wxCheckBoxState checkedState = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : (wxCheckBoxState)wxCHK_UNDETERMINED);
     // const wxIcon icon = wxNullIcon
-    const wxIcon * icon = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * icon = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -17456,9 +17456,9 @@ static int LUACALL wxLua_wxDataViewSpinRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int alignment = wxDVR_DEFAULT_ALIGNMENT
-    int alignment = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDVR_DEFAULT_ALIGNMENT);
+    int alignment = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_EDITABLE
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_EDITABLE);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_EDITABLE);
     // int max
     int max = (int)wxlua_getnumbertype(L, 2);
     // int min
@@ -17513,7 +17513,7 @@ static int LUACALL wxLua_wxDataViewTextRenderer_EnableMarkup(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxDataViewTextRenderer * self = (wxDataViewTextRenderer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataViewTextRenderer);
     // call EnableMarkup
@@ -17546,11 +17546,11 @@ static int LUACALL wxLua_wxDataViewTextRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxDVR_DEFAULT_ALIGNMENT
-    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString varianttype = "string"
-    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("string")));
+    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("string")));
     // call constructor
     wxDataViewTextRenderer* returns = new wxDataViewTextRenderer(varianttype, mode, align);
     // push the constructed class pointer
@@ -17615,11 +17615,11 @@ static int LUACALL wxLua_wxDataViewBitmapRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxDVR_DEFAULT_ALIGNMENT
-    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString varianttype = "wxBitmap"
-    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("wxBitmap")));
+    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("wxBitmap")));
     // call constructor
     wxDataViewBitmapRenderer* returns = new wxDataViewBitmapRenderer(varianttype, mode, align);
     // push the constructed class pointer
@@ -17694,11 +17694,11 @@ static int LUACALL wxLua_wxDataViewToggleRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxDVR_DEFAULT_ALIGNMENT
-    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString varianttype = "bool"
-    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("bool")));
+    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("bool")));
     // call constructor
     wxDataViewToggleRenderer* returns = new wxDataViewToggleRenderer(varianttype, mode, align);
     // push the constructed class pointer
@@ -17760,13 +17760,13 @@ static int LUACALL wxLua_wxDataViewProgressRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxDVR_DEFAULT_ALIGNMENT
-    int align = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxDVR_DEFAULT_ALIGNMENT);
+    int align = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 3 ? (wxDataViewCellMode)wxlua_getenumtype(L, 3) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString varianttype = "long"
-    const wxString varianttype = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("long")));
+    const wxString varianttype = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("long")));
     // const wxString label = wxEmptyString
-    const wxString label = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString label = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxDataViewProgressRenderer* returns = new wxDataViewProgressRenderer(label, varianttype, mode, align);
     // push the constructed class pointer
@@ -17827,11 +17827,11 @@ static int LUACALL wxLua_wxDataViewIconTextRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int align = wxDVR_DEFAULT_ALIGNMENT
-    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int align = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_INERT
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_INERT);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_INERT);
     // const wxString varianttype = "wxDataViewIconText"
-    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxT("wxDataViewIconText")));
+    const wxString varianttype = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxT("wxDataViewIconText")));
     // call constructor
     wxDataViewIconTextRenderer* returns = new wxDataViewIconTextRenderer(varianttype, mode, align);
     // push the constructed class pointer
@@ -17915,9 +17915,9 @@ static int LUACALL wxLua_wxDataViewChoiceRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int alignment = wxDVR_DEFAULT_ALIGNMENT
-    int alignment = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int alignment = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_EDITABLE
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_EDITABLE);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_EDITABLE);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 1);
     // call constructor
@@ -17973,9 +17973,9 @@ static int LUACALL wxLua_wxDataViewChoiceByIndexRenderer_constructor(lua_State *
     // get number of arguments
     int argCount = lua_gettop(L);
     // int alignment = wxDVR_DEFAULT_ALIGNMENT
-    int alignment = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxDVR_DEFAULT_ALIGNMENT);
+    int alignment = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxDVR_DEFAULT_ALIGNMENT);
     // wxDataViewCellMode mode = wxDATAVIEW_CELL_EDITABLE
-    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : wxDATAVIEW_CELL_EDITABLE);
+    wxDataViewCellMode mode = (argCount >= 2 ? (wxDataViewCellMode)wxlua_getenumtype(L, 2) : (wxDataViewCellMode)wxDATAVIEW_CELL_EDITABLE);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 1);
     // call constructor
@@ -18366,9 +18366,9 @@ static int LUACALL wxLua_wxGridCellFloatRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int precision = -1
-    int precision = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int precision = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // int width = -1
-    int width = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : -1);
+    int width = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)-1);
     // call constructor
     wxGridCellFloatRenderer* returns = new wxGridCellFloatRenderer(width, precision);
     // add to tracked memory list
@@ -18475,9 +18475,9 @@ static int LUACALL wxLua_wxGridCellDateTimeRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString informat = wxDefaultDateTimeFormat
-    const wxString informat = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxDefaultDateTimeFormat));
+    const wxString informat = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxDefaultDateTimeFormat));
     // const wxString outformat = wxDefaultDateTimeFormat
-    const wxString outformat = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxDefaultDateTimeFormat));
+    const wxString outformat = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxDefaultDateTimeFormat));
     // call constructor
     wxGridCellDateTimeRenderer* returns = new wxGridCellDateTimeRenderer(outformat, informat);
     // add to tracked memory list
@@ -18531,7 +18531,7 @@ static int LUACALL wxLua_wxGridCellEnumRenderer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString choices = ""
-    const wxString choices = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString choices = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxGridCellEnumRenderer* returns = new wxGridCellEnumRenderer(choices);
     // add to tracked memory list
@@ -18914,7 +18914,7 @@ static int LUACALL wxLua_wxGridCellEditor_Show(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxGridCellAttr attr = NULL
-    wxGridCellAttr * attr = (argCount >= 3 ? (wxGridCellAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGridCellAttr) : NULL);
+    wxGridCellAttr * attr = (argCount >= 3 ? (wxGridCellAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGridCellAttr) : (wxGridCellAttr *)NULL);
     // bool show
     bool show = wxlua_getbooleantype(L, 2);
     // get this
@@ -19111,9 +19111,9 @@ static int LUACALL wxLua_wxGridCellNumberEditor_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int max = -1
-    int max = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int max = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // int min = -1
-    int min = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : -1);
+    int min = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)-1);
     // call constructor
     wxGridCellNumberEditor* returns = new wxGridCellNumberEditor(min, max);
     // add to tracked memory list
@@ -19167,9 +19167,9 @@ static int LUACALL wxLua_wxGridCellFloatEditor_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int precision = -1
-    int precision = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int precision = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // int width = -1
-    int width = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : -1);
+    int width = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)-1);
     // call constructor
     wxGridCellFloatEditor* returns = new wxGridCellFloatEditor(width, precision);
     // add to tracked memory list
@@ -19274,7 +19274,7 @@ static int LUACALL wxLua_wxGridCellChoiceEditor_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool allowOthers = false
-    bool allowOthers = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool allowOthers = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 1);
     // call constructor
@@ -19334,7 +19334,7 @@ static int LUACALL wxLua_wxGridCellEnumEditor_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString choices = ""
-    const wxString choices = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString choices = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxGridCellEnumEditor* returns = new wxGridCellEnumEditor(choices);
     // add to tracked memory list
@@ -19945,7 +19945,7 @@ static int LUACALL wxLua_wxGridCellAttr_SetOverflow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool allow = true
-    bool allow = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool allow = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGridCellAttr * self = (wxGridCellAttr *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridCellAttr);
     // call SetOverflow
@@ -19963,7 +19963,7 @@ static int LUACALL wxLua_wxGridCellAttr_SetReadOnly(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isReadOnly = true
-    bool isReadOnly = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool isReadOnly = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGridCellAttr * self = (wxGridCellAttr *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridCellAttr);
     // call SetReadOnly
@@ -20378,7 +20378,7 @@ static int LUACALL wxLua_wxGridTableBase_AppendCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numCols = 1
-    size_t numCols = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 1);
+    size_t numCols = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)1);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call AppendCols
@@ -20398,7 +20398,7 @@ static int LUACALL wxLua_wxGridTableBase_AppendRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numRows = 1
-    size_t numRows = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 1);
+    size_t numRows = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)1);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call AppendRows
@@ -20492,9 +20492,9 @@ static int LUACALL wxLua_wxGridTableBase_DeleteCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numCols = 1
-    size_t numCols = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t numCols = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t pos = 0
-    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 0);
+    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)0);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call DeleteCols
@@ -20514,9 +20514,9 @@ static int LUACALL wxLua_wxGridTableBase_DeleteRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numRows = 1
-    size_t numRows = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t numRows = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t pos = 0
-    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 0);
+    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)0);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call DeleteRows
@@ -20783,9 +20783,9 @@ static int LUACALL wxLua_wxGridTableBase_InsertCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numCols = 1
-    size_t numCols = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t numCols = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t pos = 0
-    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 0);
+    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)0);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call InsertCols
@@ -20805,9 +20805,9 @@ static int LUACALL wxLua_wxGridTableBase_InsertRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // size_t numRows = 1
-    size_t numRows = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : 1);
+    size_t numRows = (argCount >= 3 ? (size_t)wxlua_getuintegertype(L, 3) : (size_t)1);
     // size_t pos = 0
-    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : 0);
+    size_t pos = (argCount >= 2 ? (size_t)wxlua_getuintegertype(L, 2) : (size_t)0);
     // get this
     wxGridTableBase * self = (wxGridTableBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGridTableBase);
     // call InsertRows
@@ -21174,9 +21174,9 @@ static int LUACALL wxLua_wxGridStringTable_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int numCols = 0
-    int numCols = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int numCols = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int numRows = 0
-    int numRows = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int numRows = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxGridStringTable* returns = new wxGridStringTable(numRows, numCols);
     // add to tracked memory list
@@ -21381,9 +21381,9 @@ static int LUACALL wxLua_wxGridTableMessage_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int comInt2 = -1
-    int comInt2 = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int comInt2 = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // int comInt1 = -1
-    int comInt1 = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int comInt1 = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // int id
     int id = (int)wxlua_getnumbertype(L, 2);
     // wxGridTableBase table
@@ -21599,9 +21599,9 @@ static int LUACALL wxLua_wxGridCellCoords_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int c = -1
-    int c = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int c = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // int r = -1
-    int r = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : -1);
+    int r = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)-1);
     // call constructor
     wxGridCellCoords* returns = new wxGridCellCoords(r, c);
     // add to tracked memory list
@@ -21729,7 +21729,7 @@ static int LUACALL wxLua_wxGridCellCoordsArray_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int copies = 1
-    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 1);
+    int copies = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)1);
     // int n
     int n = (int)wxlua_getnumbertype(L, 3);
     // const wxGridCellCoords c
@@ -21929,9 +21929,9 @@ static int LUACALL wxLua_wxGrid_AppendCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool updateLabels = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int numCols = 1
-    int numCols = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int numCols = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call AppendCols
@@ -21951,9 +21951,9 @@ static int LUACALL wxLua_wxGrid_AppendRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool updateLabels = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int numRows = 1
-    int numRows = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int numRows = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call AppendRows
@@ -22003,7 +22003,7 @@ static int LUACALL wxLua_wxGrid_AutoSizeColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool setAsMin = true
-    bool setAsMin = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool setAsMin = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int col
     int col = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -22023,7 +22023,7 @@ static int LUACALL wxLua_wxGrid_AutoSizeColumns(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool setAsMin = true
-    bool setAsMin = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool setAsMin = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call AutoSizeColumns
@@ -22041,7 +22041,7 @@ static int LUACALL wxLua_wxGrid_AutoSizeRow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool setAsMin = true
-    bool setAsMin = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool setAsMin = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int row
     int row = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -22077,7 +22077,7 @@ static int LUACALL wxLua_wxGrid_AutoSizeRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool setAsMin = true
-    bool setAsMin = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool setAsMin = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call AutoSizeRows
@@ -22321,7 +22321,7 @@ static int LUACALL wxLua_wxGrid_CreateGrid(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxGrid::wxGridSelectionModes selmode = wxGrid::wxGridSelectCells
-    wxGrid::wxGridSelectionModes selmode = (argCount >= 4 ? (wxGrid::wxGridSelectionModes)wxlua_getenumtype(L, 4) : wxGrid::wxGridSelectCells);
+    wxGrid::wxGridSelectionModes selmode = (argCount >= 4 ? (wxGrid::wxGridSelectionModes)wxlua_getenumtype(L, 4) : (wxGrid::wxGridSelectionModes)wxGrid::wxGridSelectCells);
     // int numCols
     int numCols = (int)wxlua_getnumbertype(L, 3);
     // int numRows
@@ -22345,11 +22345,11 @@ static int LUACALL wxLua_wxGrid_DeleteCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int numCols = 1
-    int numCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int numCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int pos = 0
-    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call DeleteCols
@@ -22369,11 +22369,11 @@ static int LUACALL wxLua_wxGrid_DeleteRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int numRows = 1
-    int numRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int numRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int pos = 0
-    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call DeleteRows
@@ -22515,11 +22515,11 @@ static int LUACALL wxLua_wxGrid_DrawTextRectangle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int textOrientation = wxHORIZONTAL
-    int textOrientation = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : wxHORIZONTAL);
+    int textOrientation = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)wxHORIZONTAL);
     // int verticalAlignment = wxALIGN_TOP
-    int verticalAlignment = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxALIGN_TOP);
+    int verticalAlignment = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxALIGN_TOP);
     // int horizontalAlignment = wxALIGN_LEFT
-    int horizontalAlignment = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxALIGN_LEFT);
+    int horizontalAlignment = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxALIGN_LEFT);
     // const wxRect arg3
     const wxRect * arg3 = (const wxRect *)wxluaT_getuserdatatype(L, 4, wxluatype_wxRect);
     // const wxString arg2
@@ -22545,7 +22545,7 @@ static int LUACALL wxLua_wxGrid_EnableCellEditControl(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableCellEditControl
@@ -22563,7 +22563,7 @@ static int LUACALL wxLua_wxGrid_EnableDragCell(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableDragCell
@@ -22581,7 +22581,7 @@ static int LUACALL wxLua_wxGrid_EnableDragColSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableDragColSize
@@ -22599,7 +22599,7 @@ static int LUACALL wxLua_wxGrid_EnableDragGridSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableDragGridSize
@@ -22617,7 +22617,7 @@ static int LUACALL wxLua_wxGrid_EnableDragRowSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableDragRowSize
@@ -22651,7 +22651,7 @@ static int LUACALL wxLua_wxGrid_EnableGridLines(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call EnableGridLines
@@ -24082,11 +24082,11 @@ static int LUACALL wxLua_wxGrid_InsertCols(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int numCols = 1
-    int numCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int numCols = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int pos = 0
-    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call InsertCols
@@ -24106,11 +24106,11 @@ static int LUACALL wxLua_wxGrid_InsertRows(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool updateLabels = true
-    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool updateLabels = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int numRows = 1
-    int numRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int numRows = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // int pos = 0
-    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int pos = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxGrid * self = (wxGrid *)wxluaT_getuserdatatype(L, 1, wxluatype_wxGrid);
     // call InsertRows
@@ -24250,7 +24250,7 @@ static int LUACALL wxLua_wxGrid_IsVisible(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool wholeCellVisible = true
-    bool wholeCellVisible = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool wholeCellVisible = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int col
     int col = (int)wxlua_getnumbertype(L, 3);
     // int row
@@ -24538,7 +24538,7 @@ static int LUACALL wxLua_wxGrid_SelectBlock(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool addToSelected = false
-    bool addToSelected = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : false);
+    bool addToSelected = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)false);
     // int rightCol
     int rightCol = (int)wxlua_getnumbertype(L, 5);
     // int bottomRow
@@ -24564,7 +24564,7 @@ static int LUACALL wxLua_wxGrid_SelectCol(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool addToSelected = false
-    bool addToSelected = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool addToSelected = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int col
     int col = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -24584,7 +24584,7 @@ static int LUACALL wxLua_wxGrid_SelectRow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool addToSelected = false
-    bool addToSelected = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool addToSelected = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int row
     int row = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -24931,9 +24931,9 @@ static int LUACALL wxLua_wxGrid_SetColFormatFloat(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int precision = -1
-    int precision = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int precision = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // int width = -1
-    int width = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int width = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // int col
     int col = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -25166,7 +25166,7 @@ static int LUACALL wxLua_wxGrid_SetDefaultColSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool resizeExistingCols = false
-    bool resizeExistingCols = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool resizeExistingCols = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int width
     int width = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -25222,7 +25222,7 @@ static int LUACALL wxLua_wxGrid_SetDefaultRowSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool resizeExistingRows = false
-    bool resizeExistingRows = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool resizeExistingRows = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // int height
     int height = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -25352,7 +25352,7 @@ static int LUACALL wxLua_wxGrid_SetReadOnly(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool isReadOnly = true
-    bool isReadOnly = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool isReadOnly = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int col
     int col = (int)wxlua_getnumbertype(L, 3);
     // int row
@@ -25747,13 +25747,13 @@ static int LUACALL wxLua_wxGrid_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxGrid"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxGrid")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxGrid")));
     // long style = wxWANTS_CHARS
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxWANTS_CHARS);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxWANTS_CHARS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -26316,23 +26316,23 @@ static int LUACALL wxLua_wxGridEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool meta = false
-    bool meta = (argCount >= 12 ? wxlua_getbooleantype(L, 12) : false);
+    bool meta = (argCount >= 12 ? wxlua_getbooleantype(L, 12) : (bool)false);
     // bool alt = false
-    bool alt = (argCount >= 11 ? wxlua_getbooleantype(L, 11) : false);
+    bool alt = (argCount >= 11 ? wxlua_getbooleantype(L, 11) : (bool)false);
     // bool shift = false
-    bool shift = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : false);
+    bool shift = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : (bool)false);
     // bool control = false
-    bool control = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : false);
+    bool control = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : (bool)false);
     // bool sel = true
-    bool sel = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : true);
+    bool sel = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : (bool)true);
     // int y = -1
-    int y = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : -1);
+    int y = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)-1);
     // int x = -1
-    int x = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int x = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int col = -1
-    int col = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int col = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int row = -1
-    int row = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int row = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxObject obj
     wxObject * obj = (wxObject *)wxluaT_getuserdatatype(L, 3, wxluatype_wxObject);
     // wxEventType type
@@ -26520,19 +26520,19 @@ static int LUACALL wxLua_wxGridSizeEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool meta = false
-    bool meta = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : false);
+    bool meta = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : (bool)false);
     // bool alt = false
-    bool alt = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : false);
+    bool alt = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : (bool)false);
     // bool shift = false
-    bool shift = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : false);
+    bool shift = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : (bool)false);
     // bool control = false
-    bool control = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : false);
+    bool control = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : (bool)false);
     // int y = -1
-    int y = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int y = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int x = -1
-    int x = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int x = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int rowOrCol = -1
-    int rowOrCol = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int rowOrCol = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxObject obj
     wxObject * obj = (wxObject *)wxluaT_getuserdatatype(L, 3, wxluatype_wxObject);
     // wxEventType type
@@ -26821,15 +26821,15 @@ static int LUACALL wxLua_wxGridRangeSelectEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool meta = false
-    bool meta = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : false);
+    bool meta = (argCount >= 10 ? wxlua_getbooleantype(L, 10) : (bool)false);
     // bool alt = false
-    bool alt = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : false);
+    bool alt = (argCount >= 9 ? wxlua_getbooleantype(L, 9) : (bool)false);
     // bool shift = false
-    bool shift = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : false);
+    bool shift = (argCount >= 8 ? wxlua_getbooleantype(L, 8) : (bool)false);
     // bool control = false
-    bool control = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : false);
+    bool control = (argCount >= 7 ? wxlua_getbooleantype(L, 7) : (bool)false);
     // bool sel = true
-    bool sel = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : true);
+    bool sel = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)true);
     // const wxGridCellCoords bottomRight
     const wxGridCellCoords * bottomRight = (const wxGridCellCoords *)wxluaT_getuserdatatype(L, 5, wxluatype_wxGridCellCoords);
     // const wxGridCellCoords topLeft

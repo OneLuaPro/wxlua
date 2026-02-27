@@ -193,7 +193,7 @@ static int LUACALL wxLua_wxAnyButton_SetBitmap(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDirection dir = wxLEFT
-    wxDirection dir = (argCount >= 3 ? (wxDirection)wxlua_getenumtype(L, 3) : wxLEFT);
+    wxDirection dir = (argCount >= 3 ? (wxDirection)wxlua_getenumtype(L, 3) : (wxDirection)wxLEFT);
     // const wxBitmap bitmap
     const wxBitmap * bitmap = (const wxBitmap *)wxluaT_getuserdatatype(L, 2, wxluatype_wxBitmap);
     // get this
@@ -593,9 +593,9 @@ static int LUACALL wxLua_wxHeaderCtrlEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int winid = 0
-    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxHeaderCtrlEvent* returns = new wxHeaderCtrlEvent(commandType, winid);
     // add to tracked memory list
@@ -666,7 +666,7 @@ static int LUACALL wxLua_wxHeaderCtrl_AddColumnsItems(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int idColumnsBase = 0
-    int idColumnsBase = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int idColumnsBase = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxMenu menu
     wxMenu * menu = (wxMenu *)wxluaT_getuserdatatype(L, 2, wxluatype_wxMenu);
     // get this
@@ -905,7 +905,7 @@ static int LUACALL wxLua_wxHeaderCtrl_ShowColumnsMenu(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString title = wxEmptyString
-    const wxString title = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString title = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxPoint pt
     const wxPoint * pt = (const wxPoint *)wxluaT_getuserdatatype(L, 2, wxluatype_wxPoint);
     // get this
@@ -1070,7 +1070,7 @@ static int LUACALL wxLua_wxHeaderCtrlSimple_ShowColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool show = true
-    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // unsigned int idx
     unsigned int idx = (unsigned int)wxlua_getuintegertype(L, 2);
     // get this
@@ -1090,7 +1090,7 @@ static int LUACALL wxLua_wxHeaderCtrlSimple_ShowSortIndicator(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool sortOrder = true
-    bool sortOrder = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool sortOrder = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // unsigned int idx
     unsigned int idx = (unsigned int)wxlua_getuintegertype(L, 2);
     // get this
@@ -1112,15 +1112,15 @@ static int LUACALL wxLua_wxHeaderCtrlSimple_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxHeaderCtrlNameStr
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxHeaderCtrlNameStr));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxHeaderCtrlNameStr));
     // long style = wxHD_DEFAULT_STYLE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxHD_DEFAULT_STYLE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxHD_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID winid = wxID_ANY
-    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -1211,15 +1211,15 @@ static int LUACALL wxLua_wxButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxButton"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxButton")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -1286,7 +1286,7 @@ static int LUACALL wxLua_wxButton_GetDefaultSize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call GetDefaultSize
     // allocate a new object using the copy constructor
     wxSize* returns = new wxSize(wxButton::GetDefaultSize(win));
@@ -1326,7 +1326,7 @@ static int LUACALL wxLua_wxButton_SetAuthNeeded(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool needed = true
-    bool needed = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool needed = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxButton * self = (wxButton *)wxluaT_getuserdatatype(L, 1, wxluatype_wxButton);
     // call SetAuthNeeded
@@ -1381,15 +1381,15 @@ static int LUACALL wxLua_wxButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxButton"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxButton")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -1518,13 +1518,13 @@ static int LUACALL wxLua_wxBitmapButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxBitmapButton"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxBitmapButton")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxBitmapButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxBU_AUTODRAW
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxBU_AUTODRAW);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxBU_AUTODRAW);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos
     const wxPoint * pos = (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint);
     // const wxBitmap bitmap
@@ -1769,15 +1769,15 @@ static int LUACALL wxLua_wxBitmapButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxBitmapButton"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxBitmapButton")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxBitmapButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxBU_AUTODRAW
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxBU_AUTODRAW);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxBU_AUTODRAW);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxBitmap bitmap
     const wxBitmap * bitmap = (const wxBitmap *)wxluaT_getuserdatatype(L, 3, wxluatype_wxBitmap);
     // wxWindowID id
@@ -1902,15 +1902,15 @@ static int LUACALL wxLua_wxToggleButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxToggleButton"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxToggleButton")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxToggleButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -1972,15 +1972,15 @@ static int LUACALL wxLua_wxToggleButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxToggleButton"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxToggleButton")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxToggleButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -2076,15 +2076,15 @@ static int LUACALL wxLua_wxBitmapToggleButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxCheckBoxNameStr
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxCheckBoxNameStr));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxCheckBoxNameStr));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxBitmap label
     const wxBitmap * label = (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap);
     // wxWindowID id
@@ -2148,15 +2148,15 @@ static int LUACALL wxLua_wxBitmapToggleButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxCheckBoxNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxCheckBoxNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxCheckBoxNameStr));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxBitmap label
     const wxBitmap * label = (const wxBitmap *)wxluaT_getuserdatatype(L, 3, wxluatype_wxBitmap);
     // wxWindowID id
@@ -2259,15 +2259,15 @@ static int LUACALL wxLua_wxCheckBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxCheckBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxCheckBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxCheckBox")));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -2417,15 +2417,15 @@ static int LUACALL wxLua_wxCheckBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxCheckBox"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxCheckBox")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxCheckBox")));
     // const wxValidator val = wxDefaultValidator
-    const wxValidator * val = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * val = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -2525,7 +2525,7 @@ static int LUACALL wxLua_wxItemContainerImmutable_FindString(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bCase = false
-    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool bCase = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxString s
     const wxString s = wxlua_getwxStringtype(L, 2);
     // get this
@@ -3290,17 +3290,17 @@ static int LUACALL wxLua_wxChoice_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxChoice"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxChoice")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxChoice")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -3352,17 +3352,17 @@ static int LUACALL wxLua_wxChoice_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxChoice"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxChoice")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxChoice")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -3552,19 +3552,19 @@ static int LUACALL wxLua_wxComboBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxComboBox"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxComboBox")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxComboBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : 0);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = ""
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -3842,19 +3842,19 @@ static int LUACALL wxLua_wxComboBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxComboBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxComboBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxComboBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = ""
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -4153,7 +4153,7 @@ static int LUACALL wxLua_wxComboCtrl_Enable(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call Enable
@@ -4173,7 +4173,7 @@ static int LUACALL wxLua_wxComboCtrl_EnablePopupAnimation(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call EnablePopupAnimation
@@ -4694,7 +4694,7 @@ static int LUACALL wxLua_wxComboCtrl_HidePopup(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool generateEvent = false
-    bool generateEvent = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool generateEvent = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call HidePopup
@@ -4953,13 +4953,13 @@ static int LUACALL wxLua_wxComboCtrl_SetButtonBitmaps(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxBitmap bmpDisabled = wxNullBitmap
-    const wxBitmap * bmpDisabled = (argCount >= 6 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 6, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bmpDisabled = (argCount >= 6 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 6, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // const wxBitmap bmpHover = wxNullBitmap
-    const wxBitmap * bmpHover = (argCount >= 5 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 5, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bmpHover = (argCount >= 5 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 5, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // const wxBitmap bmpPressed = wxNullBitmap
-    const wxBitmap * bmpPressed = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bmpPressed = (argCount >= 4 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // bool pushButtonBg = false
-    bool pushButtonBg = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool pushButtonBg = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxBitmap bmpNormal
     const wxBitmap * bmpNormal = (const wxBitmap *)wxluaT_getuserdatatype(L, 2, wxluatype_wxBitmap);
     // get this
@@ -4981,13 +4981,13 @@ static int LUACALL wxLua_wxComboCtrl_SetButtonPosition(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int spacingX = 0
-    int spacingX = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int spacingX = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int side = wxRIGHT
-    int side = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxRIGHT);
+    int side = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxRIGHT);
     // int height = -1
-    int height = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int height = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // int width = -1
-    int width = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int width = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call SetButtonPosition
@@ -5310,7 +5310,7 @@ static int LUACALL wxLua_wxComboCtrl_Show(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool show = true
-    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call Show
@@ -5358,7 +5358,7 @@ static int LUACALL wxLua_wxComboCtrl_UseAltPopupWindow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxComboCtrl * self = (wxComboCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxComboCtrl);
     // call UseAltPopupWindow
@@ -5666,7 +5666,7 @@ static int LUACALL wxLua_wxComboPopup_FindItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxString trueItem = NULL
-    wxString * trueItem = (argCount >= 3 ? (wxString *)wxlua_touserdata(L, 3) : NULL);
+    wxString * trueItem = (argCount >= 3 ? (wxString *)wxlua_touserdata(L, 3) : (wxString *)NULL);
     // const wxString item
     const wxString item = wxlua_getwxStringtype(L, 2);
     // get this
@@ -5982,15 +5982,15 @@ static int LUACALL wxLua_wxGauge_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxGauge"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxGauge")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxGauge")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxGA_HORIZONTAL
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxGA_HORIZONTAL);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxGA_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int range
     int range = (int)wxlua_getnumbertype(L, 4);
     // wxWindowID id
@@ -6228,15 +6228,15 @@ static int LUACALL wxLua_wxGauge_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxGauge"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxGauge")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxGauge")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxGA_HORIZONTAL
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxGA_HORIZONTAL);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxGA_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int range
     int range = (int)wxlua_getnumbertype(L, 3);
     // wxWindowID id
@@ -6358,17 +6358,17 @@ static int LUACALL wxLua_wxListBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxListBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -6537,7 +6537,7 @@ static int LUACALL wxLua_wxListBox_SetSelection(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool select = true
-    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int n
     int n = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -6557,7 +6557,7 @@ static int LUACALL wxLua_wxListBox_SetStringSelection(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool select = true
-    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString string
     const wxString string = wxlua_getwxStringtype(L, 2);
     // get this
@@ -6579,17 +6579,17 @@ static int LUACALL wxLua_wxListBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListBox"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxListBox")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -6700,7 +6700,7 @@ static int LUACALL wxLua_wxCheckListBox_Check(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool check = true
-    bool check = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool check = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int item
     int item = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -6722,17 +6722,17 @@ static int LUACALL wxLua_wxCheckListBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxCheckListBox"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxCheckListBox")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxCheckListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -6778,17 +6778,17 @@ static int LUACALL wxLua_wxCheckListBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxCheckListBox"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxCheckListBox")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxCheckListBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 5 ? wxlua_getwxArrayString(L, 5) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -6882,7 +6882,7 @@ static int LUACALL wxLua_wxListCtrl_Arrange(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flag = wxLIST_ALIGN_DEFAULT
-    int flag = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxLIST_ALIGN_DEFAULT);
+    int flag = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxLIST_ALIGN_DEFAULT);
     // get this
     wxListCtrl * self = (wxListCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxListCtrl);
     // call Arrange
@@ -6941,15 +6941,15 @@ static int LUACALL wxLua_wxListCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListCtrl"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxListCtrl")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxListCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxLC_ICON
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxLC_ICON);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxLC_ICON);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -7123,7 +7123,7 @@ static int LUACALL wxLua_wxListCtrl_FindItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const bool partial = false
-    const bool partial = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    const bool partial = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (const bool)false);
     // const wxString str
     const wxString str = wxlua_getwxStringtype(L, 3);
     // long start
@@ -7404,7 +7404,7 @@ static int LUACALL wxLua_wxListCtrl_GetItemRect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int code = wxLIST_RECT_BOUNDS
-    int code = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxLIST_RECT_BOUNDS);
+    int code = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxLIST_RECT_BOUNDS);
     // wxRect rect
     wxRect * rect = (wxRect *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRect);
     // long item
@@ -7527,9 +7527,9 @@ static int LUACALL wxLua_wxListCtrl_GetNextItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int state = wxLIST_STATE_DONTCARE
-    int state = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxLIST_STATE_DONTCARE);
+    int state = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxLIST_STATE_DONTCARE);
     // int geometry = wxLIST_NEXT_ALL
-    int geometry = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxLIST_NEXT_ALL);
+    int geometry = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxLIST_NEXT_ALL);
     // long item
     long item = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -7677,9 +7677,9 @@ static int LUACALL wxLua_wxListCtrl_InsertColumn1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int width = -1
-    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int width = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int format = wxLIST_FORMAT_LEFT
-    int format = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxLIST_FORMAT_LEFT);
+    int format = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxLIST_FORMAT_LEFT);
     // const wxString heading
     const wxString heading = wxlua_getwxStringtype(L, 3);
     // long col
@@ -7933,7 +7933,7 @@ static int LUACALL wxLua_wxListCtrl_SetItem1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int imageId = -1
-    int imageId = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int imageId = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // int col
@@ -8155,7 +8155,7 @@ static int LUACALL wxLua_wxListCtrl_SetSingleStyle(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const bool add = true
-    const bool add = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    const bool add = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (const bool)true);
     // long style
     long style = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -8271,15 +8271,15 @@ static int LUACALL wxLua_wxListCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListCtrl"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxListCtrl")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxListCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxLC_ICON
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxLC_ICON);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxLC_ICON);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -8837,11 +8837,11 @@ static int LUACALL wxLua_wxListItemAttr_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxFont font = wxNullFont
-    const wxFont * font = (argCount >= 3 ? (const wxFont *)wxluaT_getuserdatatype(L, 3, wxluatype_wxFont) : &wxNullFont);
+    const wxFont * font = (argCount >= 3 ? (const wxFont *)wxluaT_getuserdatatype(L, 3, wxluatype_wxFont) : (const wxFont *)&wxNullFont);
     // const wxColour colBack = wxNullColour
-    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // const wxColour colText = wxNullColour
-    const wxColour * colText = (argCount >= 1 ? (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colText = (argCount >= 1 ? (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // call constructor
     wxListItemAttr* returns = new wxListItemAttr(*colText, *colBack, *font);
     // add to tracked memory list
@@ -9851,9 +9851,9 @@ static int LUACALL wxLua_wxListEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = 0
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : 0);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)0);
     // call constructor
     wxListEvent* returns = new wxListEvent(commandType, id);
     // add to tracked memory list
@@ -9936,15 +9936,15 @@ static int LUACALL wxLua_wxListView_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListView"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxListView")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxListView")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxLC_ICON
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxLC_ICON);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxLC_ICON);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -10078,7 +10078,7 @@ static int LUACALL wxLua_wxListView_Select(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool on = true
-    bool on = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool on = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // long n
     long n = (long)wxlua_getnumbertype(L, 2);
     // get this
@@ -10118,15 +10118,15 @@ static int LUACALL wxLua_wxListView_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxListView"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxListView")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxListView")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxLC_ICON
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxLC_ICON);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxLC_ICON);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -10227,19 +10227,19 @@ static int LUACALL wxLua_wxRadioBox_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxRadioBox"
-    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : wxString(wxT("wxRadioBox")));
+    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : (const wxString)wxString(wxT("wxRadioBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 10 ? (const wxValidator *)wxluaT_getuserdatatype(L, 10, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 10 ? (const wxValidator *)wxluaT_getuserdatatype(L, 10, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxRA_SPECIFY_COLS
-    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : wxRA_SPECIFY_COLS);
+    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : (long)wxRA_SPECIFY_COLS);
     // int majorDimension = 0
-    int majorDimension = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int majorDimension = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 7 ? wxlua_getwxArrayString(L, 7) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint point = wxDefaultPosition
-    const wxPoint * point = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * point = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -10481,19 +10481,19 @@ static int LUACALL wxLua_wxRadioBox_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxRadioBox"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxRadioBox")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxRadioBox")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxRA_SPECIFY_COLS
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : wxRA_SPECIFY_COLS);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)wxRA_SPECIFY_COLS);
     // int majorDimension = 0
-    int majorDimension = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int majorDimension = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // const wxArrayString choices = wxLuaNullSmartwxArrayString
-    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : wxLuaNullSmartwxArrayString);
+    wxLuaSmartwxArrayString choices = (argCount >= 6 ? wxlua_getwxArrayString(L, 6) : (wxLuaSmartwxArrayString)wxLuaNullSmartwxArrayString);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint point = wxDefaultPosition
-    const wxPoint * point = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * point = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -10611,15 +10611,15 @@ static int LUACALL wxLua_wxRadioButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxRadioButton"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxRadioButton")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxRadioButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -10681,15 +10681,15 @@ static int LUACALL wxLua_wxRadioButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxRadioButton"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxRadioButton")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxRadioButton")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString label
     const wxString label = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -10785,15 +10785,15 @@ static int LUACALL wxLua_wxScrollBar_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxScrollBar"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxScrollBar")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxScrollBar")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxSB_HORIZONTAL
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxSB_HORIZONTAL);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxSB_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -10915,7 +10915,7 @@ static int LUACALL wxLua_wxScrollBar_SetScrollbar(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const bool refresh = true
-    const bool refresh = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : true);
+    const bool refresh = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (const bool)true);
     // int pageSize
     int pageSize = (int)wxlua_getnumbertype(L, 5);
     // int range
@@ -10959,15 +10959,15 @@ static int LUACALL wxLua_wxScrollBar_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxScrollBar"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxScrollBar")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxScrollBar")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxSB_HORIZONTAL
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxSB_HORIZONTAL);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxSB_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -11094,15 +11094,15 @@ static int LUACALL wxLua_wxSlider_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSlider"
-    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : wxString(wxT("wxSlider")));
+    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : (const wxString)wxString(wxT("wxSlider")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 10 ? (const wxValidator *)wxluaT_getuserdatatype(L, 10, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 10 ? (const wxValidator *)wxluaT_getuserdatatype(L, 10, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxSL_HORIZONTAL
-    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : wxSL_HORIZONTAL);
+    long style = (argCount >= 9 ? (long)wxlua_getnumbertype(L, 9) : (long)wxSL_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint point = wxDefaultPosition
-    const wxPoint * point = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * point = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int maxValue
     int maxValue = (int)wxlua_getnumbertype(L, 6);
     // int minValue
@@ -11509,15 +11509,15 @@ static int LUACALL wxLua_wxSlider_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSlider"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxSlider")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxSlider")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 9 ? (const wxValidator *)wxluaT_getuserdatatype(L, 9, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxSL_HORIZONTAL
-    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : wxSL_HORIZONTAL);
+    long style = (argCount >= 8 ? (long)wxlua_getnumbertype(L, 8) : (long)wxSL_HORIZONTAL);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 7 ? (const wxSize *)wxluaT_getuserdatatype(L, 7, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint point = wxDefaultPosition
-    const wxPoint * point = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * point = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // int maxValue
     int maxValue = (int)wxlua_getnumbertype(L, 5);
     // int minValue
@@ -11656,15 +11656,15 @@ static int LUACALL wxLua_wxSpinButton_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinButton"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxSpinButton")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxSpinButton")));
     // long style = wxSP_VERTICAL | wxSP_ARROW_KEYS
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxSP_VERTICAL | wxSP_ARROW_KEYS);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxSP_VERTICAL | wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -11796,15 +11796,15 @@ static int LUACALL wxLua_wxSpinButton_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinButton"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxSpinButton")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxSpinButton")));
     // long style = wxSP_VERTICAL | wxSP_ARROW_KEYS
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxSP_VERTICAL | wxSP_ARROW_KEYS);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxSP_VERTICAL | wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -11941,9 +11941,9 @@ static int LUACALL wxLua_wxSpinEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxSpinEvent* returns = new wxSpinEvent(commandType, id);
     // add to tracked memory list
@@ -11996,23 +11996,23 @@ static int LUACALL wxLua_wxSpinCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinCtrl"
-    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : wxString(wxT("wxSpinCtrl")));
+    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : (const wxString)wxString(wxT("wxSpinCtrl")));
     // int initial = 0
-    int initial = (argCount >= 10 ? (int)wxlua_getnumbertype(L, 10) : 0);
+    int initial = (argCount >= 10 ? (int)wxlua_getnumbertype(L, 10) : (int)0);
     // int max = 100
-    int max = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : 100);
+    int max = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : (int)100);
     // int min = 0
-    int min = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int min = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // long style = wxSP_ARROW_KEYS
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxSP_ARROW_KEYS);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -12227,23 +12227,23 @@ static int LUACALL wxLua_wxSpinCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinCtrl"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxSpinCtrl")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxSpinCtrl")));
     // int initial = 0
-    int initial = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : 0);
+    int initial = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : (int)0);
     // int max = 100
-    int max = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 100);
+    int max = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)100);
     // int min = 0
-    int min = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int min = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // long style = wxSP_ARROW_KEYS
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxSP_ARROW_KEYS);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -12396,11 +12396,11 @@ static int LUACALL wxLua_wxSpinDoubleEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double value = 0
-    double value = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 0);
+    double value = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)0);
     // int winid = 0
-    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int winid = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxSpinDoubleEvent* returns = new wxSpinDoubleEvent(commandType, winid, value);
     // add to tracked memory list
@@ -12453,25 +12453,25 @@ static int LUACALL wxLua_wxSpinCtrlDouble_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinCtrlDouble"
-    const wxString name = (argCount >= 12 ? wxlua_getwxStringtype(L, 12) : wxString(wxT("wxSpinCtrlDouble")));
+    const wxString name = (argCount >= 12 ? wxlua_getwxStringtype(L, 12) : (const wxString)wxString(wxT("wxSpinCtrlDouble")));
     // double inc = 1
-    double inc = (argCount >= 11 ? (double)wxlua_getnumbertype(L, 11) : 1);
+    double inc = (argCount >= 11 ? (double)wxlua_getnumbertype(L, 11) : (double)1);
     // double initial = 0
-    double initial = (argCount >= 10 ? (double)wxlua_getnumbertype(L, 10) : 0);
+    double initial = (argCount >= 10 ? (double)wxlua_getnumbertype(L, 10) : (double)0);
     // double max = 100
-    double max = (argCount >= 9 ? (double)wxlua_getnumbertype(L, 9) : 100);
+    double max = (argCount >= 9 ? (double)wxlua_getnumbertype(L, 9) : (double)100);
     // double min = 0
-    double min = (argCount >= 8 ? (double)wxlua_getnumbertype(L, 8) : 0);
+    double min = (argCount >= 8 ? (double)wxlua_getnumbertype(L, 8) : (double)0);
     // long style = wxSP_ARROW_KEYS
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxSP_ARROW_KEYS);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    wxWindowID id = (argCount >= 3 ? (wxWindowID)wxlua_getnumbertype(L, 3) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -12667,25 +12667,25 @@ static int LUACALL wxLua_wxSpinCtrlDouble_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxSpinCtrlDouble"
-    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : wxString(wxT("wxSpinCtrlDouble")));
+    const wxString name = (argCount >= 11 ? wxlua_getwxStringtype(L, 11) : (const wxString)wxString(wxT("wxSpinCtrlDouble")));
     // double inc = 1
-    double inc = (argCount >= 10 ? (double)wxlua_getnumbertype(L, 10) : 1);
+    double inc = (argCount >= 10 ? (double)wxlua_getnumbertype(L, 10) : (double)1);
     // double initial = 0
-    double initial = (argCount >= 9 ? (double)wxlua_getnumbertype(L, 9) : 0);
+    double initial = (argCount >= 9 ? (double)wxlua_getnumbertype(L, 9) : (double)0);
     // double max = 100
-    double max = (argCount >= 8 ? (double)wxlua_getnumbertype(L, 8) : 100);
+    double max = (argCount >= 8 ? (double)wxlua_getnumbertype(L, 8) : (double)100);
     // double min = 0
-    double min = (argCount >= 7 ? (double)wxlua_getnumbertype(L, 7) : 0);
+    double min = (argCount >= 7 ? (double)wxlua_getnumbertype(L, 7) : (double)0);
     // long style = wxSP_ARROW_KEYS
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxSP_ARROW_KEYS);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxSP_ARROW_KEYS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id = wxID_ANY
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -13379,7 +13379,7 @@ static int LUACALL wxLua_wxTextEntry_SetMargins1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCoord top = -1
-    wxCoord top = (argCount >= 3 ? (wxCoord)wxlua_getnumbertype(L, 3) : -1);
+    wxCoord top = (argCount >= 3 ? (wxCoord)wxlua_getnumbertype(L, 3) : (wxCoord)-1);
     // wxCoord left
     wxCoord left = (wxCoord)wxlua_getnumbertype(L, 2);
     // get this
@@ -13835,7 +13835,7 @@ static int LUACALL wxLua_wxTextAreaBase_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int fileType = wxTEXT_TYPE_ANY
-    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxTEXT_TYPE_ANY);
+    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxTEXT_TYPE_ANY);
     // const wxString file
     const wxString file = wxlua_getwxStringtype(L, 2);
     // get this
@@ -13922,9 +13922,9 @@ static int LUACALL wxLua_wxTextAreaBase_SaveFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int fileType = wxTEXT_TYPE_ANY
-    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxTEXT_TYPE_ANY);
+    int fileType = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxTEXT_TYPE_ANY);
     // const wxString file = wxEmptyString
-    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxTextAreaBase * self = (wxTextAreaBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextAreaBase);
     // call SaveFile
@@ -14366,17 +14366,17 @@ static int LUACALL wxLua_wxTextCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxTextCtrl"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxTextCtrl")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxTextCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = ""
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -15171,17 +15171,17 @@ static int LUACALL wxLua_wxTextCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxTextCtrl"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxTextCtrl")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxTextCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = ""
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -15378,7 +15378,7 @@ static int LUACALL wxLua_wxTextAttr_Apply(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxTextAttr compareWith = NULL
-    const wxTextAttr * compareWith = (argCount >= 3 ? (const wxTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttr) : NULL);
+    const wxTextAttr * compareWith = (argCount >= 3 ? (const wxTextAttr *)wxluaT_getuserdatatype(L, 3, wxluatype_wxTextAttr) : (const wxTextAttr *)NULL);
     // const wxTextAttr style
     const wxTextAttr * style = (const wxTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttr);
     // get this
@@ -15477,7 +15477,7 @@ static int LUACALL wxLua_wxTextAttr_EqPartial(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool weakTest = true
-    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool weakTest = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTextAttr attr
     const wxTextAttr * attr = (const wxTextAttr *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTextAttr);
     // get this
@@ -15711,7 +15711,7 @@ static int LUACALL wxLua_wxTextAttr_GetFontAttributes(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxTEXT_ATTR_FONT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxTEXT_ATTR_FONT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxTEXT_ATTR_FONT);
     // const wxFont font
     const wxFont * font = (const wxFont *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFont);
     // get this
@@ -17070,7 +17070,7 @@ static int LUACALL wxLua_wxTextAttr_SetFont(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long flags = wxTEXT_ATTR_FONT
-    long flags = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : wxTEXT_ATTR_FONT);
+    long flags = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)wxTEXT_ATTR_FONT);
     // const wxFont font
     const wxFont * font = (const wxFont *)wxluaT_getuserdatatype(L, 2, wxluatype_wxFont);
     // get this
@@ -17273,7 +17273,7 @@ static int LUACALL wxLua_wxTextAttr_SetLeftIndent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int subIndent = 0
-    int subIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int subIndent = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int indent
     int indent = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -17343,7 +17343,7 @@ static int LUACALL wxLua_wxTextAttr_SetPageBreak(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool pageBreak = true
-    bool pageBreak = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool pageBreak = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxTextAttr * self = (wxTextAttr *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTextAttr);
     // call SetPageBreak
@@ -17566,13 +17566,13 @@ static int LUACALL wxLua_wxTextAttr_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTextAttrAlignment alignment = wxTEXT_ALIGNMENT_DEFAULT
-    wxTextAttrAlignment alignment = (argCount >= 4 ? (wxTextAttrAlignment)wxlua_getenumtype(L, 4) : wxTEXT_ALIGNMENT_DEFAULT);
+    wxTextAttrAlignment alignment = (argCount >= 4 ? (wxTextAttrAlignment)wxlua_getenumtype(L, 4) : (wxTextAttrAlignment)wxTEXT_ALIGNMENT_DEFAULT);
     // const wxFont font = wxNullFont
-    const wxFont * font = (argCount >= 3 ? (const wxFont *)wxluaT_getuserdatatype(L, 3, wxluatype_wxFont) : &wxNullFont);
+    const wxFont * font = (argCount >= 3 ? (const wxFont *)wxluaT_getuserdatatype(L, 3, wxluatype_wxFont) : (const wxFont *)&wxNullFont);
     // const wxColour colBack = wxNullColour
-    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colBack = (argCount >= 2 ? (const wxColour *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // const wxColour colText = wxNullColour
-    const wxColour * colText = (argCount >= 1 ? (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * colText = (argCount >= 1 ? (const wxColour *)wxluaT_getuserdatatype(L, 1, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // call constructor
     wxTextAttr* returns = new wxTextAttr(*colText, *colBack, *font, alignment);
     // add to tracked memory list
@@ -18029,11 +18029,11 @@ static int LUACALL wxLua_wxTreeCtrl_AddRoot(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLuaTreeItemData data = NULL
-    wxLuaTreeItemData * data = (argCount >= 5 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxLuaTreeItemData) : NULL);
+    wxLuaTreeItemData * data = (argCount >= 5 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 5, wxluatype_wxLuaTreeItemData) : (wxLuaTreeItemData *)NULL);
     // int selImage = -1
-    int selImage = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int selImage = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // int image = -1
-    int image = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int image = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     if (wxluaO_isgcobject(L, data)) wxluaO_undeletegcobject(L, data);
@@ -18059,11 +18059,11 @@ static int LUACALL wxLua_wxTreeCtrl_AppendItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLuaTreeItemData data = NULL
-    wxLuaTreeItemData * data = (argCount >= 6 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxLuaTreeItemData) : NULL);
+    wxLuaTreeItemData * data = (argCount >= 6 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxLuaTreeItemData) : (wxLuaTreeItemData *)NULL);
     // int selImage = -1
-    int selImage = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int selImage = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int image = -1
-    int image = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int image = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxTreeItemId parent
@@ -18210,15 +18210,15 @@ static int LUACALL wxLua_wxTreeCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxTreeCtrl"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxTreeCtrl")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxTreeCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxTR_HAS_BUTTONS
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxTR_HAS_BUTTONS);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxTR_HAS_BUTTONS);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -18313,7 +18313,7 @@ static int LUACALL wxLua_wxTreeCtrl_EnableBellOnNoMatch(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool on = true
-    bool on = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool on = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxTreeCtrl * self = (wxTreeCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxTreeCtrl);
     // call EnableBellOnNoMatch
@@ -18334,7 +18334,7 @@ static int LUACALL wxLua_wxTreeCtrl_EndEditLabel(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool discardChanges = false
-    bool discardChanges = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool discardChanges = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -18420,7 +18420,7 @@ static int LUACALL wxLua_wxTreeCtrl_GetBoundingRect(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool textOnly = false
-    bool textOnly = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool textOnly = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // wxRect rect
     wxRect * rect = (wxRect *)wxluaT_getuserdatatype(L, 3, wxluatype_wxRect);
     // const wxTreeItemId item
@@ -18446,7 +18446,7 @@ static int LUACALL wxLua_wxTreeCtrl_GetChildrenCount(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursively = true
-    bool recursively = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool recursively = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -18700,7 +18700,7 @@ static int LUACALL wxLua_wxTreeCtrl_GetItemImage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTreeItemIcon which = wxTreeItemIcon_Normal
-    wxTreeItemIcon which = (argCount >= 3 ? (wxTreeItemIcon)wxlua_getenumtype(L, 3) : wxTreeItemIcon_Normal);
+    wxTreeItemIcon which = (argCount >= 3 ? (wxTreeItemIcon)wxlua_getenumtype(L, 3) : (wxTreeItemIcon)wxTreeItemIcon_Normal);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -19115,11 +19115,11 @@ static int LUACALL wxLua_wxTreeCtrl_InsertItem1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLuaTreeItemData data = NULL
-    wxLuaTreeItemData * data = (argCount >= 7 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxLuaTreeItemData) : NULL);
+    wxLuaTreeItemData * data = (argCount >= 7 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxLuaTreeItemData) : (wxLuaTreeItemData *)NULL);
     // int selImage = -1
-    int selImage = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int selImage = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int image = -1
-    int image = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int image = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // size_t before
@@ -19149,11 +19149,11 @@ static int LUACALL wxLua_wxTreeCtrl_InsertItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLuaTreeItemData data = NULL
-    wxLuaTreeItemData * data = (argCount >= 7 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxLuaTreeItemData) : NULL);
+    wxLuaTreeItemData * data = (argCount >= 7 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxLuaTreeItemData) : (wxLuaTreeItemData *)NULL);
     // int selImage = -1
-    int selImage = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int selImage = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int image = -1
-    int image = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int image = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // const wxTreeItemId previous
@@ -19289,11 +19289,11 @@ static int LUACALL wxLua_wxTreeCtrl_PrependItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxLuaTreeItemData data = NULL
-    wxLuaTreeItemData * data = (argCount >= 6 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxLuaTreeItemData) : NULL);
+    wxLuaTreeItemData * data = (argCount >= 6 ? (wxLuaTreeItemData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxLuaTreeItemData) : (wxLuaTreeItemData *)NULL);
     // int selImage = -1
-    int selImage = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int selImage = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int image = -1
-    int image = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int image = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // const wxTreeItemId parent
@@ -19357,7 +19357,7 @@ static int LUACALL wxLua_wxTreeCtrl_SelectItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool select = true
-    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool select = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -19475,7 +19475,7 @@ static int LUACALL wxLua_wxTreeCtrl_SetItemBold(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bold = true
-    bool bold = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool bold = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -19514,7 +19514,7 @@ static int LUACALL wxLua_wxTreeCtrl_SetItemDropHighlight(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool highlight = true
-    bool highlight = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool highlight = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -19556,7 +19556,7 @@ static int LUACALL wxLua_wxTreeCtrl_SetItemHasChildren(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool hasChildren = true
-    bool hasChildren = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool hasChildren = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxTreeItemId item
     const wxTreeItemId * item = (const wxTreeItemId *)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeItemId);
     // get this
@@ -19576,7 +19576,7 @@ static int LUACALL wxLua_wxTreeCtrl_SetItemImage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxTreeItemIcon which = wxTreeItemIcon_Normal
-    wxTreeItemIcon which = (argCount >= 4 ? (wxTreeItemIcon)wxlua_getenumtype(L, 4) : wxTreeItemIcon_Normal);
+    wxTreeItemIcon which = (argCount >= 4 ? (wxTreeItemIcon)wxlua_getenumtype(L, 4) : (wxTreeItemIcon)wxTreeItemIcon_Normal);
     // int image
     int image = (int)wxlua_getnumbertype(L, 3);
     // const wxTreeItemId item
@@ -19822,15 +19822,15 @@ static int LUACALL wxLua_wxTreeCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxTreeCtrl"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxTreeCtrl")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxTreeCtrl")));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 6 ? (const wxValidator *)wxluaT_getuserdatatype(L, 6, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = wxTR_DEFAULT_STYLE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxTR_DEFAULT_STYLE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxTR_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -20649,9 +20649,9 @@ static int LUACALL wxLua_wxTreeEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxTreeEvent* returns = new wxTreeEvent(commandType, id);
     // add to tracked memory list
@@ -20729,21 +20729,21 @@ static int LUACALL wxLua_wxGenericDirCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxGenericDirCtrl"
-    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : wxString(wxT("wxGenericDirCtrl")));
+    const wxString name = (argCount >= 10 ? wxlua_getwxStringtype(L, 10) : (const wxString)wxString(wxT("wxGenericDirCtrl")));
     // int defaultFilter = 0
-    int defaultFilter = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : 0);
+    int defaultFilter = (argCount >= 9 ? (int)wxlua_getnumbertype(L, 9) : (int)0);
     // const wxString filter = ""
-    const wxString filter = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxEmptyString));
+    const wxString filter = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxEmptyString));
     // long style = wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString dir = wxDirDialogDefaultFolderStr
-    const wxString dir = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxDirDialogDefaultFolderStr));
+    const wxString dir = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxDirDialogDefaultFolderStr));
     // const wxWindowID id = wxID_ANY
-    const wxWindowID id = (argCount >= 3 ? (const wxWindowID)wxlua_getnumbertype(L, 3) : wxID_ANY);
+    const wxWindowID id = (argCount >= 3 ? (const wxWindowID)wxlua_getnumbertype(L, 3) : (const wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -21028,21 +21028,21 @@ static int LUACALL wxLua_wxGenericDirCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxGenericDirCtrl"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxGenericDirCtrl")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxGenericDirCtrl")));
     // int defaultFilter = 0
-    int defaultFilter = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : 0);
+    int defaultFilter = (argCount >= 8 ? (int)wxlua_getnumbertype(L, 8) : (int)0);
     // const wxString filter = ""
-    const wxString filter = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxEmptyString));
+    const wxString filter = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxEmptyString));
     // long style = wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxDIRCTRL_3D_INTERNAL | wxSUNKEN_BORDER);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString dir = wxDirDialogDefaultFolderStr
-    const wxString dir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxDirDialogDefaultFolderStr));
+    const wxString dir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxDirDialogDefaultFolderStr));
     // const wxWindowID id = wxID_ANY
-    const wxWindowID id = (argCount >= 2 ? (const wxWindowID)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    const wxWindowID id = (argCount >= 2 ? (const wxWindowID)wxlua_getnumbertype(L, 2) : (const wxWindowID)wxID_ANY);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -21156,7 +21156,7 @@ static int LUACALL wxLua_wxInfoBar_AddButton(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString label = wxEmptyString
-    const wxString label = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString label = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID btnid
     wxWindowID btnid = (wxWindowID)wxlua_getnumbertype(L, 2);
     // get this
@@ -21226,7 +21226,7 @@ static int LUACALL wxLua_wxInfoBar_ShowMessage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxICON_INFORMATION
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxICON_INFORMATION);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxICON_INFORMATION);
     // const wxString msg
     const wxString msg = wxlua_getwxStringtype(L, 2);
     // get this
@@ -21445,11 +21445,11 @@ static int LUACALL wxLua_wxTreeListCtrl_AppendColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxCOL_RESIZABLE
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxCOL_RESIZABLE);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxCOL_RESIZABLE);
     // wxAlignment align = wxALIGN_LEFT
-    wxAlignment align = (argCount >= 4 ? (wxAlignment)wxlua_getenumtype(L, 4) : wxALIGN_LEFT);
+    wxAlignment align = (argCount >= 4 ? (wxAlignment)wxlua_getenumtype(L, 4) : (wxAlignment)wxALIGN_LEFT);
     // int width = wxCOL_WIDTH_AUTOSIZE
-    int width = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxCOL_WIDTH_AUTOSIZE);
+    int width = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxCOL_WIDTH_AUTOSIZE);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 2);
     // get this
@@ -21479,11 +21479,11 @@ static int LUACALL wxLua_wxTreeListCtrl_AppendItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : (wxClientData *)NULL);
     // int imageOpened = wxTreeListCtrl::NO_IMAGE
-    int imageOpened = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTreeListCtrl::NO_IMAGE);
+    int imageOpened = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTreeListCtrl::NO_IMAGE);
     // int imageClosed = wxTreeListCtrl::NO_IMAGE
-    int imageClosed = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxTreeListCtrl::NO_IMAGE);
+    int imageClosed = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxTreeListCtrl::NO_IMAGE);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // wxTreeListItem parent
@@ -21554,7 +21554,7 @@ static int LUACALL wxLua_wxTreeListCtrl_CheckItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCheckBoxState state = wxCHK_CHECKED
-    wxCheckBoxState state = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : wxCHK_CHECKED);
+    wxCheckBoxState state = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : (wxCheckBoxState)wxCHK_CHECKED);
     // wxTreeListItem item
     wxTreeListItem item = *(wxTreeListItem*)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeListItem);
     // get this
@@ -21574,7 +21574,7 @@ static int LUACALL wxLua_wxTreeListCtrl_CheckItemRecursively(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxCheckBoxState state = wxCHK_CHECKED
-    wxCheckBoxState state = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : wxCHK_CHECKED);
+    wxCheckBoxState state = (argCount >= 3 ? (wxCheckBoxState)wxlua_getenumtype(L, 3) : (wxCheckBoxState)wxCHK_CHECKED);
     // wxTreeListItem item
     wxTreeListItem item = *(wxTreeListItem*)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeListItem);
     // get this
@@ -21628,13 +21628,13 @@ static int LUACALL wxLua_wxTreeListCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxTreeListCtrlNameStr
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxTreeListCtrlNameStr));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxTreeListCtrlNameStr));
     // long style = wxTL_DEFAULT_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxTL_DEFAULT_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxTL_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -21903,7 +21903,7 @@ static int LUACALL wxLua_wxTreeListCtrl_GetItemText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned int col = 0
-    unsigned int col = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : 0);
+    unsigned int col = (argCount >= 3 ? (unsigned int)wxlua_getuintegertype(L, 3) : (unsigned int)0);
     // wxTreeListItem item
     wxTreeListItem item = *(wxTreeListItem*)wxluaT_getuserdatatype(L, 2, wxluatype_wxTreeListItem);
     // get this
@@ -22033,7 +22033,7 @@ static int LUACALL wxLua_wxTreeListCtrl_GetSortColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool ascendingOrder = NULL
-    bool * ascendingOrder = (argCount >= 3 ? (bool *)wxlua_touserdata(L, 3) : NULL);
+    bool * ascendingOrder = (argCount >= 3 ? (bool *)wxlua_touserdata(L, 3) : (bool *)NULL);
     // unsigned int col
     unsigned int * col = (unsigned int *)wxlua_touserdata(L, 2);
     // get this
@@ -22071,11 +22071,11 @@ static int LUACALL wxLua_wxTreeListCtrl_InsertItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 7 ? (wxClientData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 7 ? (wxClientData *)wxluaT_getuserdatatype(L, 7, wxluatype_wxClientData) : (wxClientData *)NULL);
     // int imageOpened = wxTreeListCtrl::NO_IMAGE
-    int imageOpened = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : wxTreeListCtrl::NO_IMAGE);
+    int imageOpened = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)wxTreeListCtrl::NO_IMAGE);
     // int imageClosed = wxTreeListCtrl::NO_IMAGE
-    int imageClosed = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTreeListCtrl::NO_IMAGE);
+    int imageClosed = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTreeListCtrl::NO_IMAGE);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // wxTreeListItem previous
@@ -22140,11 +22140,11 @@ static int LUACALL wxLua_wxTreeListCtrl_PrependItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClientData data = NULL
-    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : NULL);
+    wxClientData * data = (argCount >= 6 ? (wxClientData *)wxluaT_getuserdatatype(L, 6, wxluatype_wxClientData) : (wxClientData *)NULL);
     // int imageOpened = wxTreeListCtrl::NO_IMAGE
-    int imageOpened = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxTreeListCtrl::NO_IMAGE);
+    int imageOpened = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxTreeListCtrl::NO_IMAGE);
     // int imageClosed = wxTreeListCtrl::NO_IMAGE
-    int imageClosed = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxTreeListCtrl::NO_IMAGE);
+    int imageClosed = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxTreeListCtrl::NO_IMAGE);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 3);
     // wxTreeListItem parent
@@ -22257,7 +22257,7 @@ static int LUACALL wxLua_wxTreeListCtrl_SetItemImage(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int opened = wxTreeListCtrl::NO_IMAGE
-    int opened = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxTreeListCtrl::NO_IMAGE);
+    int opened = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxTreeListCtrl::NO_IMAGE);
     // int closed
     int closed = (int)wxlua_getnumbertype(L, 3);
     // wxTreeListItem item
@@ -22317,7 +22317,7 @@ static int LUACALL wxLua_wxTreeListCtrl_SetSortColumn(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool ascendingOrder = true
-    bool ascendingOrder = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool ascendingOrder = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // unsigned int col
     unsigned int col = (unsigned int)wxlua_getuintegertype(L, 2);
     // get this
@@ -22427,13 +22427,13 @@ static int LUACALL wxLua_wxTreeListCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxTreeListCtrlNameStr
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxTreeListCtrlNameStr));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxTreeListCtrlNameStr));
     // long style = wxTL_DEFAULT_STYLE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxTL_DEFAULT_STYLE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxTL_DEFAULT_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -22734,17 +22734,17 @@ static int LUACALL wxLua_wxSearchCtrl_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxSearchCtrlNameStr
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxSearchCtrlNameStr));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxSearchCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 8 ? (const wxValidator *)wxluaT_getuserdatatype(L, 8, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -22941,17 +22941,17 @@ static int LUACALL wxLua_wxSearchCtrl_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxSearchCtrlNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxSearchCtrlNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxSearchCtrlNameStr));
     // const wxValidator validator = wxDefaultValidator
-    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : &wxDefaultValidator);
+    const wxValidator * validator = (argCount >= 7 ? (const wxValidator *)wxluaT_getuserdatatype(L, 7, wxluatype_wxValidator) : (const wxValidator *)&wxDefaultValidator);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString value = wxEmptyString
-    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent

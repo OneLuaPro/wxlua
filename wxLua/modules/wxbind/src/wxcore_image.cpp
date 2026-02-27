@@ -186,7 +186,7 @@ static int LUACALL wxLua_wxImage_Clear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned char value = 0
-    unsigned char value = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : 0);
+    unsigned char value = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : (unsigned char)0);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call Clear
@@ -248,7 +248,7 @@ static int LUACALL wxLua_wxImage_ConvertAlphaToMask1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned char threshold = wxIMAGE_ALPHA_THRESHOLD
-    unsigned char threshold = (argCount >= 5 ? (unsigned char)wxlua_getuintegertype(L, 5) : wxIMAGE_ALPHA_THRESHOLD);
+    unsigned char threshold = (argCount >= 5 ? (unsigned char)wxlua_getuintegertype(L, 5) : (unsigned char)wxIMAGE_ALPHA_THRESHOLD);
     // unsigned char mb
     unsigned char mb = (unsigned char)wxlua_getuintegertype(L, 4);
     // unsigned char mg
@@ -274,7 +274,7 @@ static int LUACALL wxLua_wxImage_ConvertAlphaToMask(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned char threshold = wxIMAGE_ALPHA_THRESHOLD
-    unsigned char threshold = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : wxIMAGE_ALPHA_THRESHOLD);
+    unsigned char threshold = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : (unsigned char)wxIMAGE_ALPHA_THRESHOLD);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call ConvertAlphaToMask
@@ -297,7 +297,7 @@ static int LUACALL wxLua_wxImage_ConvertToDisabled(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned char brightness = 255
-    unsigned char brightness = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : 255);
+    unsigned char brightness = (argCount >= 2 ? (unsigned char)wxlua_getuintegertype(L, 2) : (unsigned char)255);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call ConvertToDisabled
@@ -323,11 +323,11 @@ static int LUACALL wxLua_wxImage_ConvertToGreyscale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double lb = 0.114
-    double lb = (argCount >= 4 ? (double)wxlua_getnumbertype(L, 4) : 0.114);
+    double lb = (argCount >= 4 ? (double)wxlua_getnumbertype(L, 4) : (double)0.114);
     // double lg = 0.587
-    double lg = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : 0.587);
+    double lg = (argCount >= 3 ? (double)wxlua_getnumbertype(L, 3) : (double)0.587);
     // double lr = 0.299
-    double lr = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : 0.299);
+    double lr = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : (double)0.299);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call ConvertToGreyscale
@@ -398,7 +398,7 @@ static int LUACALL wxLua_wxImage_Create5(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // unsigned char alpha
     unsigned char * alpha = (unsigned char *)wxlua_getstringtype(L, 4);
     // unsigned char data
@@ -427,7 +427,7 @@ static int LUACALL wxLua_wxImage_Create4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : false);
+    bool static_data = (argCount >= 6 ? wxlua_getbooleantype(L, 6) : (bool)false);
     // unsigned char alpha
     unsigned char * alpha = (unsigned char *)wxlua_getstringtype(L, 5);
     // unsigned char data
@@ -458,7 +458,7 @@ static int LUACALL wxLua_wxImage_Create3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool static_data = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // unsigned char data
     unsigned char * data = (unsigned char *)wxlua_getstringtype(L, 3);
     // const wxSize sz
@@ -485,7 +485,7 @@ static int LUACALL wxLua_wxImage_Create2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // unsigned char data
     unsigned char * data = (unsigned char *)wxlua_getstringtype(L, 4);
     // int height
@@ -514,7 +514,7 @@ static int LUACALL wxLua_wxImage_Create1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool clear = true
-    bool clear = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool clear = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxSize sz
     const wxSize * sz = (const wxSize *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSize);
     // get this
@@ -538,7 +538,7 @@ static int LUACALL wxLua_wxImage_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool clear = true
-    bool clear = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool clear = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // int height
     int height = (int)wxlua_getnumbertype(L, 3);
     // int width
@@ -905,7 +905,7 @@ static int LUACALL wxLua_wxImage_GetImageCount1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxInputStream);
     // call GetImageCount
@@ -935,7 +935,7 @@ static int LUACALL wxLua_wxImage_GetImageCount(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // const wxString filename
     const wxString filename = wxlua_getwxStringtype(L, 1);
     // call GetImageCount
@@ -1433,7 +1433,7 @@ static int LUACALL wxLua_wxImage_IsTransparent(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // unsigned char threshold = 128
-    unsigned char threshold = (argCount >= 4 ? (unsigned char)wxlua_getuintegertype(L, 4) : 128);
+    unsigned char threshold = (argCount >= 4 ? (unsigned char)wxlua_getuintegertype(L, 4) : (unsigned char)128);
     // int y
     int y = (int)wxlua_getnumbertype(L, 3);
     // int x
@@ -1459,7 +1459,7 @@ static int LUACALL wxLua_wxImage_LoadFile3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxString mimetype
     const wxString mimetype = wxlua_getwxStringtype(L, 3);
     // wxInputStream stream
@@ -1485,7 +1485,7 @@ static int LUACALL wxLua_wxImage_LoadFile2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxString mimetype
     const wxString mimetype = wxlua_getwxStringtype(L, 3);
     // const wxString name
@@ -1509,9 +1509,9 @@ static int LUACALL wxLua_wxImage_LoadFile1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 2);
     // get this
@@ -1535,9 +1535,9 @@ static int LUACALL wxLua_wxImage_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int index = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 3 ? (wxBitmapType)wxlua_getenumtype(L, 3) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 2, wxluatype_wxInputStream);
     // get this
@@ -1561,7 +1561,7 @@ static int LUACALL wxLua_wxImage_Mirror(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool horizontally = true
-    bool horizontally = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool horizontally = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call Mirror
@@ -1819,7 +1819,7 @@ static int LUACALL wxLua_wxImage_Rescale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxImageResizeQuality quality = wxIMAGE_QUALITY_NORMAL
-    wxImageResizeQuality quality = (argCount >= 4 ? (wxImageResizeQuality)wxlua_getenumtype(L, 4) : wxIMAGE_QUALITY_NORMAL);
+    wxImageResizeQuality quality = (argCount >= 4 ? (wxImageResizeQuality)wxlua_getenumtype(L, 4) : (wxImageResizeQuality)wxIMAGE_QUALITY_NORMAL);
     // int height
     int height = (int)wxlua_getnumbertype(L, 3);
     // int width
@@ -1846,11 +1846,11 @@ static int LUACALL wxLua_wxImage_Resize(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int blue = -1
-    int blue = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int blue = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int green = -1
-    int green = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int green = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int red = -1
-    int red = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int red = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxPoint pos
     const wxPoint * pos = (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint);
     // const wxSize size
@@ -1874,9 +1874,9 @@ static int LUACALL wxLua_wxImage_Rotate(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxPoint offsetAfterRotation = NULL
-    wxPoint * offsetAfterRotation = (argCount >= 5 ? (wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : NULL);
+    wxPoint * offsetAfterRotation = (argCount >= 5 ? (wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (wxPoint *)NULL);
     // bool interpolating = true
-    bool interpolating = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool interpolating = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // const wxPoint rotationCentre
     const wxPoint * rotationCentre = (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint);
     // double angle
@@ -1927,7 +1927,7 @@ static int LUACALL wxLua_wxImage_Rotate90(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool clockwise = true
-    bool clockwise = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool clockwise = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call Rotate90
@@ -2125,7 +2125,7 @@ static int LUACALL wxLua_wxImage_Scale(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxImageResizeQuality quality = wxIMAGE_QUALITY_NORMAL
-    wxImageResizeQuality quality = (argCount >= 4 ? (wxImageResizeQuality)wxlua_getenumtype(L, 4) : wxIMAGE_QUALITY_NORMAL);
+    wxImageResizeQuality quality = (argCount >= 4 ? (wxImageResizeQuality)wxlua_getenumtype(L, 4) : (wxImageResizeQuality)wxIMAGE_QUALITY_NORMAL);
     // int height
     int height = (int)wxlua_getnumbertype(L, 3);
     // int width
@@ -2201,9 +2201,9 @@ static int LUACALL wxLua_wxImage_SetAlpha(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool static_data = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // unsigned char alpha = NULL
-    unsigned char * alpha = (argCount >= 2 ? (unsigned char *)wxlua_getstringtype(L, 2) : NULL);
+    unsigned char * alpha = (argCount >= 2 ? (unsigned char *)wxlua_getstringtype(L, 2) : (unsigned char *)NULL);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call SetAlpha
@@ -2280,7 +2280,7 @@ static int LUACALL wxLua_wxImage_SetMask(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool hasMask = true
-    bool hasMask = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool hasMask = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxImage * self = (wxImage *)wxluaT_getuserdatatype(L, 1, wxluatype_wxImage);
     // call SetMask
@@ -2493,11 +2493,11 @@ static int LUACALL wxLua_wxImage_Size(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int blue = -1
-    int blue = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : -1);
+    int blue = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)-1);
     // int green = -1
-    int green = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : -1);
+    int green = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)-1);
     // int red = -1
-    int red = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : -1);
+    int red = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)-1);
     // const wxPoint pos
     const wxPoint * pos = (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint);
     // const wxSize size
@@ -2603,7 +2603,7 @@ static int LUACALL wxLua_wxImage_constructor11(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long type = wxBITMAP_TYPE_ANY
-    long type = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : wxBITMAP_TYPE_ANY);
+    long type = (argCount >= 2 ? (long)wxlua_getnumbertype(L, 2) : (long)wxBITMAP_TYPE_ANY);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2646,7 +2646,7 @@ static int LUACALL wxLua_wxImage_constructor9(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const wxString mimetype
     const wxString mimetype = wxlua_getwxStringtype(L, 2);
     // wxInputStream stream
@@ -2670,9 +2670,9 @@ static int LUACALL wxLua_wxImage_constructor8(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 1, wxluatype_wxInputStream);
     // call constructor
@@ -2697,7 +2697,7 @@ static int LUACALL wxLua_wxImage_constructor7(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const wxString mimetype
     const wxString mimetype = wxlua_getwxStringtype(L, 2);
     // const wxString name
@@ -2721,9 +2721,9 @@ static int LUACALL wxLua_wxImage_constructor6(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = -1
-    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int index = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // wxBitmapType type = wxBITMAP_TYPE_ANY
-    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : wxBITMAP_TYPE_ANY);
+    wxBitmapType type = (argCount >= 2 ? (wxBitmapType)wxlua_getenumtype(L, 2) : (wxBitmapType)wxBITMAP_TYPE_ANY);
     // const wxString name
     const wxString name = wxlua_getwxStringtype(L, 1);
     // call constructor
@@ -2748,7 +2748,7 @@ static int LUACALL wxLua_wxImage_constructor5(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool static_data = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // unsigned char alpha
     unsigned char * alpha = (unsigned char *)wxlua_getstringtype(L, 3);
     // unsigned char data
@@ -2777,7 +2777,7 @@ static int LUACALL wxLua_wxImage_constructor4(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool static_data = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // unsigned char alpha
     unsigned char * alpha = (unsigned char *)wxlua_getstringtype(L, 4);
     // unsigned char data
@@ -2808,7 +2808,7 @@ static int LUACALL wxLua_wxImage_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool static_data = false
-    bool static_data = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool static_data = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // unsigned char data
     unsigned char * data = (unsigned char *)wxlua_getstringtype(L, 2);
     // const wxSize sz
@@ -2832,7 +2832,7 @@ static int LUACALL wxLua_wxImage_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool clear = true
-    bool clear = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool clear = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // const wxSize sz
     const wxSize * sz = (const wxSize *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSize);
     // call constructor
@@ -2856,7 +2856,7 @@ static int LUACALL wxLua_wxImage_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool clear = true
-    bool clear = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool clear = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // int height
     int height = (int)wxlua_getnumbertype(L, 2);
     // int width
@@ -4112,9 +4112,9 @@ static int LUACALL wxLua_wxImageHandler_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int index = 0
-    int index = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int index = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // bool verbose = true
-    bool verbose = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool verbose = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // wxInputStream stream
     wxInputStream * stream = (wxInputStream *)wxluaT_getuserdatatype(L, 3, wxluatype_wxInputStream);
     // wxImage image
@@ -4964,9 +4964,9 @@ static int LUACALL wxLua_wxArtProvider_GetBitmap(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxString client = wxART_OTHER
-    const wxString client = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxART_OTHER));
+    const wxString client = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxART_OTHER));
     // const wxString id
     const wxString id = wxlua_getwxStringtype(L, 1);
     // call GetBitmap
@@ -4992,9 +4992,9 @@ static int LUACALL wxLua_wxArtProvider_GetIcon(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 3 ? (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxString client = wxART_OTHER
-    const wxString client = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxART_OTHER));
+    const wxString client = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxART_OTHER));
     // const wxString id
     const wxString id = wxlua_getwxStringtype(L, 1);
     // call GetIcon
@@ -5020,7 +5020,7 @@ static int LUACALL wxLua_wxArtProvider_GetSizeHint(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool platform_dependent = false
-    bool platform_dependent = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool platform_dependent = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // const wxString client
     const wxString client = wxlua_getwxStringtype(L, 1);
     // call GetSizeHint

@@ -167,7 +167,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_AddTextRaw(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int length = -1
-    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const char text
     const char * text = wxlua_getstringtype(L, 2);
     // get this
@@ -554,7 +554,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_AppendTextRaw(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int length = -1
-    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const char text
     const char * text = wxlua_getstringtype(L, 2);
     // get this
@@ -1344,7 +1344,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_BraceMatch(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int maxReStyle = 0
-    int maxReStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int maxReStyle = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int pos
     int pos = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -2685,7 +2685,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_FindText(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flags = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 4);
     // int maxPos
@@ -3417,7 +3417,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_GetCurLineRaw(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int linePos = NULL
-    int * linePos = (argCount >= 2 ? (int *)wxlua_touserdata(L, 2) : NULL);
+    int * linePos = (argCount >= 2 ? (int *)wxlua_touserdata(L, 2) : (int *)NULL);
     // get this
     wxStyledTextCtrl * self = (wxStyledTextCtrl *)wxluaT_getuserdatatype(L, 1, wxluatype_wxStyledTextCtrl);
     // call GetCurLineRaw
@@ -5443,7 +5443,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_GetPropertyInt(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int defaultValue = 0
-    int defaultValue = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int defaultValue = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // const wxString key
     const wxString key = wxlua_getwxStringtype(L, 2);
     // get this
@@ -8550,9 +8550,9 @@ static int LUACALL wxLua_wxStyledTextCtrl_MarkerDefine(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxColour background = wxNullColour
-    const wxColour * background = (argCount >= 5 ? (const wxColour *)wxluaT_getuserdatatype(L, 5, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * background = (argCount >= 5 ? (const wxColour *)wxluaT_getuserdatatype(L, 5, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // const wxColour foreground = wxNullColour
-    const wxColour * foreground = (argCount >= 4 ? (const wxColour *)wxluaT_getuserdatatype(L, 4, wxluatype_wxColour) : &wxNullColour);
+    const wxColour * foreground = (argCount >= 4 ? (const wxColour *)wxluaT_getuserdatatype(L, 4, wxluatype_wxColour) : (const wxColour *)&wxNullColour);
     // int markerSymbol
     int markerSymbol = (int)wxlua_getnumbertype(L, 3);
     // int markerNumber
@@ -9773,7 +9773,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_ReplaceTargetRERaw(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int length = -1
-    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const char text
     const char * text = wxlua_getstringtype(L, 2);
     // get this
@@ -9803,7 +9803,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_ReplaceTargetRaw(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int length = -1
-    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : -1);
+    int length = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)-1);
     // const char text
     const char * text = wxlua_getstringtype(L, 2);
     // get this
@@ -10100,9 +10100,9 @@ static int LUACALL wxLua_wxStyledTextCtrl_SendMsg(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long lp = 0
-    long lp = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : 0);
+    long lp = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : (long)0);
     // long wp = 0
-    long wp = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : 0);
+    long wp = (argCount >= 3 ? (long)wxlua_getnumbertype(L, 3) : (long)0);
     // int msg
     int msg = (int)wxlua_getnumbertype(L, 2);
     // get this
@@ -13659,7 +13659,7 @@ static int LUACALL wxLua_wxStyledTextCtrl_StyleSetFontAttr(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFontEncoding encoding = wxFONTENCODING_DEFAULT
-    wxFontEncoding encoding = (argCount >= 8 ? (wxFontEncoding)wxlua_getenumtype(L, 8) : wxFONTENCODING_DEFAULT);
+    wxFontEncoding encoding = (argCount >= 8 ? (wxFontEncoding)wxlua_getenumtype(L, 8) : (wxFontEncoding)wxFONTENCODING_DEFAULT);
     // bool underline
     bool underline = wxlua_getbooleantype(L, 7);
     // bool italic
@@ -14559,13 +14559,13 @@ static int LUACALL wxLua_wxStyledTextCtrl_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxStyledTextCtrl"
-    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxT("wxStyledTextCtrl")));
+    const wxString name = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxT("wxStyledTextCtrl")));
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -17383,9 +17383,9 @@ static int LUACALL wxLua_wxStyledTextEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = 0
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : 0);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)0);
     // call constructor
     wxStyledTextEvent* returns = new wxStyledTextEvent(commandType, id);
     // add to tracked memory list

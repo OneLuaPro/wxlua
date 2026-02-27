@@ -115,15 +115,15 @@ static int LUACALL wxLua_wxWebViewFactory_Create1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxWebViewNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxWebViewNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxWebViewNameStr));
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString url = wxWebViewDefaultURLStr
-    const wxString url = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxWebViewDefaultURLStr));
+    const wxString url = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxWebViewDefaultURLStr));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -384,15 +384,15 @@ static int LUACALL wxLua_wxWebView_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxWebViewNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxWebViewNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxWebViewNameStr));
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString url = wxWebViewDefaultURLStr
-    const wxString url = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxWebViewDefaultURLStr));
+    const wxString url = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxWebViewDefaultURLStr));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 3);
     // wxWindow parent
@@ -446,7 +446,7 @@ static int LUACALL wxLua_wxWebView_EnableContextMenu(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxWebView * self = (wxWebView *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWebView);
     // call EnableContextMenu
@@ -464,7 +464,7 @@ static int LUACALL wxLua_wxWebView_EnableHistory(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxWebView * self = (wxWebView *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWebView);
     // call EnableHistory
@@ -482,7 +482,7 @@ static int LUACALL wxLua_wxWebView_Find(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxWEBVIEW_FIND_DEFAULT
-    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : wxWEBVIEW_FIND_DEFAULT);
+    int flags = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)wxWEBVIEW_FIND_DEFAULT);
     // const wxString text
     const wxString text = wxlua_getwxStringtype(L, 2);
     // get this
@@ -782,17 +782,17 @@ static int LUACALL wxLua_wxWebView_New1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = wxWebViewNameStr
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxWebViewNameStr));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxWebViewNameStr));
     // long style = 0
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : 0);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)0);
     // const wxString backend = wxWebViewBackendDefault
-    const wxString backend = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : wxString(wxWebViewBackendDefault));
+    const wxString backend = (argCount >= 6 ? wxlua_getwxStringtype(L, 6) : (const wxString)wxString(wxWebViewBackendDefault));
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString url = wxWebViewDefaultURLStr
-    const wxString url = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxWebViewDefaultURLStr));
+    const wxString url = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxWebViewDefaultURLStr));
     // wxWindowID id
     wxWindowID id = (wxWindowID)wxlua_getnumbertype(L, 2);
     // wxWindow parent
@@ -816,7 +816,7 @@ static int LUACALL wxLua_wxWebView_New(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString backend = wxWebViewBackendDefault
-    const wxString backend = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxWebViewBackendDefault));
+    const wxString backend = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxWebViewBackendDefault));
     // call New
     wxWebView* returns = (wxWebView*)wxWebView::New(backend);
     // push the result datatype
@@ -876,7 +876,7 @@ static int LUACALL wxLua_wxWebView_Reload(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWebViewReloadFlags flags = wxWEBVIEW_RELOAD_DEFAULT
-    wxWebViewReloadFlags flags = (argCount >= 2 ? (wxWebViewReloadFlags)wxlua_getenumtype(L, 2) : wxWEBVIEW_RELOAD_DEFAULT);
+    wxWebViewReloadFlags flags = (argCount >= 2 ? (wxWebViewReloadFlags)wxlua_getenumtype(L, 2) : (wxWebViewReloadFlags)wxWEBVIEW_RELOAD_DEFAULT);
     // get this
     wxWebView * self = (wxWebView *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWebView);
     // call Reload
@@ -924,7 +924,7 @@ static int LUACALL wxLua_wxWebView_SetEditable(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool enable = true
-    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool enable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxWebView * self = (wxWebView *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWebView);
     // call SetEditable

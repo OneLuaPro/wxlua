@@ -234,7 +234,7 @@ static int LUACALL wxLua_wxClipboard_UsePrimarySelection(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool primary = true
-    bool primary = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool primary = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxClipboard * self = (wxClipboard *)wxluaT_getuserdatatype(L, 1, wxluatype_wxClipboard);
     // call UsePrimarySelection
@@ -328,7 +328,7 @@ static int LUACALL wxLua_wxClipboardLocker_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxClipboard clipboard = NULL
-    wxClipboard * clipboard = (argCount >= 1 ? (wxClipboard *)wxluaT_getuserdatatype(L, 1, wxluatype_wxClipboard) : NULL);
+    wxClipboard * clipboard = (argCount >= 1 ? (wxClipboard *)wxluaT_getuserdatatype(L, 1, wxluatype_wxClipboard) : (wxClipboard *)NULL);
     // call constructor
     wxClipboardLocker* returns = new wxClipboardLocker(clipboard);
     // add to tracked memory list
@@ -382,9 +382,9 @@ static int LUACALL wxLua_wxClipboardTextEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindowID winid = 0
-    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : 0);
+    wxWindowID winid = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)0);
     // wxEventType type = wxEVT_NULL
-    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType type = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxClipboardTextEvent* returns = new wxClipboardTextEvent(type, winid);
     // add to tracked memory list
@@ -545,7 +545,7 @@ static int LUACALL wxLua_wxDataFormat_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDataFormatId format = wxDF_INVALID
-    wxDataFormatId format = (argCount >= 1 ? (wxDataFormatId)wxlua_getenumtype(L, 1) : wxDF_INVALID);
+    wxDataFormatId format = (argCount >= 1 ? (wxDataFormatId)wxlua_getenumtype(L, 1) : (wxDataFormatId)wxDF_INVALID);
     // call constructor
     wxDataFormat* returns = new wxDataFormat(format);
     // add to tracked memory list
@@ -715,7 +715,7 @@ static int LUACALL wxLua_wxDataObject_GetFormatCount(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDataObject::Direction dir = wxDataObject::Get
-    wxDataObject::Direction dir = (argCount >= 2 ? (wxDataObject::Direction)wxlua_getenumtype(L, 2) : wxDataObject::Get);
+    wxDataObject::Direction dir = (argCount >= 2 ? (wxDataObject::Direction)wxlua_getenumtype(L, 2) : (wxDataObject::Direction)wxDataObject::Get);
     // get this
     wxDataObject * self = (wxDataObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataObject);
     // call GetFormatCount
@@ -743,7 +743,7 @@ static int LUACALL wxLua_wxDataObject_GetPreferredFormat(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxDataObject::Direction dir = wxDataObject::Get
-    wxDataObject::Direction dir = (argCount >= 2 ? (wxDataObject::Direction)wxlua_getenumtype(L, 2) : wxDataObject::Get);
+    wxDataObject::Direction dir = (argCount >= 2 ? (wxDataObject::Direction)wxlua_getenumtype(L, 2) : (wxDataObject::Direction)wxDataObject::Get);
     // get this
     wxDataObject * self = (wxDataObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataObject);
     // call GetPreferredFormat
@@ -946,7 +946,7 @@ static int LUACALL wxLua_wxDataObjectSimple_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxDataFormat format = wxFormatInvalid
-    const wxDataFormat * format = (argCount >= 1 ? (const wxDataFormat *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataFormat) : &wxFormatInvalid);
+    const wxDataFormat * format = (argCount >= 1 ? (const wxDataFormat *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataFormat) : (const wxDataFormat *)&wxFormatInvalid);
     // call constructor
     wxDataObjectSimple* returns = new wxDataObjectSimple(*format);
     // add to tracked memory list
@@ -1058,7 +1058,7 @@ static int LUACALL wxLua_wxDataObjectComposite_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool preferred = false
-    bool preferred = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool preferred = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxDataObjectSimple dataObject
     wxDataObjectSimple * dataObject = (wxDataObjectSimple *)wxluaT_getuserdatatype(L, 2, wxluatype_wxDataObjectSimple);
     if (wxluaO_isgcobject(L, dataObject)) wxluaO_undeletegcobject(L, dataObject);
@@ -1327,7 +1327,7 @@ static int LUACALL wxLua_wxTextDataObject_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString text = ""
-    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString text = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxTextDataObject* returns = new wxTextDataObject(text);
     // add to tracked memory list
@@ -1423,7 +1423,7 @@ static int LUACALL wxLua_wxBitmapDataObject_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxBitmap bitmap = wxNullBitmap
-    const wxBitmap * bitmap = (argCount >= 1 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 1, wxluatype_wxBitmap) : &wxNullBitmap);
+    const wxBitmap * bitmap = (argCount >= 1 ? (const wxBitmap *)wxluaT_getuserdatatype(L, 1, wxluatype_wxBitmap) : (const wxBitmap *)&wxNullBitmap);
     // call constructor
     wxBitmapDataObject* returns = new wxBitmapDataObject(*bitmap);
     // add to tracked memory list
@@ -1517,7 +1517,7 @@ static int LUACALL wxLua_wxURLDataObject_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString url = ""
-    const wxString url = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString url = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxURLDataObject* returns = new wxURLDataObject(url);
     // add to tracked memory list
@@ -2150,7 +2150,7 @@ static int LUACALL wxLua_wxDropSource_DoDragDrop(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxDrag_CopyOnly
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxDrag_CopyOnly);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxDrag_CopyOnly);
     // get this
     wxDropSource * self = (wxDropSource *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDropSource);
     // call DoDragDrop
@@ -2262,13 +2262,13 @@ static int LUACALL wxLua_wxDropSource_constructor3(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxIcon iconStop = wxNullIcon
-    const wxIcon * iconStop = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconStop = (argCount >= 5 ? (const wxIcon *)wxluaT_getuserdatatype(L, 5, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon iconMove = wxNullIcon
-    const wxIcon * iconMove = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconMove = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon iconCopy = wxNullIcon
-    const wxIcon * iconCopy = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconCopy = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxDataObject data
     wxDataObject * data = (wxDataObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataObject);
     // call constructor
@@ -2293,13 +2293,13 @@ static int LUACALL wxLua_wxDropSource_constructor2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxCursor cursorStop = wxNullCursor
-    const wxCursor * cursorStop = (argCount >= 5 ? (const wxCursor *)wxluaT_getuserdatatype(L, 5, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorStop = (argCount >= 5 ? (const wxCursor *)wxluaT_getuserdatatype(L, 5, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // const wxCursor cursorMove = wxNullCursor
-    const wxCursor * cursorMove = (argCount >= 4 ? (const wxCursor *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorMove = (argCount >= 4 ? (const wxCursor *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // const wxCursor cursorCopy = wxNullCursor
-    const wxCursor * cursorCopy = (argCount >= 3 ? (const wxCursor *)wxluaT_getuserdatatype(L, 3, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorCopy = (argCount >= 3 ? (const wxCursor *)wxluaT_getuserdatatype(L, 3, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxDataObject data
     wxDataObject * data = (wxDataObject *)wxluaT_getuserdatatype(L, 1, wxluatype_wxDataObject);
     // call constructor
@@ -2324,13 +2324,13 @@ static int LUACALL wxLua_wxDropSource_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxIcon iconStop = wxNullIcon
-    const wxIcon * iconStop = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconStop = (argCount >= 4 ? (const wxIcon *)wxluaT_getuserdatatype(L, 4, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon iconMove = wxNullIcon
-    const wxIcon * iconMove = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconMove = (argCount >= 3 ? (const wxIcon *)wxluaT_getuserdatatype(L, 3, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // const wxIcon iconCopy = wxNullIcon
-    const wxIcon * iconCopy = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : &wxNullIcon);
+    const wxIcon * iconCopy = (argCount >= 2 ? (const wxIcon *)wxluaT_getuserdatatype(L, 2, wxluatype_wxIcon) : (const wxIcon *)&wxNullIcon);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxDropSource* returns = new wxDropSource(win, *iconCopy, *iconMove, *iconStop);
     // add to tracked memory list
@@ -2353,13 +2353,13 @@ static int LUACALL wxLua_wxDropSource_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxCursor cursorStop = wxNullCursor
-    const wxCursor * cursorStop = (argCount >= 4 ? (const wxCursor *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorStop = (argCount >= 4 ? (const wxCursor *)wxluaT_getuserdatatype(L, 4, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // const wxCursor cursorMove = wxNullCursor
-    const wxCursor * cursorMove = (argCount >= 3 ? (const wxCursor *)wxluaT_getuserdatatype(L, 3, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorMove = (argCount >= 3 ? (const wxCursor *)wxluaT_getuserdatatype(L, 3, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // const wxCursor cursorCopy = wxNullCursor
-    const wxCursor * cursorCopy = (argCount >= 2 ? (const wxCursor *)wxluaT_getuserdatatype(L, 2, wxluatype_wxCursor) : &wxNullCursor);
+    const wxCursor * cursorCopy = (argCount >= 2 ? (const wxCursor *)wxluaT_getuserdatatype(L, 2, wxluatype_wxCursor) : (const wxCursor *)&wxNullCursor);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxDropSource* returns = new wxDropSource(win, *cursorCopy, *cursorMove, *cursorStop);
     // add to tracked memory list
@@ -2604,9 +2604,9 @@ static int LUACALL wxLua_wxMetafile_SetClipboard(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int height = 0
-    int height = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int height = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int width = 0
-    int width = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int width = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // get this
     wxMetafile * self = (wxMetafile *)wxluaT_getuserdatatype(L, 1, wxluatype_wxMetafile);
     // call SetClipboard
@@ -2629,7 +2629,7 @@ static int LUACALL wxLua_wxMetafile_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filename = ""
-    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxMetafile* returns = new wxMetafile(filename);
     // add to tracked memory list
@@ -2709,7 +2709,7 @@ static int LUACALL wxLua_wxMetafileDC_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString filename = ""
-    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString filename = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxMetafileDC* returns = new wxMetafileDC(filename);
     // add to tracked memory list

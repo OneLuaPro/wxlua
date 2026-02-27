@@ -177,7 +177,7 @@ static int LUACALL wxLua_wxLogWindow_Show(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool show = true
-    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool show = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxLogWindow * self = (wxLogWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxLogWindow);
     // call Show
@@ -198,9 +198,9 @@ static int LUACALL wxLua_wxLogWindow_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bPassToOld = true
-    bool bPassToOld = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : true);
+    bool bPassToOld = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)true);
     // bool bShow = true
-    bool bShow = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool bShow = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString szTitle
     const wxString szTitle = wxlua_getwxStringtype(L, 2);
     // wxWindow pParent
@@ -401,7 +401,7 @@ static int LUACALL wxLua_wxSystemSettings_GetMetric(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)NULL);
     // wxSystemMetric index
     wxSystemMetric index = (wxSystemMetric)wxlua_getenumtype(L, 1);
     // call GetMetric
@@ -555,7 +555,7 @@ static int LUACALL wxLua_wxValidator_SetBellOnError(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool doIt = true
-    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool doIt = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call SetBellOnError
     wxValidator::SetBellOnError(doIt);
 

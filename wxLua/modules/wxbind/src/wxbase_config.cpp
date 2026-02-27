@@ -79,7 +79,7 @@ static int LUACALL wxLua_wxConfigBase_DeleteEntry(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bDeleteGroupIfEmpty = true
-    bool bDeleteGroupIfEmpty = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool bDeleteGroupIfEmpty = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // const wxString key
     const wxString key = wxlua_getwxStringtype(L, 2);
     // get this
@@ -148,7 +148,7 @@ static int LUACALL wxLua_wxConfigBase_Flush(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bCurrentOnly = false
-    bool bCurrentOnly = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool bCurrentOnly = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxConfigBase * self = (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase);
     // call Flush
@@ -168,7 +168,7 @@ static int LUACALL wxLua_wxConfigBase_Get(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool CreateOnDemand = true
-    bool CreateOnDemand = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : true);
+    bool CreateOnDemand = (argCount >= 1 ? wxlua_getbooleantype(L, 1) : (bool)true);
     // call Get
     wxConfigBase* returns = (wxConfigBase*)wxConfigBase::Get(CreateOnDemand);
     // push the result datatype
@@ -332,7 +332,7 @@ static int LUACALL wxLua_wxConfigBase_GetNumberOfEntries(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bRecursive = false
-    bool bRecursive = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool bRecursive = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxConfigBase * self = (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase);
     // call GetNumberOfEntries
@@ -360,7 +360,7 @@ static int LUACALL wxLua_wxConfigBase_GetNumberOfGroups(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bRecursive = false
-    bool bRecursive = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool bRecursive = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxConfigBase * self = (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase);
     // call GetNumberOfGroups
@@ -583,7 +583,7 @@ static int LUACALL wxLua_wxConfigBase_Set(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxConfigBase pConfig = NULL
-    wxConfigBase * pConfig = (argCount >= 1 ? (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase) : NULL);
+    wxConfigBase * pConfig = (argCount >= 1 ? (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase) : (wxConfigBase *)NULL);
     if (wxluaO_isgcobject(L, pConfig)) wxluaO_undeletegcobject(L, pConfig);
     // call Set
     wxConfigBase* returns = (wxConfigBase*)wxConfigBase::Set(pConfig);
@@ -603,7 +603,7 @@ static int LUACALL wxLua_wxConfigBase_SetExpandEnvVars(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bDoIt = true
-    bool bDoIt = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool bDoIt = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxConfigBase * self = (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase);
     // call SetExpandEnvVars
@@ -637,7 +637,7 @@ static int LUACALL wxLua_wxConfigBase_SetRecordDefaults(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool bDoIt = true
-    bool bDoIt = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool bDoIt = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxConfigBase * self = (wxConfigBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxConfigBase);
     // call SetRecordDefaults
@@ -818,15 +818,15 @@ static int LUACALL wxLua_wxConfig_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = 0
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : 0);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)0);
     // const wxString globalFilename = ""
-    const wxString globalFilename = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString globalFilename = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString localFilename = ""
-    const wxString localFilename = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString localFilename = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString vendorName = ""
-    const wxString vendorName = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString vendorName = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString appName = ""
-    const wxString appName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString appName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxConfig* returns = new wxConfig(appName, vendorName, localFilename, globalFilename, style);
     // add to tracked memory list
@@ -947,7 +947,7 @@ static int LUACALL wxLua_wxFileConfig_GetLocalFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = 0
-    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString basename
     const wxString basename = wxlua_getwxStringtype(L, 1);
     // call GetLocalFile
@@ -972,7 +972,7 @@ static int LUACALL wxLua_wxFileConfig_GetLocalFileName(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = 0
-    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // const wxString szFile
     const wxString szFile = wxlua_getwxStringtype(L, 1);
     // call GetLocalFileName
@@ -1055,15 +1055,15 @@ static int LUACALL wxLua_wxFileConfig_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_GLOBAL_FILE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_GLOBAL_FILE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_GLOBAL_FILE);
     // const wxString globalFilename = ""
-    const wxString globalFilename = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString globalFilename = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString localFilename = ""
-    const wxString localFilename = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString localFilename = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString vendorName = ""
-    const wxString vendorName = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString vendorName = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // const wxString appName = ""
-    const wxString appName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : wxString(wxEmptyString));
+    const wxString appName = (argCount >= 1 ? wxlua_getwxStringtype(L, 1) : (const wxString)wxString(wxEmptyString));
     // call constructor
     wxFileConfig* returns = new wxFileConfig(appName, vendorName, localFilename, globalFilename, style);
     // add to tracked memory list

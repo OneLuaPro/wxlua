@@ -126,7 +126,7 @@ static int LUACALL wxLua_wxlCanObj_SetPending(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool pending = true
-    bool pending = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool pending = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxlCanObj * self = (wxlCanObj *)wxluaT_getuserdatatype(L, 1, wxluatype_wxlCanObj);
     // call SetPending
@@ -162,9 +162,9 @@ static int LUACALL wxLua_wxlCanObj_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // double y = 0
-    double y = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : 0);
+    double y = (argCount >= 2 ? (double)wxlua_getnumbertype(L, 2) : (double)0);
     // double x = 0
-    double x = (argCount >= 1 ? (double)wxlua_getnumbertype(L, 1) : 0);
+    double x = (argCount >= 1 ? (double)wxlua_getnumbertype(L, 1) : (double)0);
     // call constructor
     wxlCanObj* returns = new wxlCanObj(x, y);
     // push the constructed class pointer
@@ -462,11 +462,11 @@ static int LUACALL wxLua_wxlCan_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = -1
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : -1);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)-1);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -541,7 +541,7 @@ static int LUACALL wxLua_wxlLuaCanCmd_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int maxCommands = -1
-    int maxCommands = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : -1);
+    int maxCommands = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)-1);
     // wxlCan canvas
     wxlCan * canvas = (wxlCan *)wxluaT_getuserdatatype(L, 1, wxluatype_wxlCan);
     // call constructor

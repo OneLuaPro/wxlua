@@ -359,6 +359,20 @@ if (MSVC) # if (CMAKE_BUILD_TOOL MATCHES "(msdev|devenv|nmake)")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${MSVC_EXTRA_FLAGS}")
     set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS} ${MSVC_EXTRA_FLAGS}")
 
+    # -----------------------------------------------------------------------
+    # Suppress some warnings with IntelLLVM compiler working in MSVC mode
+    if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "IntelLLVM")
+      set(INTEL_EXTRA_FLAGS
+	"-Wno-unused-variable"
+	"-Wno-deprecated-declarations"
+	"-Wno-braced-scalar-init"
+	"-Wno-missing-braces"
+      )
+      list(JOIN INTEL_EXTRA_FLAGS " " JOINED_INTEL_FLAGS)
+      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${JOINED_INTEL_FLAGS}")
+      set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${JOINED_INTEL_FLAGS}")
+    endif()
+    
 elseif (CMAKE_COMPILER_IS_GNUCXX) # elseif (CMAKE_BUILD_TOOL MATCHES "(gmake)")
 
     # -----------------------------------------------------------------------

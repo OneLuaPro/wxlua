@@ -54,13 +54,13 @@ static int LUACALL wxLua_wxDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxDialog"
-    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : wxString(wxT("wxDialog")));
+    const wxString name = (argCount >= 8 ? wxlua_getwxStringtype(L, 8) : (const wxString)wxString(wxT("wxDialog")));
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 7 ? (long)wxlua_getnumbertype(L, 7) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 6 ? (const wxSize *)wxluaT_getuserdatatype(L, 6, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 4);
     // wxWindowID id
@@ -270,13 +270,13 @@ static int LUACALL wxLua_wxDialog_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxDialog"
-    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : wxString(wxT("wxDialog")));
+    const wxString name = (argCount >= 7 ? wxlua_getwxStringtype(L, 7) : (const wxString)wxString(wxT("wxDialog")));
     // long style = wxDEFAULT_DIALOG_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxDEFAULT_DIALOG_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxDEFAULT_DIALOG_STYLE);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 5 ? (const wxSize *)wxluaT_getuserdatatype(L, 5, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 3);
     // wxWindowID id
@@ -406,7 +406,7 @@ static int LUACALL wxLua_wxColourDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxColourData data = NULL
-    wxColourData * data = (argCount >= 2 ? (wxColourData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColourData) : NULL);
+    wxColourData * data = (argCount >= 2 ? (wxColourData *)wxluaT_getuserdatatype(L, 2, wxluatype_wxColourData) : (wxColourData *)NULL);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -952,21 +952,21 @@ static int LUACALL wxLua_wxFileDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString name = "wxFileDialog"
-    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : wxString(wxT("wxFileDialog")));
+    const wxString name = (argCount >= 9 ? wxlua_getwxStringtype(L, 9) : (const wxString)wxString(wxT("wxFileDialog")));
     // const wxSize sz = wxDefaultSize
-    const wxSize * sz = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * sz = (argCount >= 8 ? (const wxSize *)wxluaT_getuserdatatype(L, 8, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = wxFD_DEFAULT_STYLE
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : wxFD_DEFAULT_STYLE);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)wxFD_DEFAULT_STYLE);
     // const wxString wildCard = wxFileSelectorDefaultWildcardStr
-    const wxString wildCard = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxFileSelectorDefaultWildcardStr));
+    const wxString wildCard = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxFileSelectorDefaultWildcardStr));
     // const wxString defaultFile = ""
-    const wxString defaultFile = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString defaultFile = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString defaultDir = ""
-    const wxString defaultDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString defaultDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString message = wxFileSelectorPromptStr
-    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxFileSelectorPromptStr));
+    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxFileSelectorPromptStr));
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -991,17 +991,17 @@ static int LUACALL wxLua_wxFileDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 7 ? (const wxPoint *)wxluaT_getuserdatatype(L, 7, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = 0
-    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : 0);
+    long style = (argCount >= 6 ? (long)wxlua_getnumbertype(L, 6) : (long)0);
     // const wxString wildcard = "*.*"
-    const wxString wildcard = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxT("*.*")));
+    const wxString wildcard = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxT("*.*")));
     // const wxString defaultFile = ""
-    const wxString defaultFile = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString defaultFile = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString defaultDir = ""
-    const wxString defaultDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString defaultDir = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString message = "Choose a file"
-    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Choose a file")));
+    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Choose a file")));
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -1194,13 +1194,13 @@ static int LUACALL wxLua_wxDirDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = 0
-    long style = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : 0);
+    long style = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : (long)0);
     // const wxString defaultPath = ""
-    const wxString defaultPath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString defaultPath = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // const wxString message = "Choose a directory"
-    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxT("Choose a directory")));
+    const wxString message = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxT("Choose a directory")));
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -1710,11 +1710,11 @@ static int LUACALL wxLua_wxMessageDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 5 ? (const wxPoint *)wxluaT_getuserdatatype(L, 5, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = wxOK | wxCANCEL | wxCENTRE
-    long style = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : wxOK | wxCANCEL | wxCENTRE);
+    long style = (argCount >= 4 ? (long)wxlua_getnumbertype(L, 4) : (long)wxOK | wxCANCEL | wxCENTRE);
     // const wxString caption = "Message box"
-    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("Message box")));
+    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("Message box")));
     // const wxString message
     const wxString message = wxlua_getwxStringtype(L, 2);
     // wxWindow parent
@@ -1927,9 +1927,9 @@ static int LUACALL wxLua_wxMultiChoiceDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = wxCHOICEDLG_STYLE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxCHOICEDLG_STYLE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxCHOICEDLG_STYLE);
     // const wxArrayString choices
     wxLuaSmartwxArrayString choices = wxlua_getwxArrayString(L, 4);
     // const wxString caption
@@ -2155,13 +2155,13 @@ static int LUACALL wxLua_wxTextEntryDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = wxOK | wxCANCEL | wxCENTRE
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxOK | wxCANCEL | wxCENTRE);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxOK | wxCANCEL | wxCENTRE);
     // const wxString defaultValue = ""
-    const wxString defaultValue = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString defaultValue = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString caption = "Please enter text"
-    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxT("Please enter text")));
+    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxT("Please enter text")));
     // const wxString message
     const wxString message = wxlua_getwxStringtype(L, 2);
     // wxWindow parent
@@ -2221,13 +2221,13 @@ static int LUACALL wxLua_wxPasswordEntryDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 6 ? (const wxPoint *)wxluaT_getuserdatatype(L, 6, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long style = wxTextEntryDialogStyle
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxTextEntryDialogStyle);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxTextEntryDialogStyle);
     // const wxString value = ""
-    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : wxString(wxEmptyString));
+    const wxString value = (argCount >= 4 ? wxlua_getwxStringtype(L, 4) : (const wxString)wxString(wxEmptyString));
     // const wxString caption = wxGetPasswordFromUserPromptStr
-    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxGetPasswordFromUserPromptStr));
+    const wxString caption = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxGetPasswordFromUserPromptStr));
     // const wxString message
     const wxString message = wxlua_getwxStringtype(L, 2);
     // wxWindow parent
@@ -2703,7 +2703,7 @@ static int LUACALL wxLua_wxFindReplaceDialog_Create(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = 0
-    int style = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int style = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 4);
     // wxFindReplaceData findData
@@ -2761,7 +2761,7 @@ static int LUACALL wxLua_wxFindReplaceDialog_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = 0
-    int style = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int style = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // const wxString title
     const wxString title = wxlua_getwxStringtype(L, 3);
     // wxFindReplaceData findData
@@ -2955,7 +2955,7 @@ static int LUACALL wxLua_wxFindReplaceData_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = 0
-    int flags = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int flags = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxFindReplaceData* returns = new wxFindReplaceData(flags);
     // add to tracked memory list
@@ -3134,9 +3134,9 @@ static int LUACALL wxLua_wxFindDialogEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = 0
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // wxEventType commandType = wxEVT_NULL
-    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_NULL);
+    wxEventType commandType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_NULL);
     // call constructor
     wxFindDialogEvent* returns = new wxFindDialogEvent(commandType, id);
     // add to tracked memory list
@@ -3260,9 +3260,9 @@ static int LUACALL wxLua_wxProgressDialog_Pulse(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool skip = NULL
-    bool * skip = (argCount >= 3 ? (bool *)wxlua_touserdata(L, 3) : NULL);
+    bool * skip = (argCount >= 3 ? (bool *)wxlua_touserdata(L, 3) : (bool *)NULL);
     // const wxString newmsg = wxEmptyString
-    const wxString newmsg = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString newmsg = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxProgressDialog * self = (wxProgressDialog *)wxluaT_getuserdatatype(L, 1, wxluatype_wxProgressDialog);
     // call Pulse
@@ -3378,11 +3378,11 @@ static int LUACALL wxLua_wxProgressDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = wxPD_AUTO_HIDE | wxPD_APP_MODAL
-    int style = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : wxPD_AUTO_HIDE | wxPD_APP_MODAL);
+    int style = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)wxPD_AUTO_HIDE | wxPD_APP_MODAL);
     // wxWindow parent = NULL
-    wxWindow * parent = (argCount >= 4 ? (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow) : NULL);
+    wxWindow * parent = (argCount >= 4 ? (wxWindow *)wxluaT_getuserdatatype(L, 4, wxluatype_wxWindow) : (wxWindow *)NULL);
     // int maximum = 100
-    int maximum = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 100);
+    int maximum = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)100);
     // const wxString message
     const wxString message = wxlua_getwxStringtype(L, 2);
     // const wxString title
@@ -3481,7 +3481,7 @@ static int LUACALL wxLua_wxNumberEntryDialog_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 8 ? (const wxPoint *)wxluaT_getuserdatatype(L, 8, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // long max
     long max = (long)wxlua_getnumbertype(L, 7);
     // long min

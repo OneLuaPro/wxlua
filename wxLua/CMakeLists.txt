@@ -3,6 +3,14 @@
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
+# Use a minimum version of CMake
+
+cmake_minimum_required( VERSION 3.15 )
+if(POLICY CMP0091)
+  cmake_policy(SET CMP0091 NEW)
+endif()
+
+# ---------------------------------------------------------------------------
 # Project name, sets ${wxLua_SOURCE_DIR} and ${wxLua_BINARY_DIR}
 
 project( wxLua )
@@ -13,11 +21,6 @@ set(wxLua_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR} CACHE PATH
 # ===========================================================================
 # General settings for CMake
 # ===========================================================================
-
-# ---------------------------------------------------------------------------
-# Use a minimum version of CMake of 2.8, >= 2.8.3 is prefered
-
-cmake_minimum_required( VERSION 2.8 )
 
 # ---------------------------------------------------------------------------
 # Setup the CMake environment

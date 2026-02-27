@@ -90,9 +90,9 @@ static int LUACALL wxLua_wxContextHelp_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool beginHelp = true
-    bool beginHelp = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool beginHelp = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // wxWindow win = NULL
-    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * win = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxContextHelp* returns = new wxContextHelp(win, beginHelp);
     // add to tracked memory list
@@ -145,13 +145,13 @@ static int LUACALL wxLua_wxContextHelpButton_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // long style = wxBU_AUTODRAW
-    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : wxBU_AUTODRAW);
+    long style = (argCount >= 5 ? (long)wxlua_getnumbertype(L, 5) : (long)wxBU_AUTODRAW);
     // const wxSize size = wxDefaultSize
-    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : &wxDefaultSize);
+    const wxSize * size = (argCount >= 4 ? (const wxSize *)wxluaT_getuserdatatype(L, 4, wxluatype_wxSize) : (const wxSize *)&wxDefaultSize);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 3 ? (const wxPoint *)wxluaT_getuserdatatype(L, 3, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // wxWindowID id = wxID_CONTEXT_HELP
-    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : wxID_CONTEXT_HELP);
+    wxWindowID id = (argCount >= 2 ? (wxWindowID)wxlua_getnumbertype(L, 2) : (wxWindowID)wxID_CONTEXT_HELP);
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow);
     // call constructor
@@ -458,7 +458,7 @@ static int LUACALL wxLua_wxHelpControllerHelpProvider_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxHelpController hc = NULL
-    wxHelpController * hc = (argCount >= 1 ? (wxHelpController *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHelpController) : NULL);
+    wxHelpController * hc = (argCount >= 1 ? (wxHelpController *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHelpController) : (wxHelpController *)NULL);
     // call constructor
     wxHelpControllerHelpProvider* returns = new wxHelpControllerHelpProvider(hc);
     // add to tracked memory list
@@ -685,7 +685,7 @@ static int LUACALL wxLua_wxHelpControllerBase_KeywordSearch(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxHelpSearchMode mode = wxHELP_SEARCH_ALL
-    wxHelpSearchMode mode = (argCount >= 3 ? (wxHelpSearchMode)wxlua_getenumtype(L, 3) : wxHELP_SEARCH_ALL);
+    wxHelpSearchMode mode = (argCount >= 3 ? (wxHelpSearchMode)wxlua_getenumtype(L, 3) : (wxHelpSearchMode)wxHELP_SEARCH_ALL);
     // const wxString keyWord
     const wxString keyWord = wxlua_getwxStringtype(L, 2);
     // get this
@@ -707,7 +707,7 @@ static int LUACALL wxLua_wxHelpControllerBase_LoadFile(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString file = ""
-    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : wxString(wxEmptyString));
+    const wxString file = (argCount >= 2 ? wxlua_getwxStringtype(L, 2) : (const wxString)wxString(wxEmptyString));
     // get this
     wxHelpControllerBase * self = (wxHelpControllerBase *)wxluaT_getuserdatatype(L, 1, wxluatype_wxHelpControllerBase);
     // call LoadFile
@@ -745,9 +745,9 @@ static int LUACALL wxLua_wxHelpControllerBase_SetFrameParameters(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool newFrameEachTime = false
-    bool newFrameEachTime = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : false);
+    bool newFrameEachTime = (argCount >= 5 ? wxlua_getbooleantype(L, 5) : (bool)false);
     // const wxPoint pos = wxDefaultPosition
-    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : &wxDefaultPosition);
+    const wxPoint * pos = (argCount >= 4 ? (const wxPoint *)wxluaT_getuserdatatype(L, 4, wxluatype_wxPoint) : (const wxPoint *)&wxDefaultPosition);
     // const wxSize size
     const wxSize * size = (const wxSize *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSize);
     // const wxString title
@@ -984,9 +984,9 @@ static int LUACALL wxLua_wxBestHelpController_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int style = wxHF_DEFAULT_STYLE
-    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxHF_DEFAULT_STYLE);
+    int style = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxHF_DEFAULT_STYLE);
     // wxWindow parentWindow = NULL
-    wxWindow * parentWindow = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : NULL);
+    wxWindow * parentWindow = (argCount >= 1 ? (wxWindow *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWindow) : (wxWindow *)NULL);
     // call constructor
     wxBestHelpController* returns = new wxBestHelpController(parentWindow, style);
     // add to tracked memory list

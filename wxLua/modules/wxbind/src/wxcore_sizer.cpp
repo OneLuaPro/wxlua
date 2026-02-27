@@ -71,7 +71,7 @@ static int LUACALL wxLua_wxSizerFlags_Border1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int direction = wxALL
-    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxALL);
+    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxALL);
     // get this
     wxSizerFlags * self = (wxSizerFlags *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizerFlags);
     // call Border
@@ -159,7 +159,7 @@ static int LUACALL wxLua_wxSizerFlags_DoubleBorder(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int direction = wxALL
-    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxALL);
+    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxALL);
     // get this
     wxSizerFlags * self = (wxSizerFlags *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizerFlags);
     // call DoubleBorder
@@ -438,7 +438,7 @@ static int LUACALL wxLua_wxSizerFlags_TripleBorder(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int direction = wxALL
-    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxALL);
+    int direction = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxALL);
     // get this
     wxSizerFlags * self = (wxSizerFlags *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizerFlags);
     // call TripleBorder
@@ -461,7 +461,7 @@ static int LUACALL wxLua_wxSizerFlags_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int proportion = 0
-    int proportion = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int proportion = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxSizerFlags* returns = new wxSizerFlags(proportion);
     // add to tracked memory list
@@ -1663,13 +1663,13 @@ static int LUACALL wxLua_wxSizer_Add2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int height
     int height = (int)wxlua_getnumbertype(L, 3);
     // int width
@@ -1694,13 +1694,13 @@ static int LUACALL wxLua_wxSizer_Add1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSizer);
     if (wxluaO_isgcobject(L, userData)) wxluaO_undeletegcobject(L, userData);
@@ -1723,13 +1723,13 @@ static int LUACALL wxLua_wxSizer_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     if (wxluaO_isgcobject(L, userData)) wxluaO_undeletegcobject(L, userData);
@@ -1772,7 +1772,7 @@ static int LUACALL wxLua_wxSizer_AddStretchSpacer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int prop = 1
-    int prop = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int prop = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxSizer * self = (wxSizer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizer);
     // call AddStretchSpacer
@@ -1815,7 +1815,7 @@ static int LUACALL wxLua_wxSizer_Clear(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool delete_windows = false
-    bool delete_windows = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : false);
+    bool delete_windows = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)false);
     // get this
     wxSizer * self = (wxSizer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizer);
     // call Clear
@@ -2029,7 +2029,7 @@ static int LUACALL wxLua_wxSizer_GetItem1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSizer);
     // get this
@@ -2051,7 +2051,7 @@ static int LUACALL wxLua_wxSizer_GetItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -2176,7 +2176,7 @@ static int LUACALL wxLua_wxSizer_Hide1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -2198,7 +2198,7 @@ static int LUACALL wxLua_wxSizer_Hide(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : false);
+    bool recursive = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)false);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSizer);
     // get this
@@ -2286,13 +2286,13 @@ static int LUACALL wxLua_wxSizer_Insert2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 8 ? (wxObject *)wxluaT_getuserdatatype(L, 8, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 8 ? (wxObject *)wxluaT_getuserdatatype(L, 8, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int border = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flag = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int proportion = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int height
     int height = (int)wxlua_getnumbertype(L, 4);
     // int width
@@ -2319,13 +2319,13 @@ static int LUACALL wxLua_wxSizer_Insert1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSizer);
     // size_t index
@@ -2350,13 +2350,13 @@ static int LUACALL wxLua_wxSizer_Insert(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow);
     // size_t index
@@ -2403,7 +2403,7 @@ static int LUACALL wxLua_wxSizer_InsertStretchSpacer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int prop = 1
-    int prop = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 1);
+    int prop = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)1);
     // size_t index
     size_t index = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -2569,13 +2569,13 @@ static int LUACALL wxLua_wxSizer_Prepend2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int proportion = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int height
     int height = (int)wxlua_getnumbertype(L, 3);
     // int width
@@ -2598,13 +2598,13 @@ static int LUACALL wxLua_wxSizer_Prepend1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSizer);
     if (wxluaO_isgcobject(L, userData)) wxluaO_undeletegcobject(L, userData);
@@ -2625,13 +2625,13 @@ static int LUACALL wxLua_wxSizer_Prepend(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 6 ? (wxObject *)wxluaT_getuserdatatype(L, 6, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int border = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int flag = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     if (wxluaO_isgcobject(L, userData)) wxluaO_undeletegcobject(L, userData);
@@ -2672,7 +2672,7 @@ static int LUACALL wxLua_wxSizer_PrependStretchSpacer(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int prop = 1
-    int prop = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int prop = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // get this
     wxSizer * self = (wxSizer *)wxluaT_getuserdatatype(L, 1, wxluatype_wxSizer);
     // call PrependStretchSpacer
@@ -2726,7 +2726,7 @@ static int LUACALL wxLua_wxSizer_Replace1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // wxSizer newsz
     wxSizer * newsz = (wxSizer *)wxluaT_getuserdatatype(L, 3, wxluatype_wxSizer);
     // wxSizer oldsz
@@ -2750,7 +2750,7 @@ static int LUACALL wxLua_wxSizer_Replace(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // wxWindow newwin
     wxWindow * newwin = (wxWindow *)wxluaT_getuserdatatype(L, 3, wxluatype_wxWindow);
     // wxWindow oldwin
@@ -2946,7 +2946,7 @@ static int LUACALL wxLua_wxSizer_Show2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool show = true
-    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // size_t index
     size_t index = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -2968,9 +2968,9 @@ static int LUACALL wxLua_wxSizer_Show1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // bool show = true
-    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxSizer sizer
     wxSizer * sizer = (wxSizer *)wxluaT_getuserdatatype(L, 2, wxluatype_wxSizer);
     // get this
@@ -2992,9 +2992,9 @@ static int LUACALL wxLua_wxSizer_Show(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool recursive = false
-    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : false);
+    bool recursive = (argCount >= 4 ? wxlua_getbooleantype(L, 4) : (bool)false);
     // bool show = true
-    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : true);
+    bool show = (argCount >= 3 ? wxlua_getbooleantype(L, 3) : (bool)true);
     // wxWindow window
     wxWindow * window = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -3629,7 +3629,7 @@ static int LUACALL wxLua_wxFlexGridSizer_AddGrowableCol(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // size_t idx
     size_t idx = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -3649,7 +3649,7 @@ static int LUACALL wxLua_wxFlexGridSizer_AddGrowableRow(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int proportion = 0
-    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int proportion = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // size_t idx
     size_t idx = (size_t)wxlua_getuintegertype(L, 2);
     // get this
@@ -3781,9 +3781,9 @@ static int LUACALL wxLua_wxFlexGridSizer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int hgap = 0
-    int hgap = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int hgap = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // int vgap = 0
-    int vgap = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int vgap = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // int cols
     int cols = (int)wxlua_getnumbertype(L, 2);
     // int rows
@@ -3862,13 +3862,13 @@ static int LUACALL wxLua_wxGridBagSizer_Add2(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 8 ? (wxObject *)wxluaT_getuserdatatype(L, 8, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 8 ? (wxObject *)wxluaT_getuserdatatype(L, 8, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : 0);
+    int border = (argCount >= 7 ? (int)wxlua_getnumbertype(L, 7) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int flag = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // const wxGBSpan span = wxDefaultSpan
-    const wxGBSpan * span = (argCount >= 5 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 5, wxluatype_wxGBSpan) : &wxDefaultSpan);
+    const wxGBSpan * span = (argCount >= 5 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 5, wxluatype_wxGBSpan) : (const wxGBSpan *)&wxDefaultSpan);
     // const wxGBPosition pos
     const wxGBPosition * pos = (const wxGBPosition *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBPosition);
     // int height
@@ -3895,13 +3895,13 @@ static int LUACALL wxLua_wxGridBagSizer_Add1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxGBSpan span = wxDefaultSpan
-    const wxGBSpan * span = (argCount >= 4 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSpan) : &wxDefaultSpan);
+    const wxGBSpan * span = (argCount >= 4 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSpan) : (const wxGBSpan *)&wxDefaultSpan);
     // const wxGBPosition pos
     const wxGBPosition * pos = (const wxGBPosition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGBPosition);
     // wxSizer sizer
@@ -3926,13 +3926,13 @@ static int LUACALL wxLua_wxGridBagSizer_Add(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxObject userData = NULL
-    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : NULL);
+    wxObject * userData = (argCount >= 7 ? (wxObject *)wxluaT_getuserdatatype(L, 7, wxluatype_wxObject) : (wxObject *)NULL);
     // int border = 0
-    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int border = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int flag = 0
-    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int flag = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // const wxGBSpan span = wxDefaultSpan
-    const wxGBSpan * span = (argCount >= 4 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSpan) : &wxDefaultSpan);
+    const wxGBSpan * span = (argCount >= 4 ? (const wxGBSpan *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSpan) : (const wxGBSpan *)&wxDefaultSpan);
     // const wxGBPosition pos
     const wxGBPosition * pos = (const wxGBPosition *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGBPosition);
     // wxWindow window
@@ -3959,7 +3959,7 @@ static int LUACALL wxLua_wxGridBagSizer_CheckForIntersection1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxGBSizerItem excludeItem = NULL
-    wxGBSizerItem * excludeItem = (argCount >= 4 ? (wxGBSizerItem *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSizerItem) : NULL);
+    wxGBSizerItem * excludeItem = (argCount >= 4 ? (wxGBSizerItem *)wxluaT_getuserdatatype(L, 4, wxluatype_wxGBSizerItem) : (wxGBSizerItem *)NULL);
     // const wxGBSpan span
     const wxGBSpan * span = (const wxGBSpan *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGBSpan);
     // const wxGBPosition pos
@@ -3983,7 +3983,7 @@ static int LUACALL wxLua_wxGridBagSizer_CheckForIntersection(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxGBSizerItem excludeItem = NULL
-    wxGBSizerItem * excludeItem = (argCount >= 3 ? (wxGBSizerItem *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGBSizerItem) : NULL);
+    wxGBSizerItem * excludeItem = (argCount >= 3 ? (wxGBSizerItem *)wxluaT_getuserdatatype(L, 3, wxluatype_wxGBSizerItem) : (wxGBSizerItem *)NULL);
     // wxGBSizerItem item
     wxGBSizerItem * item = (wxGBSizerItem *)wxluaT_getuserdatatype(L, 2, wxluatype_wxGBSizerItem);
     // get this
@@ -4414,9 +4414,9 @@ static int LUACALL wxLua_wxGridBagSizer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int hgap = 0
-    int hgap = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int hgap = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int vgap = 0
-    int vgap = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int vgap = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxGridBagSizer* returns = new wxGridBagSizer(vgap, hgap);
     // push the constructed class pointer
@@ -4697,9 +4697,9 @@ static int LUACALL wxLua_wxGBPosition_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int col = 0
-    int col = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 0);
+    int col = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)0);
     // int row = 0
-    int row = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 0);
+    int row = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)0);
     // call constructor
     wxGBPosition* returns = new wxGBPosition(row, col);
     // add to tracked memory list
@@ -4887,9 +4887,9 @@ static int LUACALL wxLua_wxGBSpan_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int colspan = 1
-    int colspan = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : 1);
+    int colspan = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)1);
     // int rowspan = 1
-    int rowspan = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : 1);
+    int rowspan = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)1);
     // call constructor
     wxGBSpan* returns = new wxGBSpan(rowspan, colspan);
     // add to tracked memory list
@@ -5320,9 +5320,9 @@ static int LUACALL wxLua_wxWrapSizer_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int flags = wxWRAPSIZER_DEFAULT_FLAGS
-    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxWRAPSIZER_DEFAULT_FLAGS);
+    int flags = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxWRAPSIZER_DEFAULT_FLAGS);
     // int orient = wxHORIZONTAL
-    int orient = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : wxHORIZONTAL);
+    int orient = (argCount >= 1 ? (int)wxlua_getnumbertype(L, 1) : (int)wxHORIZONTAL);
     // call constructor
     wxWrapSizer* returns = new wxWrapSizer(orient, flags);
     // push the constructed class pointer
@@ -5455,7 +5455,7 @@ static int LUACALL wxLua_wxStaticBoxSizer_constructor1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // const wxString label = ""
-    const wxString label = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : wxString(wxEmptyString));
+    const wxString label = (argCount >= 3 ? wxlua_getwxStringtype(L, 3) : (const wxString)wxString(wxEmptyString));
     // wxWindow parent
     wxWindow * parent = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // int orient
@@ -5813,7 +5813,7 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_Above(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow otherWin
     wxWindow * otherWin = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -5863,7 +5863,7 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_Below(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow otherWin
     wxWindow * otherWin = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -5883,7 +5883,7 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_LeftOf(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow otherWin
     wxWindow * otherWin = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -5923,7 +5923,7 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_RightOf(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : 0);
+    int margin = (argCount >= 3 ? (int)wxlua_getnumbertype(L, 3) : (int)0);
     // wxWindow otherWin
     wxWindow * otherWin = (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow);
     // get this
@@ -5943,7 +5943,7 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_SameAs(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : 0);
+    int margin = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)0);
     // wxEdge edge
     wxEdge edge = (wxEdge)wxlua_getenumtype(L, 3);
     // wxWindow otherWin
@@ -5965,9 +5965,9 @@ static int LUACALL wxLua_wxIndividualLayoutConstraint_Set(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int margin = 0
-    int margin = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : 0);
+    int margin = (argCount >= 6 ? (int)wxlua_getnumbertype(L, 6) : (int)0);
     // int value = 0
-    int value = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : 0);
+    int value = (argCount >= 5 ? (int)wxlua_getnumbertype(L, 5) : (int)0);
     // wxEdge otherEdge
     wxEdge otherEdge = (wxEdge)wxlua_getenumtype(L, 4);
     // wxWindow otherWin
