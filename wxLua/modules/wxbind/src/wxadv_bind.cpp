@@ -14837,7 +14837,7 @@ int wxLua_wxDataViewListCtrl_AppendItem(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
 
-    wxUIntPtr data = argCount >= 2 ? (wxUIntPtr)wxlua_getnumbertype(L, 3) : NULL;
+    wxUIntPtr data = argCount >= 2 ? (wxUIntPtr)wxlua_getnumbertype(L, 3) : (wxUIntPtr)NULL;
 
     if (!wxlua_iswxluatype(lua_type(L, 2), WXLUA_TTABLE))
         wxlua_argerror(L, 2, wxT("a 'table'"));
@@ -15224,7 +15224,7 @@ int wxLua_wxDataViewListCtrl_InsertItem(lua_State *L)
 
     unsigned int row = (unsigned int)lua_tonumber(L, 2);
 
-    wxUIntPtr data = argCount >= 3 ? (wxUIntPtr)wxlua_getnumbertype(L, 4) : NULL;
+    wxUIntPtr data = argCount >= 3 ? (wxUIntPtr)wxlua_getnumbertype(L, 4) : (wxUIntPtr)NULL;
 
     if (!wxlua_iswxluatype(lua_type(L, 3), WXLUA_TTABLE))
         wxlua_argerror(L, 3, wxT("a 'table'"));
@@ -27296,9 +27296,12 @@ wxLuaBindNumber* wxLuaGetDefineList_wxadv(size_t &count)
         { "wxGRIDTABLE_NOTIFY_ROWS_APPENDED", wxGRIDTABLE_NOTIFY_ROWS_APPENDED },
         { "wxGRIDTABLE_NOTIFY_ROWS_DELETED", wxGRIDTABLE_NOTIFY_ROWS_DELETED },
         { "wxGRIDTABLE_NOTIFY_ROWS_INSERTED", wxGRIDTABLE_NOTIFY_ROWS_INSERTED },
+#endif // wxLUA_USE_wxGrid && wxUSE_GRID
+
+#if (WXWIN_COMPATIBILITY_3_0) && (wxLUA_USE_wxGrid && wxUSE_GRID)
         { "wxGRIDTABLE_REQUEST_VIEW_GET_VALUES", wxGRIDTABLE_REQUEST_VIEW_GET_VALUES },
         { "wxGRIDTABLE_REQUEST_VIEW_SEND_VALUES", wxGRIDTABLE_REQUEST_VIEW_SEND_VALUES },
-#endif // wxLUA_USE_wxGrid && wxUSE_GRID
+#endif // (WXWIN_COMPATIBILITY_3_0) && (wxLUA_USE_wxGrid && wxUSE_GRID)
 
 #if (wxCHECK_VERSION(2,8,8)) && (wxLUA_USE_wxGrid && wxUSE_GRID)
         { "wxGRID_AUTOSIZE", wxGRID_AUTOSIZE },
