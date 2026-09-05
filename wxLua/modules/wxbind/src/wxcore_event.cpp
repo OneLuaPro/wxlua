@@ -26,6 +26,7 @@
 #if wxUSE_PROPGRID && wxLUA_USE_wxPropertyGrid
 #include "wx/propgrid/propgriddefs.h"
 #endif
+#define wxEVT_THREAD_CAST (wxEventType)wxEVT_THREAD
 
 #ifdef __GNUC__
     #pragma GCC diagnostic ignored "-Wunused-variable"
@@ -345,7 +346,7 @@ static int LUACALL wxLua_wxCommandEvent_SetClientObject(lua_State *L)
 static wxLuaArgType s_wxluatypeArray_wxLua_wxCommandEvent_SetExtraLong[] = { &wxluatype_wxCommandEvent, &wxluatype_TNUMBER, NULL };
 static int LUACALL wxLua_wxCommandEvent_SetExtraLong(lua_State *L);
 static wxLuaBindCFunc s_wxluafunc_wxLua_wxCommandEvent_SetExtraLong[1] = {{ wxLua_wxCommandEvent_SetExtraLong, WXLUAMETHOD_METHOD, 2, 2, s_wxluatypeArray_wxLua_wxCommandEvent_SetExtraLong }};
-//     void SetExtraLong(long extraLong);	// changed from int to long for OneLuaPro
+//     void SetExtraLong(long extraLong);
 static int LUACALL wxLua_wxCommandEvent_SetExtraLong(lua_State *L)
 {
     // long extraLong
@@ -5341,15 +5342,15 @@ static wxLuaBindCFunc s_wxluafunc_wxLua_wxThreadEvent_delete[1] = {{ wxlua_userd
 static wxLuaArgType s_wxluatypeArray_wxLua_wxThreadEvent_constructor[] = { &wxluatype_TNUMBER, &wxluatype_TNUMBER, NULL };
 static int LUACALL wxLua_wxThreadEvent_constructor(lua_State *L);
 static wxLuaBindCFunc s_wxluafunc_wxLua_wxThreadEvent_constructor[1] = {{ wxLua_wxThreadEvent_constructor, WXLUAMETHOD_CONSTRUCTOR, 0, 2, s_wxluatypeArray_wxLua_wxThreadEvent_constructor }};
-//     wxThreadEvent(wxEventType eventType = wxEVT_THREAD, int id = wxID_ANY);
+//     wxThreadEvent(wxEventType eventType = wxEVT_THREAD_CAST, int id = wxID_ANY);
 static int LUACALL wxLua_wxThreadEvent_constructor(lua_State *L)
 {
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = wxID_ANY
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
-    // wxEventType eventType = wxEVT_THREAD
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_THREAD);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    // wxEventType eventType = wxEVT_THREAD_CAST
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_THREAD_CAST);
     // call constructor
     wxThreadEvent* returns = new wxThreadEvent(eventType, id);
     // add to tracked memory list

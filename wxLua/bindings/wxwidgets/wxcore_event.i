@@ -113,7 +113,7 @@ class %delete wxCommandEvent : public wxEvent
     bool IsSelection();
     void SetClientData(voidptr_long number); // C++ is (void *clientData) You can put a number here
     void SetClientObject(wxClientData* clientObject);
-    void SetExtraLong(long extraLong);	// changed from int to long for OneLuaPro
+    void SetExtraLong(long extraLong);
     void SetInt(int intCommand);
     void SetString(const wxString &string);
 };
@@ -1005,7 +1005,7 @@ class %delete wxThreadEvent : public wxEvent
 {
     %wxEventType wxEVT_THREAD
 
-    wxThreadEvent(wxEventType eventType = wxEVT_THREAD, int id = wxID_ANY);
+    wxThreadEvent(wxEventType eventType = wxEVT_THREAD_CAST, int id = wxID_ANY);
 
     // GetEventCategory() not implemented
     // SetPayload() not implemented
