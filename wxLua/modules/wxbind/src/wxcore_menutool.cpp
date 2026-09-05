@@ -3687,9 +3687,9 @@ static int LUACALL wxLua_wxToolBarBase_AddTool1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxItemKind kind = wxITEM_NORMAL
-    wxItemKind kind = (argCount >= 6 ? (wxItemKind)wxlua_getenumtype(L, 6) : (wxItemKind)wxITEM_NORMAL);
+    wxItemKind kind = (argCount >= 6 ? (wxItemKind)wxlua_getenumtype(L, 6) : wxITEM_NORMAL);
     // const wxString shortHelpString = ""
-    const wxString shortHelpString = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : (const wxString)wxString(wxEmptyString));
+    const wxString shortHelpString = (argCount >= 5 ? wxlua_getwxStringtype(L, 5) : wxString(wxEmptyString));
     // const wxBitmap bitmap1
     const wxBitmap * bitmap1 = (const wxBitmap *)wxluaT_getuserdatatype(L, 4, wxluatype_wxBitmap);
     // const wxString label

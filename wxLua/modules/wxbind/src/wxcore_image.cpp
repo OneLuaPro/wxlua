@@ -5021,7 +5021,7 @@ static int LUACALL wxLua_wxArtProvider_GetSizeHint1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxWindow win = nullptr
-    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : nullptr);
+    wxWindow * win = (argCount >= 2 ? (wxWindow *)wxluaT_getuserdatatype(L, 2, wxluatype_wxWindow) : (wxWindow *)nullptr);
     // const wxString client
     const wxString client = wxlua_getwxStringtype(L, 1);
     // call GetSizeHint

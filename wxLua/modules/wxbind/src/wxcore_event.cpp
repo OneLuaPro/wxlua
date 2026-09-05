@@ -5348,9 +5348,9 @@ static int LUACALL wxLua_wxThreadEvent_constructor(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = wxID_ANY
-    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : wxID_ANY);
+    int id = (argCount >= 2 ? (int)wxlua_getnumbertype(L, 2) : (int)wxID_ANY);
     // wxEventType eventType = wxEVT_THREAD_CAST
-    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : wxEVT_THREAD_CAST);
+    wxEventType eventType = (argCount >= 1 ? (wxEventType)wxlua_getnumbertype(L, 1) : (wxEventType)wxEVT_THREAD_CAST);
     // call constructor
     wxThreadEvent* returns = new wxThreadEvent(eventType, id);
     // add to tracked memory list

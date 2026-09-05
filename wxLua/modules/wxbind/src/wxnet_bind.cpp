@@ -3257,7 +3257,7 @@ static int LUACALL wxLua_wxWebRequest_DisablePeerVerify(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // bool disable = true
-    bool disable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : true);
+    bool disable = (argCount >= 2 ? wxlua_getbooleantype(L, 2) : (bool)true);
     // get this
     wxWebRequest * self = (wxWebRequest *)wxluaT_getuserdatatype(L, 1, wxluatype_wxWebRequest);
     // call DisablePeerVerify
@@ -3472,7 +3472,7 @@ static int LUACALL wxLua_wxWebRequest_SetData1(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // wxFileOffset dataSize = wxInvalidOffset
-    wxFileOffset dataSize = (argCount >= 4 ? (wxFileOffset)wxlua_getuintegertype(L, 4) : wxInvalidOffset);
+    wxFileOffset dataSize = (argCount >= 4 ? (wxFileOffset)wxlua_getuintegertype(L, 4) : (wxFileOffset)wxInvalidOffset);
     // const wxString contentType
     const wxString contentType = wxlua_getwxStringtype(L, 3);
     // wxInputStream dataStream
@@ -3834,7 +3834,7 @@ static int LUACALL wxLua_wxWebSession_CreateRequest(lua_State *L)
     // get number of arguments
     int argCount = lua_gettop(L);
     // int id = wxID_ANY
-    int id = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : wxID_ANY);
+    int id = (argCount >= 4 ? (int)wxlua_getnumbertype(L, 4) : (int)wxID_ANY);
     // const wxString url
     const wxString url = wxlua_getwxStringtype(L, 3);
     // wxEvtHandler handler
