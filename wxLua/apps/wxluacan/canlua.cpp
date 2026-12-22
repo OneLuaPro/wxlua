@@ -18,7 +18,7 @@
 
 #include "canlua.h"
 #include "cancom.h"
-#include "wxluacan_bind.h"
+#include "apps/wxluacan/wxluacan_bind.h" // may be regenerated in the build dir
 
 #include <wx/listimpl.cpp>
 WX_DEFINE_LIST(wxlCanObjList);

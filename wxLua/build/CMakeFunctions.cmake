@@ -854,6 +854,12 @@ function( ADD_LIBRARY_FULL target_name )
     SET("${target_name}_SOURCE_DIR" "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "")
     SET("${target_name}_BINARY_DIR" "${CMAKE_CURRENT_BINARY_DIR}" CACHE INTERNAL "")
 
+    # Compile the regenerated wxLua bindings, see CMakeGenerateBindings.cmake
+    if (COMMAND WXLUA_USE_GENERATED_BINDINGS)
+        WXLUA_USE_GENERATED_BINDINGS(HEADER_FILES)
+        WXLUA_USE_GENERATED_BINDINGS(SOURCE_FILES)
+    endif()
+
     SET("${target_name}_HEADER_FILES" ${HEADER_FILES} CACHE INTERNAL "")
     SET("${target_name}_SOURCE_FILES" ${SOURCE_FILES} CACHE INTERNAL "")
 
@@ -1075,6 +1081,12 @@ function( ADD_EXECUTABLE_FULL target_name )
     SET("${target_name}_DIRECTORY" "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "")
     SET("${target_name}_SOURCE_DIR" "${CMAKE_CURRENT_SOURCE_DIR}" CACHE INTERNAL "")
     SET("${target_name}_BINARY_DIR" "${CMAKE_CURRENT_BINARY_DIR}" CACHE INTERNAL "")
+
+    # Compile the regenerated wxLua bindings, see CMakeGenerateBindings.cmake
+    if (COMMAND WXLUA_USE_GENERATED_BINDINGS)
+        WXLUA_USE_GENERATED_BINDINGS(HEADER_FILES)
+        WXLUA_USE_GENERATED_BINDINGS(SOURCE_FILES)
+    endif()
 
     SET("${target_name}_HEADER_FILES" ${HEADER_FILES} CACHE INTERNAL "")
     SET("${target_name}_SOURCE_FILES" ${SOURCE_FILES} CACHE INTERNAL "")

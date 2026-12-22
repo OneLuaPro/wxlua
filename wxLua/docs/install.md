@@ -657,6 +657,12 @@ specify these variables as : `cmake -DBUILD_SHARED_LIBS=TRUE ...`
         wxWidgets are compiled into the wxLua bindings.
     -   By default, everything is built-in.
 
+-   wxLua_LUA_EXECUTABLE="/path/to/the/lua executable" (lua or lua.exe)
+    -   The Lua interpreter, version 5.1 or later, that regenerates the
+        bindings, see wxLua_REGENERATE_BINDINGS.
+    -   By default, CMake takes the one in `../bin` relative to
+        wxLua_LUA_INCLUDE_DIR if you use an external Lua library or else
+        searches for one in the PATH.
 -   wxLua_LUA_INCLUDE_DIR="/path/to/the/lua/include/directory"
     -   When building wxLua against an external Lua library set this to
         its include directory.
@@ -672,6 +678,15 @@ specify these variables as : `cmake -DBUILD_SHARED_LIBS=TRUE ...`
     -   Or an external Lua library, set include dir and library to link to.
 -   wxLua_LUA_LIBRARY_VERSION=[5.1, 5.2]
     -   When building the built-in Lua library, specify either the 5.1 or 5.2 version.
+-   wxLua_REGENERATE_BINDINGS=[TRUE, FALSE]
+    -   Run `bindings/genwxbind.lua` when CMake configures the build and compile
+        the regenerated bindings (the default) or compile the binding files
+        in the source directory if FALSE.
+    -   The regenerated files are put into `genwxbind/wxLua` in the build
+        directory, the source directory is not modified.
+    -   The generator is only run if one of its input files has changed.
+    -   A warning is given and the binding files in the source directory are
+        used if there is no working Lua interpreter.
 
 -   wxStEdit_COPY_SETUP0_TO_SETUP_H=[TRUE, FALSE]
     -   Copy the wxstedit/include/wx/stedit/setup0.h file to the path

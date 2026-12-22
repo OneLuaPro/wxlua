@@ -61,6 +61,8 @@ to implement it in any way you want.
     -   `lua -e"rulesFilename="wxwidgets/wx_rules.lua"" genwxbind.lua`
     -   Informational messages, warnings, and errors are printed to the console.
     -   The output files are only overwritten if they differ.
+-   The CMake build runs the generator for all of the wxLua bindings by itself,
+    see `wxLua_REGENERATE_BINDINGS` in the [installation guide](install.html).
 
 ### *.i interface files
 

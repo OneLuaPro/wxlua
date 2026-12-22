@@ -81,6 +81,9 @@ ADD_EXECUTABLE_FULL( wxLuaCan WIN32 MACOSX_BUNDLE
 SET_SOURCE_FILES_PROPERTIES( "${wxLua_ROOT_DIR}/art/wxlualogo.icns"
                              PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
 
+# The regenerated wxluacan_bind.h includes the headers of the app
+target_include_directories(wxLuaCan PRIVATE "${wxLua_ROOT_DIR}/apps/wxluacan")
+
 endfunction (wxLua_Apps_wxLuaCan_TARGETS)
 
 # ---------------------------------------------------------------------------

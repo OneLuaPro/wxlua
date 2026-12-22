@@ -27,6 +27,7 @@ set(wxLua_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR} CACHE PATH
 
 include( build/CMakeProject.cmake )
 include( build/CMakewxAppLib.cmake )
+include( build/CMakeGenerateBindings.cmake )
 
 # ===========================================================================
 # wxLua version
@@ -265,6 +266,19 @@ set(wxLua_LUA_LIBRARY ${wxLua_LUA_LIBRARY} CACHE FILEPATH
     "Set the path to an external Lua library to link to (E.G. lua.so or lua.lib), overwritten if wxLua_LUA_LIBRARY_USE_BUILTIN" FORCE )
 
 # ===========================================================================
+# Regenerate the bindings in the build directory, sets wxLuaBind_GENERATED_DIR.
+# This has to be done before any target that compiles them is created.
+# ===========================================================================
+
+WXLUA_GENERATE_BINDINGS()
+
+# Also compile regenerated files that have not been committed yet
+foreach( src ${wxLuaBindLib_SOURCES} )
+    set(wxLuaBindLib_SOURCES ${wxLuaBindLib_SOURCES}
+        "${wxLuaBind_GENERATED_DIR}/modules/wxbind/${src}" CACHE INTERNAL "")
+endforeach()
+
+# ===========================================================================
 # We can build everything but the Lua library staticly.
 # You need to have a shared Lua library to require() other modules.
 # The shared lib is unneeded in MSW when using a proxydll or if nobody else needs it.
@@ -378,6 +392,9 @@ SETUP_wxLua() # all libraries are built with these settings
 
 include_directories(${wxLuaBind_WXLUASETUP_DIR})
 
+# The regenerated binding headers must be found before the committed ones
+include_directories(${wxLuaBind_GENERATED_DIR} ${wxLuaBind_GENERATED_DIR}/modules)
+
 if (NOT TARGET wxLuaLib)
     add_subdirectory( modules/ )
 endif()
@@ -460,7 +477,7 @@ install(FILES
         DESTINATION "include/wxlua/wxbind/include")
 
 install(FILES
-        ${wxLua_ROOT_DIR}/bindings/wxwidgets/wx_datatypes.lua
+        ${wxLuaBind_GENERATED_DIR}/bindings/wxwidgets/wx_datatypes.lua
         DESTINATION "share/wxlua/bindings")
 
 if (wxLua_LUA_LIBRARY_USE_BUILTIN)
@@ -483,7 +500,7 @@ install(FILES
         ${wxLua_ROOT_DIR}/modules/wxlua/wxlobject.h
         ${wxLua_ROOT_DIR}/modules/wxlua/wxlstate.h
         ${wxLua_ROOT_DIR}/modules/wxlua/wxlua.h
-        ${wxLua_ROOT_DIR}/modules/wxlua/wxlua_bind.h
+        ${wxLuaBind_GENERATED_DIR}/modules/wxlua/wxlua_bind.h
         ${wxLua_ROOT_DIR}/modules/wxlua/wxlversion.h
         ${wxLua_ROOT_DIR}/modules/wxbind/setup/wxluasetup.h
         DESTINATION "include/wxlua")
@@ -498,7 +515,7 @@ install(FILES
         ${wxLua_ROOT_DIR}/modules/wxlua/debugger/wxldserv.h
         ${wxLua_ROOT_DIR}/modules/wxlua/debugger/wxldtarg.h
         ${wxLua_ROOT_DIR}/modules/wxlua/debugger/wxlsock.h
-        ${wxLua_ROOT_DIR}/modules/wxlua/debugger/wxluadebugger_bind.h
+        ${wxLuaBind_GENERATED_DIR}/modules/wxlua/debugger/wxluadebugger_bind.h
         ${wxLua_ROOT_DIR}/modules/wxlua/debugger/wxluadebuggerdefs.h
         DESTINATION "include/wxlua/debugger")
 

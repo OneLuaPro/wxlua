@@ -531,6 +531,11 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li>You can provide an alternative <code>wxluasetp.h</code> to customize what parts of wxWidgets are compiled into the wxLua bindings.</li>
 <li>By default, everything is built-in.</li>
 </ul></li>
+<li>wxLua_LUA_EXECUTABLE=&quot;/path/to/the/lua executable&quot; (lua or lua.exe)
+<ul>
+<li>The Lua interpreter, version 5.1 or later, that regenerates the bindings, see wxLua_REGENERATE_BINDINGS.</li>
+<li>By default, CMake takes the one in <code>../bin</code> relative to wxLua_LUA_INCLUDE_DIR if you use an external Lua library or else searches for one in the PATH.</li>
+</ul></li>
 <li>wxLua_LUA_INCLUDE_DIR=&quot;/path/to/the/lua/include/directory&quot;
 <ul>
 <li>When building wxLua against an external Lua library set this to its include directory.</li>
@@ -553,6 +558,13 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li>wxLua_LUA_LIBRARY_VERSION=[5.1, 5.2]
 <ul>
 <li>When building the built-in Lua library, specify either the 5.1 or 5.2 version.</li>
+</ul></li>
+<li>wxLua_REGENERATE_BINDINGS=[TRUE, FALSE]
+<ul>
+<li>Run <code>bindings/genwxbind.lua</code> when CMake configures the build and compile the regenerated bindings (the default) or compile the binding files in the source directory if FALSE.</li>
+<li>The regenerated files are put into <code>genwxbind/wxLua</code> in the build directory, the source directory is not modified.</li>
+<li>The generator is only run if one of its input files has changed.</li>
+<li>A warning is given and the binding files in the source directory are used if there is no working Lua interpreter.</li>
 </ul></li>
 <li>wxStEdit_COPY_SETUP0_TO_SETUP_H=[TRUE, FALSE]
 <ul>
