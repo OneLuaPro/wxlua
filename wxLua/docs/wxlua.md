@@ -1724,9 +1724,11 @@ the top of the `wxlstate.h` header file.
     -   type = wxLUASTATE_SETSTATE means that this new lua_State that you have
         created will have the wxLua bindings pushed into it if
         wxLUASTATE_OPENBINDINGS is set and then be ready for running wxLua
-        programs. The wxLuaState will not close the lua_State, but will remove
-        itself from Lua and do cleanup when there are no more instances of
-        them if wxLUASTATE_STATICSTATE is set.
+        programs. If wxLUASTATE_STATICSTATE is set the wxLuaState will not
+        close the lua_State. You must then call
+        wxLuaState::DetachLuaState(lua_State* L) before or while the lua_State
+        is closed, e.g. from a `__gc` metamethod as `require("wx")`{.lua} does,
+        since windows and event callbacks may outlive the lua_State.
 
 
 <a name="C10.3"/>

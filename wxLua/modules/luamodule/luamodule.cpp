@@ -208,10 +208,17 @@ void wxLuaModuleApp::MacOpenFiles(const wxArrayString& fileNames)
 
 wxLuaModuleApp* app = NULL;
 
+// LUA_REGISTRYINDEX[&s_shutdownGuard_key] = userdata whose __gc is reportShutdown.
+// It is only collected when the lua_State is closed.
+static const char* s_shutdownGuard_key = "wxLuaModule : shutdown guard";
+
 extern "C" {
+    // Called by lua_close() while Lua still works and before this library is
+    // unloaded. The windows that are left are deleted by wxEntryCleanup() in
+    // DllMain(), their callbacks must not use the closed lua_State then.
     static int reportShutdown(lua_State *L)
     {
-        s_wxlState.CloseLuaState(true, false);
+        wxLuaState::DetachLuaState(L);
         return 0;
     }
 }
@@ -258,21 +265,28 @@ int luaopen_wx(lua_State *L)
     // We don't have to worry about the message not showing up in MSW as they don't for GUI apps with a WinMain().
     s_wxlState.SetEventHandler((wxEvtHandler*)wxTheApp);
 
-    lua_getglobal(L, "wx"); // push global wx table on the stack
-
-    if (lua_getmetatable(L, -1) != 0) {
-        wxPrintf(wxT("wxLuaModule - Error setting up metatable for module wx, aborting.\n"));
+    lua_pushlightuserdata(L, &s_shutdownGuard_key);
+    lua_rawget(L, LUA_REGISTRYINDEX);
+    if (!lua_isnil(L, -1)) {
+        wxPrintf(wxT("wxLuaModule - Error module wx is already loaded, aborting.\n"));
         return 0;
     }
-    else
+    lua_pop(L, 1); // pop nil
+
+    // Finalizers run in the reverse order of their creation. So this one runs
+    // after those of the objects that the script creates. Lua unloads this
+    // library later, Lua 5.5 when it has already freed most of its objects.
+    lua_pushlightuserdata(L, &s_shutdownGuard_key);
+    lua_newuserdata(L, sizeof(char));
+    lua_newtable(L); // new metatable for the userdata
     {
-        lua_newtable(L); // new metatable for wx table
-        {
-            lua_pushstring(L, "__gc");
-            lua_pushcfunction(L, reportShutdown);
-            lua_rawset(L, -3); // set metatable.__gc = reportShutdown
-        }
-        lua_setmetatable(L, -2); // sets metatable for wx table
+        lua_pushstring(L, "__gc");
+        lua_pushcfunction(L, reportShutdown);
+        lua_rawset(L, -3); // set metatable.__gc = reportShutdown
     }
+    lua_setmetatable(L, -2);
+    lua_rawset(L, LUA_REGISTRYINDEX);
+
+    lua_getglobal(L, "wx"); // push global wx table on the stack
     return 1; // returns global wx
 }

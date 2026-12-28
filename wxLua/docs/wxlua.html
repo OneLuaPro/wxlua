@@ -1326,7 +1326,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li>wxLuaState(lua_State* L, wxLuaState_Type type = wxLUASTATE_GETSTATE)
 <ul>
 <li>type = wxLUASTATE_GETSTATE means that the lua_State must already have been created using a wxLuaState and so this new wxLuaState will merely attach to the corresponding ref data.</li>
-<li>type = wxLUASTATE_SETSTATE means that this new lua_State that you have created will have the wxLua bindings pushed into it if wxLUASTATE_OPENBINDINGS is set and then be ready for running wxLua programs. The wxLuaState will not close the lua_State, but will remove itself from Lua and do cleanup when there are no more instances of them if wxLUASTATE_STATICSTATE is set.</li>
+<li>type = wxLUASTATE_SETSTATE means that this new lua_State that you have created will have the wxLua bindings pushed into it if wxLUASTATE_OPENBINDINGS is set and then be ready for running wxLua programs. If wxLUASTATE_STATICSTATE is set the wxLuaState will not close the lua_State. You must then call wxLuaState::DetachLuaState(lua_State* L) before or while the lua_State is closed, e.g. from a <code>__gc</code> metamethod as <code class="sourceCode lua"><span class="fu">require</span><span class="ot">(</span><span class="st">&quot;wx&quot;</span><span class="ot">)</span></code> does, since windows and event callbacks may outlive the lua_State.</li>
 </ul></li>
 </ul>
 <p><a name="C10.3"/></p>

@@ -80,6 +80,8 @@ public:
     bool CloseLuaState(bool force, bool collectGarbage = true);
     // clear all wxLuaEventCallbacks and wxLuaWinDestroyCallbacks on destruction
     void ClearCallbacks();
+    // see wxLuaState::DetachLuaState()
+    void DetachLuaState(lua_State* L);
 
     // ------------------------------------------------------------------------
 
@@ -179,6 +181,12 @@ public:
     // Only calls lua_close(L) if this is the last refed state and this was
     //  created without the wxLUASTATE_STATICSTATE flag.
     bool CloseLuaState(bool force, bool collectGarbage = true);
+    // Forget the lua_State that L belongs to without closing it, from now on no
+    //  C++ object (wxWindow, event callback, ...) uses Lua anymore.
+    // Must be called while Lua still works when somebody else closes a lua_State
+    //  with the wxLUASTATE_STATICSTATE flag, e.g. from a __gc metamethod.
+    // Does not delete any wxWindows and does nothing if there is no wxLuaState for L.
+    static void DetachLuaState(lua_State* L);
     // Are we currently being closed? Used when the garbage collector is running when
     //  we don't care about cleaning Lua up so just delete the data. (internal use)
     bool IsClosing() const;

@@ -497,6 +497,40 @@ bool wxLuaStateRefData::CloseLuaState(bool force, bool collectGarbage)
     return true;
 }
 
+void wxLuaStateRefData::DetachLuaState(lua_State* L)
+{
+    if ((m_lua_State == NULL) || m_lua_State_coroutine)
+        return;
+
+    // Clear out the wxLuaState we hashed, see CloseLuaState().
+    wxHashMapLuaState::iterator it = wxLuaState::s_wxHashMapLuaState.find(m_lua_State);
+    if (it != wxLuaState::s_wxHashMapLuaState.end())
+    {
+        wxLuaState* wxlState = it->second;
+        wxlState->SetRefData(NULL);
+        delete wxlState;
+        wxLuaState::s_wxHashMapLuaState.erase(m_lua_State);
+    }
+
+    // Do not use m_lua_State, it may be a coroutine that is already collected
+    // if require"wx" was called in one.
+    m_lua_State = L;
+    m_wxlStateData->m_is_closing = true;
+
+    // GetwxLuaState() and the debug hook must not find us anymore
+    lua_pushlightuserdata(L, &wxlua_lreg_wxluastate_key);
+    lua_pushnil(L);
+    lua_rawset(L, LUA_REGISTRYINDEX);
+
+    lua_pushlightuserdata(L, &wxlua_lreg_wxluastatedata_key);
+    lua_pushnil(L);
+    lua_rawset(L, LUA_REGISTRYINDEX);
+
+    ClearCallbacks();
+
+    m_lua_State = NULL;
+}
+
 void wxLuaStateRefData::ClearCallbacks()
 {
     wxCHECK_RET(m_lua_State, wxT("Invalid lua_State"));
@@ -757,6 +791,13 @@ bool wxLuaState::CloseLuaState(bool force, bool collectGarbage)
     if (M_WXLSTATEDATA->m_lua_State_static) return true;
 
     return M_WXLSTATEDATA->CloseLuaState(force, collectGarbage);
+}
+
+void wxLuaState::DetachLuaState(lua_State* L) // static function
+{
+    wxLuaState wxlState(GetwxLuaState(L, true));
+    if (wxlState.Ok())
+        wxlState.GetLuaStateRefData()->DetachLuaState(L);
 }
 
 bool wxLuaState::IsClosing() const
@@ -1167,7 +1208,10 @@ int wxLuaState::IsDerivedType(int wxl_type, int base_wxl_type, int* baseclass_n)
 
 void wxLuaState::SetCallBaseClassFunction(bool call_base)
 {
-    wxCHECK_RET(Ok(), wxT("Invalid wxLuaState"));
+    // Not an error if !Ok(), the C++ classes with methods that can be overridden
+    // in Lua always clear the flag, also after DetachLuaState().
+    if (!Ok()) return;
+
     wxlua_setcallbaseclassfunction(M_WXLSTATEDATA->m_lua_State, call_base);
 }
 bool wxLuaState::GetCallBaseClassFunction()
